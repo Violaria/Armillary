@@ -310,7 +310,9 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(credential({'browserKeyFile': '/x/browser.key'}, prefix), prefix / 'config/owner.key')
 
     def testDatabaseVersionAndRuntimeMigrationTableAreAuthoritative(self):
-        self.assertEqual(schemaVersion(ROOT / 'src/Runtime'), 22)
+        from install import DATABASE_SCHEMA_VERSIONS
+
+        self.assertEqual(list(DATABASE_SCHEMA_VERSIONS), list(range(1, schemaVersion(ROOT / 'src/Runtime') + 1)))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             database = sqlite3.connect(root / 'armillarium.sqlite3')

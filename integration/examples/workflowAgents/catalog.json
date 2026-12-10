@@ -1,0 +1,143 @@
+[
+  {
+    "kind": "prompts",
+    "body": {
+      "id": "workflowReader",
+      "revision": 1,
+      "content": "Inspect the requested workspace file using the allowed Read tool. Answer the requested question from that evidence, identify the file, and distinguish observed facts from inference. Keep your response concise.",
+      "variables": []
+    }
+  },
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "fileReview",
+      "revision": 1,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4096
+          },
+          "task": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          }
+        },
+        "required": [
+          "path",
+          "task"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object"
+      },
+      "nodes": [
+        {
+          "id": "read",
+          "kind": "tool",
+          "config": {
+            "tool": "Read"
+          },
+          "input": {
+            "path": {
+              "$input": "/path"
+            }
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 180,
+          "maxAttempts": 2
+        },
+        {
+          "id": "review",
+          "kind": "agent",
+          "config": {
+            "model": "reviewer",
+            "prompt": "reviewer",
+            "tools": [
+              "Read"
+            ],
+            "maxTurns": 6,
+            "maxOutputTokens": 8192,
+            "maxTokensPerTurn": 2048
+          },
+          "input": {
+            "$input": "/task"
+          },
+          "dependsOn": [
+            "read"
+          ],
+          "timeoutSeconds": 180,
+          "maxAttempts": 2
+        }
+      ],
+      "output": {
+        "read": {
+          "$step": "read",
+          "pointer": ""
+        },
+        "review": {
+          "$step": "review",
+          "pointer": ""
+        }
+      },
+      "maxConcurrent": 1,
+      "timeoutSeconds": 300
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "id": "escapementAgent",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 1
+      },
+      "modelBindings": {
+        "reviewer": {
+          "id": "esmeralda",
+          "revision": 1
+        }
+      },
+      "workflowBindings": {
+        "review": {
+          "id": "fileReview",
+          "revision": 1
+        }
+      },
+      "prompts": {
+        "system": {
+          "mode": "none"
+        },
+        "reviewer": {
+          "mode": "reference",
+          "reference": {
+            "id": "workflowReader",
+            "revision": 1
+          }
+        }
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read",
+          "StartJob",
+          "GetJob",
+          "CancelJob"
+        ],
+        "requireApproval": [
+          "StartJob"
+        ]
+      },
+      "budget": {
+        "maxTurns": 8,
+        "maxOutputTokens": 16384,
+        "timeoutSeconds": 300
+      }
+    }
+  }
+]

@@ -1,0 +1,114 @@
+{
+  "gates": [
+    {
+      "id": "layout",
+      "rule": "III",
+      "command": [
+        "python3",
+        "integration/checkLayout.py"
+      ]
+    },
+    {
+      "id": "pins",
+      "rule": "III",
+      "command": [
+        "python3",
+        "integration/gates/pins.py"
+      ]
+    },
+    {
+      "id": "boundaries.runtime",
+      "rule": "III",
+      "cwd": "src/Runtime",
+      "command": [
+        "python3",
+        "tools/checkBoundaries.py"
+      ]
+    },
+    {
+      "id": "boundaries.server",
+      "rule": "III",
+      "cwd": "src/Server",
+      "command": [
+        "python3",
+        "tools/checkBoundaries.py"
+      ]
+    },
+    {
+      "id": "boundaries.client",
+      "rule": "III",
+      "cwd": "src/Client",
+      "command": [
+        "python3",
+        "tools/checkBoundaries.py"
+      ]
+    },
+    {
+      "id": "rustNames",
+      "rule": "VI",
+      "command": [
+        "python3",
+        "integration/gates/rustNames.py",
+        "src/Protocol/bindings/rust",
+        "src/Runtime/crates",
+        "src/Server/crates",
+        "src/Client/cli",
+        "--check"
+      ],
+      "environment": {
+        "CAMEL_CRATES": "[\"armillaryCore\",\"armillaryStore\",\"armillaryDrivers\",\"armillaryTools\",\"armillaryHost\",\"armillaryMemoryIndex\",\"armillaryGateway\",\"armillaryProtocol\",\"armillarium\",\"armillaryCli\"]",
+        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\"]"
+      }
+    },
+    {
+      "id": "lints",
+      "rule": "语言与构建",
+      "command": [
+        "python3",
+        "integration/gates/lints.py"
+      ]
+    },
+    {
+      "id": "tracked",
+      "rule": "生成物与制品",
+      "command": [
+        "python3",
+        "integration/gates/tracked.py"
+      ]
+    },
+    {
+      "id": "wireNames",
+      "rule": "VI",
+      "command": [
+        "python3",
+        "integration/gates/wireNames.py",
+        "check",
+        "integration/retiredNames.json",
+        ".",
+        "src/Protocol",
+        "src/Runtime",
+        "src/Server",
+        "src/Client",
+        "--exclude=integration/retiredNames.json",
+        "--exclude=integration/gates/wireNames.py"
+      ]
+    },
+    {
+      "id": "pythonFormat",
+      "rule": "语言与构建",
+      "command": [
+        "python3",
+        "integration/gates/pythonFormat.py"
+      ]
+    },
+    {
+      "id": "silentDefaults",
+      "rule": "VIII",
+      "command": [
+        "python3",
+        "integration/gates/silentDefaults.py",
+        "{\"Runtime\": 143, \"Server\": 2, \"Client\": 53}"
+      ]
+    }
+  ]
+}

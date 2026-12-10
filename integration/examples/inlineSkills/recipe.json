@@ -1,0 +1,31 @@
+{
+  "id": "skilled",
+  "revision": 1,
+  "modelBinding": {
+    "id": "esmeralda",
+    "revision": 1
+  },
+  "skillBindings": {
+    "review": {
+      "id": "reviewChange",
+      "revision": 1
+    }
+  },
+  "prompts": {
+    "system": {
+      "mode": "none"
+    }
+  },
+  "permissions": {
+    "allowedTools": [
+      "Read",
+      "Skill"
+    ],
+    "requireApproval": []
+  },
+  "budget": {
+    "maxTurns": 8,
+    "maxOutputTokens": 4096,
+    "timeoutSeconds": 120
+  }
+}

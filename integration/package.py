@@ -1,0 +1,195 @@
+#!/usr/bin/env python3
+"""Assemble release artifacts from clean, pinned repository checkouts."""
+
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+
+
+ROOT = Path(__file__).resolve().parents[1]
+WINDOWS = 'x86_64-pc-windows-gnu'
+LINUX = 'x86_64-unknown-linux-gnu'
+NAMES = ['Protocol', 'Runtime', 'Server', 'Client']
+
+
+def checksum(path):
+    with path.open('rb') as stream:
+        return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def schemaVersion(runtime):
+    source = (runtime / 'crates/store/src/lib.rs').read_text()
+    table = re.search(r'const MIGRATIONS:.*?= &\[(.*?)\];', source, re.S)
+    if table is None:
+        raise ValueError('Runtime has no migration table')
+    steps = [int(value) for value in re.findall(r'\(\s*(\d+)\s*,\s*include_str!', table[1])]
+    if not steps or steps != list(range(1, len(steps) + 1)):
+        raise ValueError('Migration versions must be contiguous from the baseline')
+    return steps[-1]
+
+
+def sources(overrides):
+    repositories = {name: ROOT / 'src' / name for name in NAMES}
+    for value in overrides:
+        name, separator, path = value.partition('=')
+        if not separator or name not in repositories:
+            raise ValueError('Checkout must be Repository=/absolute/path')
+        repositories[name] = Path(path).resolve()
+    revisions = {}
+    for name, repository in repositories.items():
+        if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repository).strip():
+            raise ValueError(f'{name} has uncommitted changes')
+        revisions[name] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip()
+    version = json.loads((repositories['Protocol'] / 'registries/protocol.json').read_text())['version']
+    for name in ['Runtime', 'Server', 'Client']:
+        repository = repositories[name]
+        subprocess.run(['python3', 'tools/checkBoundaries.py'], cwd=repository, check=True)
+        for path in (repository / 'vendor').glob('*/provenance.json'):
+            artifact = json.loads(path.read_text())
+            dependency = 'Runtime' if path.parent.name == 'armillaryRuntime' else 'Protocol'
+            if artifact['revision'] != revisions[dependency] or artifact['protocolVersion'] != version:
+                raise ValueError(f'{name} uses a different {dependency} release')
+            if dependency == 'Runtime' and artifact['protocolRevision'] != revisions['Protocol']:
+                raise ValueError(f'{name} Runtime uses a different Protocol release')
+    return repositories, revisions, version
+
+
+def windowsInstaller(client, program, output):
+    """The per-user installer of the Windows client. Its version counts the Client's commits, so a later release upgrades."""
+    count = subprocess.check_output(['git', 'rev-list', '--count', 'HEAD'], cwd=client, text=True).strip()
+    tools = ROOT / 'integration/windows'
+    image = 'armillary-windows'
+    subprocess.run(['docker', 'build', '-q', '-t', image, str(tools)], check=True, stdout=subprocess.DEVNULL)
+    command = ['docker', 'run', '--rm', '--network', 'none', '--user', f'{os.getuid()}:{os.getgid()}']
+    command += ['-v', f'{tools}:/tools:ro', '-v', f'{program}:/armillary.exe:ro', '-v', f'{output.parent}:/output']
+    command += [image, 'python3', '/tools/package.py', '--binary', '/armillary.exe']
+    command += ['--output', f'/output/{output.name}', '--version', f'0.1.{count}']
+    subprocess.run(command, check=True)
+
+
+def clientDownloads(client, buildTarget, windows, releaseId, output):
+    """The clients the Host distributes, and the manifest a client updates by."""
+    output.mkdir()
+    linux = output / 'Armillary-linux-x64'
+    subprocess.run(['strip', '-o', str(linux), str(buildTarget / LINUX / 'release/armillary')], check=True)
+    # Each platform's program, and the package that installs it.
+    programs = {'linuxX64': (linux, linux)}
+    if windows:
+        program, installer = buildTarget / WINDOWS / 'release/armillary.exe', output / 'Armillary-x64.msi'
+        windowsInstaller(client, program, installer)
+        programs['windowsX64'] = (program, installer)
+    packages = {
+        platform: {
+            'file': package.name,
+            'size': package.stat().st_size,
+            'sha256': checksum(package),
+            'program': checksum(program),
+        }
+        for platform, (program, package) in programs.items()
+    }
+    manifest = {'release': releaseId, 'packages': packages}
+    (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', required=True, type=Path)
+    parser.add_argument('--skipBuild', action='store_true')
+    parser.add_argument('--targetDir', type=Path, default=ROOT / 'src/Server/target')
+    parser.add_argument('--windows', action='store_true', help='add the Windows client and its installer')
+    parser.add_argument('--checkout', action='append', default=[], metavar='NAME=PATH')
+    args = parser.parse_args()
+    repositories, revisions, protocol = sources(args.checkout)
+    buildTarget = args.targetDir.resolve()
+    if not args.skipBuild:
+        subprocess.run(
+            [
+                'cargo',
+                'build',
+                '--release',
+                '--locked',
+                '-p',
+                'armillaryTools',
+                '--bin',
+                'armillaryPty',
+                '--target-dir',
+                str(buildTarget),
+            ],
+            cwd=repositories['Runtime'],
+            check=True,
+        )
+        for name in ['Server', 'Client']:
+            subprocess.run(
+                ['cargo', 'build', '--release', '--locked', '--target-dir', str(buildTarget)],
+                cwd=repositories[name],
+                check=True,
+            )
+        for platform in [LINUX, *([WINDOWS] if args.windows else [])]:
+            command = ['cargo', 'build', '--release', '--locked', '--target', platform]
+            # A distributed client only connects to a Host; the embedded one stays with the server.
+            command += ['--no-default-features', '--bin', 'armillary']
+            subprocess.run(
+                [*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True
+            )
+        subprocess.run(['npm', 'run', 'build'], cwd=repositories['Client'], check=True)
+    releaseId = '0.1.0-' + hashlib.sha256(json.dumps(revisions, sort_keys=True).encode()).hexdigest()[:12]
+    output = args.output.resolve()
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / releaseId
+    staging = output / ('.' + releaseId + '-staging')
+    if target.exists() or staging.exists():
+        raise ValueError('Release destination already exists')
+    staging.mkdir()
+    (staging / 'bin').mkdir()
+    (staging / 'client').mkdir()
+    shutil.copy2(buildTarget / 'release/armillarium', staging / 'bin/armillarium')
+    shutil.copy2(buildTarget / 'release/armillaryPty', staging / 'bin/armillaryPty')
+    shutil.copy2(buildTarget / 'release/armillary', staging / 'client/armillary')
+    shutil.copytree(repositories['Client'] / 'dist/web', staging / 'web')
+    clientDownloads(repositories['Client'], buildTarget, args.windows, releaseId, staging / 'web/client')
+    shutil.copytree(
+        repositories['Runtime'] / 'workers/service-helpers',
+        staging / 'workers/service-helpers',
+        ignore=shutil.ignore_patterns('node_modules', '*.log', '__pycache__', '*.pyc'),
+    )
+    shutil.copy2(repositories['Server'] / 'LICENSE.md', staging / 'LICENSE.md')
+    notices = [
+        ('Runtime', 'crates/core/THIRD_PARTY.md'),
+        ('Runtime', 'crates/memoryIndex/THIRD_PARTY.md'),
+        ('Client', 'cli/THIRD_PARTY.md'),
+    ]
+    (staging / 'THIRD-PARTY-NOTICES.md').write_text(
+        '\n\n'.join((repositories[name] / path).read_text() for name, path in notices)
+    )
+    for name in ['Runtime', 'Server', 'Client']:
+        shutil.copy2(repositories[name] / 'README.md', staging / f'{name.upper()}-README.md')
+    (staging / 'bundles').mkdir()
+    for name, repository in repositories.items():
+        # HEAD may be detached; the bundle must contain the revision actually built.
+        subprocess.run(
+            ['git', 'bundle', 'create', str(staging / 'bundles' / f'{name}.bundle'), 'HEAD'],
+            cwd=repository,
+            check=True,
+            stdout=subprocess.DEVNULL,
+        )
+    files = {str(path.relative_to(staging)): checksum(path) for path in sorted(staging.rglob('*')) if path.is_file()}
+    manifest = {
+        'releaseId': releaseId,
+        'applicationVersion': '0.1.0',
+        'protocolVersion': protocol,
+        'databaseSchemaVersion': schemaVersion(repositories['Runtime']),
+        'revisions': revisions,
+        'files': files,
+    }
+    (staging / 'release.json').write_text(json.dumps(manifest, indent=2) + '\n')
+    os.rename(staging, target)
+    print(target)
+
+
+if __name__ == '__main__':
+    main()

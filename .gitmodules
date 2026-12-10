@@ -1,0 +1,12 @@
+[submodule "src/Protocol"]
+	path = src/Protocol
+	url = ../Protocol.git
+[submodule "src/Server"]
+	path = src/Server
+	url = ../Server.git
+[submodule "src/Client"]
+	path = src/Client
+	url = ../Client.git
+[submodule "src/Runtime"]
+	path = src/Runtime
+	url = ../Runtime.git

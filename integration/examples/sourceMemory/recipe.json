@@ -1,0 +1,78 @@
+{
+  "id": "sourceMemory",
+  "revision": 1,
+  "modelBinding": {
+    "id": "esmeralda",
+    "revision": 2
+  },
+  "prompts": {
+    "system": {
+      "mode": "reference",
+      "reference": {
+        "id": "default",
+        "revision": 1
+      }
+    },
+    "sourceMemory": {
+      "mode": "none"
+    }
+  },
+  "permissions": {
+    "allowedTools": [
+      "Read"
+    ],
+    "requireApproval": [
+      "Read"
+    ]
+  },
+  "budget": {
+    "maxTurns": 16,
+    "maxOutputTokens": 8192,
+    "timeoutSeconds": 300
+  },
+  "sourceMemory": {
+    "bindings": {
+      "project": {
+        "archive": {
+          "id": "projectOriginals",
+          "revision": 1
+        },
+        "policy": {
+          "revision": 1,
+          "visibleMessages": true,
+          "toolResults": true,
+          "assistantText": false,
+          "maxRecordBytes": 65536
+        },
+        "recall": {
+          "plan": {
+            "lexicalCandidates": 50,
+            "denseCandidates": 50,
+            "resultLimit": 8,
+            "rankConstant": 60,
+            "lexicalWeight": 1,
+            "denseWeight": 1,
+            "vectorFailure": "error",
+            "rerankFailure": "error",
+            "rerankCandidates": 40,
+            "rerank": {
+              "id": "rerank",
+              "revision": 1
+            },
+            "expandParent": true,
+            "neighborChunks": 0,
+            "maxEvidenceBytes": 8192
+          },
+          "onUnavailable": "error"
+        }
+      }
+    },
+    "context": {
+      "maxBytes": 32768,
+      "historyMode": "window",
+      "keepRecentRounds": 4,
+      "preserveInitialUser": true,
+      "pinnedMessageIds": []
+    }
+  }
+}

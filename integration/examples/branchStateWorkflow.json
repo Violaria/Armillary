@@ -1,0 +1,56 @@
+{
+  "id": "branchState",
+  "revision": 1,
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "base": {
+        "type": "object"
+      },
+      "left": {
+        "type": "object"
+      },
+      "right": {
+        "type": "object"
+      }
+    },
+    "required": [
+      "base",
+      "left",
+      "right"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object"
+  },
+  "nodes": [
+    {
+      "id": "join",
+      "kind": "mergeState",
+      "config": {},
+      "input": {
+        "base": {
+          "$input": "/base"
+        },
+        "patches": [
+          {
+            "$input": "/left"
+          },
+          {
+            "$input": "/right"
+          }
+        ]
+      },
+      "dependsOn": [],
+      "timeoutSeconds": 5,
+      "maxAttempts": 1
+    }
+  ],
+  "output": {
+    "$step": "join",
+    "pointer": ""
+  },
+  "maxConcurrent": 1,
+  "timeoutSeconds": 10
+}

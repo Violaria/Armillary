@@ -1,0 +1,99 @@
+[
+  {
+    "kind": "prompts",
+    "body": {
+      "id": "sessionAgentReader",
+      "revision": 1,
+      "content": "Use Read when a task asks for workspace evidence. Report only what the tool confirms. Keep answers concise. Do not delegate.",
+      "variables": []
+    }
+  },
+  {
+    "kind": "prompts",
+    "body": {
+      "id": "sessionAgentCoordinator",
+      "revision": 1,
+      "content": "You coordinate bounded Session Agents. Follow the requested task and use the explicit tools. Use helper for reading workspace evidence. When delegating use an explicit budget: maxTurns 8, maxOutputTokens 8192, maxTokensPerTurn 2048, timeoutSeconds 180. Use contextMode empty unless asked otherwise. Never invent acceptance IDs or results. Read completed results with AgentResult. Keep the final answer concise.",
+      "variables": []
+    }
+  },
+  {
+    "kind": "agents",
+    "body": {
+      "id": "fileHelper",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 2
+      },
+      "prompt": {
+        "mode": "reference",
+        "reference": {
+          "id": "sessionAgentReader",
+          "revision": 1
+        }
+      },
+      "tools": [
+        "Read"
+      ],
+      "delegates": [],
+      "budget": {
+        "maxTurns": 8,
+        "maxOutputTokens": 8192,
+        "maxTokensPerTurn": 2048,
+        "timeoutSeconds": 180
+      }
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "id": "sessionAgents",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 2
+      },
+      "prompts": {
+        "system": {
+          "mode": "reference",
+          "reference": {
+            "id": "sessionAgentCoordinator",
+            "revision": 1
+          }
+        }
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read",
+          "AgentStart",
+          "AgentContinue",
+          "AgentSend",
+          "AgentResult",
+          "AgentStop"
+        ],
+        "requireApproval": []
+      },
+      "budget": {
+        "maxTurns": 16,
+        "maxOutputTokens": 32768,
+        "timeoutSeconds": 300
+      },
+      "agents": {
+        "bindings": {
+          "helper": {
+            "id": "fileHelper",
+            "revision": 1
+          }
+        },
+        "maxAgents": 16,
+        "maxActiveExecutions": 4,
+        "maxDepth": 3,
+        "maxExecutions": 32,
+        "maxInboxMessages": 32,
+        "maxInboxBytes": 262144,
+        "maxTranscriptBytes": 1048576
+      }
+    }
+  }
+]

@@ -1,0 +1,29 @@
+{
+  "expectedVersion": 0,
+  "definition": {
+    "revision": 1,
+    "recipe": {
+      "id": "escapementWaits",
+      "revision": 1
+    },
+    "workspaceId": "project",
+    "action": {
+      "kind": "workflow",
+      "workflow": "timer",
+      "input": {
+        "note": "Review scheduled work"
+      },
+      "eventPayload": true
+    },
+    "overlap": "defer",
+    "expiresAtUnixMs": 0,
+    "id": "readyNote",
+    "schedule": {
+      "kind": "event",
+      "name": "ready",
+      "payloadSchema": {
+        "type": "object"
+      }
+    }
+  }
+}

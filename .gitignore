@@ -1,0 +1,19 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+
+target/
+__pycache__/
+*.py[cod]
+.integration-work/
+
+/reference/
+
+# Repository bundles are release artifacts written by integration/package.py.
+/integration/bundles/

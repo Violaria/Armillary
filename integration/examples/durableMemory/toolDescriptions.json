@@ -1,0 +1,7 @@
+{
+  "MemoryList": "List bounded Markdown memory metadata in an explicitly bound space. Includes tombstones and versions; inspect truncated before assuming completeness.",
+  "MemoryRead": "Read a Markdown memory document by bound memory alias and relative .md path. Inspect revision, deleted, source and updatedAt; an absent document is null.",
+  "MemorySearch": "Search an explicitly bound memory space using the configured retriever. The default is literal case-insensitive text matching, not semantic search. Returns bounded excerpts with document versions and provenance.",
+  "MemoryWrite": "Create or replace a Markdown memory document in a writable bound space. expectedRevision is required: 0 only if never created, otherwise the current revision from MemoryRead, including tombstones. On conflict read again; do not overwrite silently. Maintain MEMORY.md as a concise topic index.",
+  "MemoryForget": "Forget a Markdown memory document using its current expectedRevision. Creates an empty versioned tombstone and removes active recall content. Existing audit records and backups remain. Update MEMORY.md links separately."
+}

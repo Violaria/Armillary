@@ -1,0 +1,5 @@
+{
+  "jobs": {
+    "workflowDescription": "Submit a background job using an available kind. For escapement, input contains workflow (a bound alias) and input (the workflow input object). The full pinned plan requires approval. The accepted receipt is not completion; use GetJob to inspect steps and the final artifact. Do not resubmit an accepted job."
+  }
+}

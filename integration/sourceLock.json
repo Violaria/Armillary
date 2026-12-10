@@ -1,0 +1,9 @@
+{
+  "protocolVersion": "2.0",
+  "revisions": {
+    "Protocol": "5124fa3a2ff9230d5faa08e7b1878c0784d70640",
+    "Runtime": "93fa5dda4daaf9b41738baec218f0a4eae0f54f4",
+    "Server": "ad0b1e1ce70c4da06c9c4d28a82fcb8c78de4b0d",
+    "Client": "2d1b07fa0e2fd4dcdebe3d369a63f3171390f8e1"
+  }
+}

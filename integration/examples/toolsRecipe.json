@@ -1,0 +1,39 @@
+{
+  "id": "tools",
+  "revision": 1,
+  "modelBinding": {
+    "id": "esmeralda",
+    "revision": 1
+  },
+  "prompts": {
+    "system": {
+      "mode": "reference",
+      "reference": {
+        "id": "default",
+        "revision": 1
+      }
+    }
+  },
+  "permissions": {
+    "allowedTools": [
+      "Read",
+      "InspectFile",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Exec"
+    ],
+    "requireApproval": [
+      "Read",
+      "Write",
+      "Edit",
+      "Exec"
+    ]
+  },
+  "budget": {
+    "maxTurns": 16,
+    "maxOutputTokens": 16384,
+    "timeoutSeconds": 300
+  }
+}

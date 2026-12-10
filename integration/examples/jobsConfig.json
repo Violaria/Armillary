@@ -1,0 +1,11 @@
+{
+  "jobs": {
+    "maxConcurrent": 2,
+    "maxActivePerSession": 4,
+    "descriptions": {
+      "StartJob": "Submit a background job. Use kind command and input with program, arguments array, optional relative cwd and timeoutSeconds. The user approves the complete job plan before submission. Acceptance confirms a job ID, not completion. Do not submit it again to poll its result.",
+      "GetJob": "Get the current state and confirmed execution outcome of a job in this Session. Supply jobId from StartJob.",
+      "CancelJob": "Request cancellation of a job owned by this Session. Supply jobId. Dispatched effects can require reconciliation; cancellation does not undo them."
+    }
+  }
+}

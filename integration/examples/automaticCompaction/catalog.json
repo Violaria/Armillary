@@ -1,0 +1,104 @@
+[
+  {
+    "kind": "recipes",
+    "body": {
+      "budget": {
+        "maxOutputTokens": 8192,
+        "maxTurns": 12,
+        "timeoutSeconds": 180
+      },
+      "id": "automatic",
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 2
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read",
+          "Skill",
+          "CronCreate",
+          "CronList",
+          "CronDelete"
+        ],
+        "requireApproval": [
+          "CronCreate"
+        ]
+      },
+      "prompts": {
+        "system": {
+          "mode": "none"
+        },
+        "compact": {
+          "mode": "reference",
+          "reference": {
+            "id": "contextSummary",
+            "revision": 1
+          }
+        }
+      },
+      "revision": 1,
+      "skillBindings": {
+        "loop": {
+          "id": "sessionLoop",
+          "revision": 1
+        },
+        "review": {
+          "id": "reviewChange",
+          "revision": 1
+        }
+      },
+      "compaction": {
+        "keepRecentRounds": 1,
+        "maxSummaryTokens": 4096,
+        "automatic": {
+          "headroomTokens": 13000,
+          "maxAttemptsPerRun": 2,
+          "maxConsecutiveFailures": 3
+        }
+      }
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "budget": {
+        "maxOutputTokens": 16000,
+        "maxTurns": 6,
+        "timeoutSeconds": 240
+      },
+      "id": "automaticDemo",
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 2
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read"
+        ],
+        "requireApproval": []
+      },
+      "prompts": {
+        "system": {
+          "mode": "none"
+        },
+        "compact": {
+          "mode": "reference",
+          "reference": {
+            "id": "contextSummary",
+            "revision": 1
+          }
+        }
+      },
+      "revision": 1,
+      "compaction": {
+        "keepRecentRounds": 1,
+        "maxSummaryTokens": 4096,
+        "automatic": {
+          "headroomTokens": 118880,
+          "maxAttemptsPerRun": 2,
+          "maxConsecutiveFailures": 3
+        }
+      }
+    }
+  }
+]

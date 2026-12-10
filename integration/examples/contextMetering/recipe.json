@@ -1,0 +1,40 @@
+{
+  "budget": {
+    "maxOutputTokens": 8192,
+    "maxTurns": 12,
+    "timeoutSeconds": 180
+  },
+  "id": "metered",
+  "modelBinding": {
+    "id": "esmeralda",
+    "revision": 2
+  },
+  "permissions": {
+    "allowedTools": [
+      "Read",
+      "Skill",
+      "CronCreate",
+      "CronList",
+      "CronDelete"
+    ],
+    "requireApproval": [
+      "CronCreate"
+    ]
+  },
+  "prompts": {
+    "system": {
+      "mode": "none"
+    }
+  },
+  "revision": 1,
+  "skillBindings": {
+    "loop": {
+      "id": "sessionLoop",
+      "revision": 1
+    },
+    "review": {
+      "id": "reviewChange",
+      "revision": 1
+    }
+  }
+}

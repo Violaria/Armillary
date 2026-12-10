@@ -1,0 +1,18 @@
+{
+  "lexicalCandidates": 50,
+  "denseCandidates": 50,
+  "resultLimit": 8,
+  "rankConstant": 60,
+  "lexicalWeight": 1,
+  "denseWeight": 1,
+  "vectorFailure": "error",
+  "rerankFailure": "error",
+  "rerankCandidates": 40,
+  "rerank": {
+    "id": "rerank",
+    "revision": 1
+  },
+  "expandParent": true,
+  "neighborChunks": 0,
+  "maxEvidenceBytes": 8192
+}

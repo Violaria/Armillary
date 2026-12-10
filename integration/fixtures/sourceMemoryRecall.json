@@ -1,0 +1,928 @@
+{
+  "version": 2,
+  "description": "Hand-authored regression corpus; no model-generated summaries. Report all misses, not a production benchmark.",
+  "sources": [
+    {
+      "id": "zhPort",
+      "language": "zh",
+      "text": "观测台服务侦听端口为 43127，配置记录编号 星月甲17。"
+    },
+    {
+      "id": "zhBackup",
+      "language": "zh",
+      "text": "离线备份每天凌晨三点执行，保留七个版本。恢复前验证原文摘要。"
+    },
+    {
+      "id": "zhTemp",
+      "language": "zh",
+      "text": "暗室温度设定为十八摄氏度，湿度阈值为百分之四十五。"
+    },
+    {
+      "id": "zhName",
+      "language": "zh",
+      "text": "北门望远镜的资产编号为 AX_7291，负责人叫林若初。"
+    },
+    {
+      "id": "zhDelete",
+      "language": "zh",
+      "text": "用户撤回记录后，旧检索页必须屏蔽原文，不得自动补入其他结果。"
+    },
+    {
+      "id": "zhDuration",
+      "language": "zh",
+      "text": "曝光时长为 0.0042 秒，增益为 17.5，传感器面积 36×24 毫米。"
+    },
+    {
+      "id": "enPort",
+      "language": "en",
+      "text": "The spectrometer listens on port 53128. Its calibration tag is Beta_7319."
+    },
+    {
+      "id": "enBackup",
+      "language": "en",
+      "text": "A full archive copy is scheduled at midnight on Friday and kept for thirty days."
+    },
+    {
+      "id": "enTemp",
+      "language": "en",
+      "text": "The greenhouse thermostat is set to nineteen degrees Celsius; humidity must remain below fifty percent."
+    },
+    {
+      "id": "enName",
+      "language": "en",
+      "text": "The west telescope asset is named Orion-42, maintained by Eleanor Voss."
+    },
+    {
+      "id": "enDelete",
+      "language": "en",
+      "text": "Withdrawing access immediately hides previously selected evidence when a page is read again."
+    },
+    {
+      "id": "enDuration",
+      "language": "en",
+      "text": "The detector exposure is 0.0053 seconds at gain 18.25, on a 35 by 23 millimetre sensor."
+    },
+    {
+      "id": "laPort",
+      "language": "la",
+      "text": "Observatorium portum 63129 audit. Nota calibrationis est Gamma_8421."
+    },
+    {
+      "id": "laBackup",
+      "language": "la",
+      "text": "Exemplar archivorum singulis diebus Lunae paratur et per quattuordecim dies servatur."
+    },
+    {
+      "id": "laTemp",
+      "language": "la",
+      "text": "Temperatura cubiculi est viginti gradus. Aqua in aere infra quadraginta partes centesimas manet."
+    },
+    {
+      "id": "laName",
+      "language": "la",
+      "text": "Instrumentum boreale vocatur Saturnus-73. Custos instrumenti est Marcus Valerius."
+    },
+    {
+      "id": "laDelete",
+      "language": "la",
+      "text": "Testimonium revocatum e pagina veteri removetur; novus eventus locum eius non implet."
+    },
+    {
+      "id": "laDuration",
+      "language": "la",
+      "text": "Tempus expositionis est 0.0064 secundorum et amplificatio 19.75. Latus sensoris est 34 millimetra."
+    },
+    {
+      "id": "numericBuild",
+      "language": "numeric",
+      "text": "Build release 2026.11.09-rc.3 uses commit a17f49b8 and ticket INC-004219."
+    },
+    {
+      "id": "numericPath",
+      "language": "numeric",
+      "text": "The exact source path is /srv/observatory/notes/alpha_7302.md, checksum c7a4e9b2d1f8."
+    },
+    {
+      "id": "numericMoney",
+      "language": "numeric",
+      "text": "The invoice total is 123456.78 EUR, order reference PO-009631."
+    },
+    {
+      "id": "numericCoord",
+      "language": "numeric",
+      "text": "Target coordinates: RA 05h 35m 17.3s, declination -05° 23′ 28″, object M42."
+    },
+    {
+      "id": "numericIds",
+      "language": "numeric",
+      "text": "Operations 012345 and 12345 are distinct. The retained batch ID is QX-000073."
+    },
+    {
+      "id": "numericDate",
+      "language": "numeric",
+      "text": "Maintenance starts 2027-02-19T03:17:42Z and ends 2027-02-19T03:22:42Z."
+    },
+    {
+      "id": "zhManual",
+      "language": "zh",
+      "text": "# 望远镜维护手册\n\n## 东塔\n\n润滑周期为九十天，使用低温硅脂。导轨误差超过两角秒时停机校准。\n\n## 西塔\n\n润滑周期为四十五天，使用锂基脂。电机温度超过七十度时停机。\n"
+    },
+    {
+      "id": "enRunbook",
+      "language": "en",
+      "text": "# Ingest pipeline\n\n## Failure of the queue\n\nDrain the consumers, then restart the broker. Messages are retained for six hours.\n\n## Failure of the store\n\nSwitch the writers to the replica and open an incident with the storage group.\n"
+    },
+    {
+      "id": "laLiber",
+      "language": "la",
+      "text": "# Liber observationum\n\n## Nox hiberna\n\nSpecula hora quinta aperitur; vestes graves requiruntur.\n\n## Nox aestiva\n\nSpecula hora nona aperitur; cibus apud custodem servatur.\n"
+    },
+    {
+      "id": "zhQuotaOld",
+      "language": "zh",
+      "text": "三月的磁盘配额为每人二百 GB，超额后停止写入。"
+    },
+    {
+      "id": "zhQuotaNew",
+      "language": "zh",
+      "text": "九月起磁盘配额调整为每人五百 GB，超额后发邮件提醒，不停止写入。"
+    },
+    {
+      "id": "enKeyStaging",
+      "language": "en",
+      "text": "The staging signing key rotates every seven days and lives in the test vault."
+    },
+    {
+      "id": "enKeyProduction",
+      "language": "en",
+      "text": "The production signing key rotates every ninety days and lives in the hardware module."
+    },
+    {
+      "id": "codeRetry",
+      "language": "code",
+      "text": "fn retryDelay(attempt: u32) -> Duration {\n    // Doubles from 200 ms and stops growing at 30 s.\n    Duration::from_millis(200 << attempt.min(7)).min(Duration::from_secs(30))\n}"
+    },
+    {
+      "id": "codeConfig",
+      "language": "code",
+      "text": "maxConnections = 64\nidleTimeoutSeconds = 120\n# The pool refuses new work while draining.\nrefuseWhileDraining = true"
+    },
+    {
+      "id": "logDisk",
+      "language": "code",
+      "text": "2027-03-02T11:04:18Z ERROR mirror-3 write failed: ENOSPC no space left on device (/var/lib/mirror)"
+    },
+    {
+      "id": "logTls",
+      "language": "code",
+      "text": "2027-03-05T07:41:09Z WARN gateway certificate for obs.example.net expires in 6 days"
+    },
+    {
+      "id": "zhDecision",
+      "language": "zh",
+      "text": "会上决定：新的数据目录按观测日期分层，不再按仪器分层，原因是跨仪器比对更常用。"
+    },
+    {
+      "id": "zhPreference",
+      "language": "zh",
+      "text": "报表里的时间一律写成协调世界时，图表标题不加句号。"
+    },
+    {
+      "id": "enDecision",
+      "language": "en",
+      "text": "We chose SQLite over a separate database server because one machine writes and recovery is a file copy."
+    },
+    {
+      "id": "enPreference",
+      "language": "en",
+      "text": "Please keep commit subjects under sixty characters and never squash the calibration branch."
+    },
+    {
+      "id": "zhIncident",
+      "language": "zh",
+      "text": "上周三的中断由过期的时间服务器地址引起：三台采集机时钟漂移十一秒，帧对不齐。更换地址后恢复。"
+    },
+    {
+      "id": "enIncident",
+      "language": "en",
+      "text": "The outage in May came from a full journal partition; log rotation had been disabled during the migration and never restored."
+    },
+    {
+      "id": "zhPeople",
+      "language": "zh",
+      "text": "夜班由苏晚与陆行舟轮值，交接时间是二十二点；陆行舟负责光谱仪，苏晚负责圆顶。"
+    },
+    {
+      "id": "enBudget",
+      "language": "en",
+      "text": "Cooling is budgeted at 18,400 EUR for the year; the dome motor replacement is paid from the capital fund instead."
+    },
+    {
+      "id": "laLex",
+      "language": "la",
+      "text": "Nemo sine lucerna rubra in cameram obscuram intret; qui legem violat, per mensem a specula arcetur."
+    }
+  ],
+  "queries": [
+    {
+      "id": "q01",
+      "source": "zhPort",
+      "query": "43127",
+      "kind": "exact",
+      "language": "zh"
+    },
+    {
+      "id": "q02",
+      "source": "zhBackup",
+      "query": "备份 凌晨",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q03",
+      "source": "zhTemp",
+      "query": "暗室 湿度",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q04",
+      "source": "zhName",
+      "query": "AX_7291",
+      "kind": "identifier",
+      "language": "zh"
+    },
+    {
+      "id": "q05",
+      "source": "zhDelete",
+      "query": "删除后历史搜索页面怎样避免泄露？",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q06",
+      "source": "zhDuration",
+      "query": "0.0042",
+      "kind": "numeric",
+      "language": "zh"
+    },
+    {
+      "id": "q07",
+      "source": "enPort",
+      "query": "53128",
+      "kind": "exact",
+      "language": "en"
+    },
+    {
+      "id": "q08",
+      "source": "enBackup",
+      "query": "archive midnight Friday",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q09",
+      "source": "enTemp",
+      "query": "How warm should the plant enclosure be?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q10",
+      "source": "enName",
+      "query": "Eleanor Voss",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q11",
+      "source": "enDelete",
+      "query": "What happens to old search evidence if permission is removed?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q12",
+      "source": "enDuration",
+      "query": "18.25",
+      "kind": "numeric",
+      "language": "en"
+    },
+    {
+      "id": "q13",
+      "source": "laPort",
+      "query": "63129",
+      "kind": "exact",
+      "language": "la"
+    },
+    {
+      "id": "q14",
+      "source": "laBackup",
+      "query": "archivorum Lunae",
+      "kind": "lexical",
+      "language": "la"
+    },
+    {
+      "id": "q15",
+      "source": "laTemp",
+      "query": "Temperatura cubiculi",
+      "kind": "lexical",
+      "language": "la"
+    },
+    {
+      "id": "q16",
+      "source": "laName",
+      "query": "Marcus Valerius",
+      "kind": "lexical",
+      "language": "la"
+    },
+    {
+      "id": "q17",
+      "source": "laDelete",
+      "query": "Quid fit si testimonium iam revocatum est?",
+      "kind": "paraphrase",
+      "language": "la"
+    },
+    {
+      "id": "q18",
+      "source": "laDuration",
+      "query": "0.0064",
+      "kind": "numeric",
+      "language": "la"
+    },
+    {
+      "id": "q19",
+      "source": "numericBuild",
+      "query": "INC-004219",
+      "kind": "identifier",
+      "language": "numeric"
+    },
+    {
+      "id": "q20",
+      "source": "numericPath",
+      "query": "alpha_7302.md",
+      "kind": "identifier",
+      "language": "numeric"
+    },
+    {
+      "id": "q21",
+      "source": "numericMoney",
+      "query": "123456.78",
+      "kind": "numeric",
+      "language": "numeric"
+    },
+    {
+      "id": "q22",
+      "source": "numericCoord",
+      "query": "-05° 23′ 28″",
+      "kind": "numeric",
+      "language": "numeric"
+    },
+    {
+      "id": "q23",
+      "source": "numericIds",
+      "query": "QX-000073",
+      "kind": "identifier",
+      "language": "numeric"
+    },
+    {
+      "id": "q24",
+      "source": "numericDate",
+      "query": "2027-02-19T03:17:42Z",
+      "kind": "numeric",
+      "language": "numeric"
+    },
+    {
+      "id": "q25",
+      "source": "enBackup",
+      "query": "每周五午夜保存档案的是哪条记录？",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q26",
+      "source": "zhName",
+      "query": "Who maintains the telescope by the north gate?",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q27",
+      "source": "laName",
+      "query": "北边仪器的拉丁语名称和管理人是什么？",
+      "kind": "cross-language",
+      "language": "la"
+    },
+    {
+      "id": "q28",
+      "source": "zhTemp",
+      "query": "At what temperature is the darkroom maintained?",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q29",
+      "source": "zhBackup",
+      "query": "灾备副本什么时候做",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q30",
+      "source": "enPort",
+      "query": "Where can the spectrum measurement device accept connections?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q31",
+      "source": "laPort",
+      "query": "Which network endpoint belongs to the Latin observatory?",
+      "kind": "cross-language",
+      "language": "la"
+    },
+    {
+      "id": "q32",
+      "source": "numericIds",
+      "query": "012345",
+      "kind": "identifier",
+      "language": "numeric"
+    },
+    {
+      "id": "q33",
+      "source": "zhManual",
+      "query": "西塔多久润滑一次",
+      "kind": "heading",
+      "language": "zh"
+    },
+    {
+      "id": "q34",
+      "source": "zhManual",
+      "query": "东塔用什么润滑脂",
+      "kind": "heading",
+      "language": "zh"
+    },
+    {
+      "id": "q35",
+      "source": "zhManual",
+      "query": "导轨误差多大要停机",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q36",
+      "source": "zhManual",
+      "query": "when must the east tower be recalibrated",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q37",
+      "source": "enRunbook",
+      "query": "What do I do when the store fails?",
+      "kind": "heading",
+      "language": "en"
+    },
+    {
+      "id": "q38",
+      "source": "enRunbook",
+      "query": "How long does the broker keep messages?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q39",
+      "source": "enRunbook",
+      "query": "队列故障怎么处理",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q40",
+      "source": "enRunbook",
+      "query": "drain consumers restart broker",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q41",
+      "source": "laLiber",
+      "query": "Quando specula aestate aperitur?",
+      "kind": "heading",
+      "language": "la"
+    },
+    {
+      "id": "q42",
+      "source": "laLiber",
+      "query": "vestes graves",
+      "kind": "lexical",
+      "language": "la"
+    },
+    {
+      "id": "q43",
+      "source": "laLiber",
+      "query": "冬天夜里天文台几点开门",
+      "kind": "cross-language",
+      "language": "la"
+    },
+    {
+      "id": "q44",
+      "source": "zhQuotaNew",
+      "query": "现在每人的磁盘配额是多少",
+      "kind": "temporal",
+      "language": "zh"
+    },
+    {
+      "id": "q45",
+      "source": "zhQuotaOld",
+      "query": "三月时的磁盘配额",
+      "kind": "temporal",
+      "language": "zh"
+    },
+    {
+      "id": "q46",
+      "source": "zhQuotaNew",
+      "query": "超过配额会发邮件吗",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q47",
+      "source": "zhQuotaOld",
+      "query": "什么时候超额会停止写入",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q48",
+      "source": "enKeyProduction",
+      "query": "Where is the production signing key stored?",
+      "kind": "near-duplicate",
+      "language": "en"
+    },
+    {
+      "id": "q49",
+      "source": "enKeyStaging",
+      "query": "How often does the staging key rotate?",
+      "kind": "near-duplicate",
+      "language": "en"
+    },
+    {
+      "id": "q50",
+      "source": "enKeyProduction",
+      "query": "正式环境的签名密钥多久换一次",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q51",
+      "source": "enKeyStaging",
+      "query": "test vault",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q52",
+      "source": "codeRetry",
+      "query": "retryDelay",
+      "kind": "identifier",
+      "language": "code"
+    },
+    {
+      "id": "q53",
+      "source": "codeRetry",
+      "query": "重试的等待时间上限是多少",
+      "kind": "cross-language",
+      "language": "code"
+    },
+    {
+      "id": "q54",
+      "source": "codeRetry",
+      "query": "exponential backoff implementation",
+      "kind": "paraphrase",
+      "language": "code"
+    },
+    {
+      "id": "q55",
+      "source": "codeConfig",
+      "query": "idleTimeoutSeconds",
+      "kind": "identifier",
+      "language": "code"
+    },
+    {
+      "id": "q56",
+      "source": "codeConfig",
+      "query": "连接池最多多少连接",
+      "kind": "cross-language",
+      "language": "code"
+    },
+    {
+      "id": "q57",
+      "source": "codeConfig",
+      "query": "does the pool accept work while shutting down",
+      "kind": "paraphrase",
+      "language": "code"
+    },
+    {
+      "id": "q58",
+      "source": "logDisk",
+      "query": "ENOSPC",
+      "kind": "identifier",
+      "language": "code"
+    },
+    {
+      "id": "q59",
+      "source": "logDisk",
+      "query": "镜像服务器磁盘满了",
+      "kind": "cross-language",
+      "language": "code"
+    },
+    {
+      "id": "q60",
+      "source": "logDisk",
+      "query": "mirror-3 out of disk space",
+      "kind": "paraphrase",
+      "language": "code"
+    },
+    {
+      "id": "q61",
+      "source": "logTls",
+      "query": "证书快到期的是哪个域名",
+      "kind": "cross-language",
+      "language": "code"
+    },
+    {
+      "id": "q62",
+      "source": "logTls",
+      "query": "obs.example.net",
+      "kind": "identifier",
+      "language": "code"
+    },
+    {
+      "id": "q63",
+      "source": "logTls",
+      "query": "TLS expiry warning",
+      "kind": "paraphrase",
+      "language": "code"
+    },
+    {
+      "id": "q64",
+      "source": "zhDecision",
+      "query": "数据目录为什么不按仪器分",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q65",
+      "source": "zhDecision",
+      "query": "目录分层的决定",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q66",
+      "source": "zhDecision",
+      "query": "How did we decide to organise the data directories?",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q67",
+      "source": "zhPreference",
+      "query": "报表的时间用什么时区",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q68",
+      "source": "zhPreference",
+      "query": "图表标题要加句号吗",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q69",
+      "source": "zhPreference",
+      "query": "which time zone belongs in reports",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q70",
+      "source": "enDecision",
+      "query": "Why is there no database server?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q71",
+      "source": "enDecision",
+      "query": "为什么用 SQLite",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q72",
+      "source": "enDecision",
+      "query": "recovery is a file copy",
+      "kind": "exact",
+      "language": "en"
+    },
+    {
+      "id": "q73",
+      "source": "enPreference",
+      "query": "commit message length",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q74",
+      "source": "enPreference",
+      "query": "哪个分支不能压缩合并",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q75",
+      "source": "enPreference",
+      "query": "squash calibration branch",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q76",
+      "source": "zhIncident",
+      "query": "上次采集中断是什么原因",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q77",
+      "source": "zhIncident",
+      "query": "时钟漂移",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q78",
+      "source": "zhIncident",
+      "query": "Why were the frames misaligned?",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q79",
+      "source": "enIncident",
+      "query": "What caused the May outage?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q80",
+      "source": "enIncident",
+      "query": "五月的故障为什么日志分区会满",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q81",
+      "source": "enIncident",
+      "query": "log rotation disabled",
+      "kind": "lexical",
+      "language": "en"
+    },
+    {
+      "id": "q82",
+      "source": "zhPeople",
+      "query": "谁负责圆顶",
+      "kind": "paraphrase",
+      "language": "zh"
+    },
+    {
+      "id": "q83",
+      "source": "zhPeople",
+      "query": "夜班几点交接",
+      "kind": "lexical",
+      "language": "zh"
+    },
+    {
+      "id": "q84",
+      "source": "zhPeople",
+      "query": "Who looks after the spectrograph at night?",
+      "kind": "cross-language",
+      "language": "zh"
+    },
+    {
+      "id": "q85",
+      "source": "enBudget",
+      "query": "How much money is set aside for cooling?",
+      "kind": "paraphrase",
+      "language": "en"
+    },
+    {
+      "id": "q86",
+      "source": "enBudget",
+      "query": "圆顶电机的钱从哪里出",
+      "kind": "cross-language",
+      "language": "en"
+    },
+    {
+      "id": "q87",
+      "source": "enBudget",
+      "query": "18,400",
+      "kind": "numeric",
+      "language": "en"
+    },
+    {
+      "id": "q88",
+      "source": "laLex",
+      "query": "Quae poena est ei qui cameram obscuram sine lucerna rubra intrat?",
+      "kind": "paraphrase",
+      "language": "la"
+    },
+    {
+      "id": "q89",
+      "source": "laLex",
+      "query": "进暗室要带什么灯",
+      "kind": "cross-language",
+      "language": "la"
+    },
+    {
+      "id": "q90",
+      "source": "laLex",
+      "query": "lucerna rubra",
+      "kind": "lexical",
+      "language": "la"
+    },
+    {
+      "id": "q91",
+      "source": null,
+      "query": "月球背面基地的供水方案是什么",
+      "kind": "unanswerable",
+      "language": "zh"
+    },
+    {
+      "id": "q92",
+      "source": null,
+      "query": "怎么做红烧排骨",
+      "kind": "unanswerable",
+      "language": "zh"
+    },
+    {
+      "id": "q93",
+      "source": null,
+      "query": "南塔多久润滑一次",
+      "kind": "unanswerable",
+      "language": "zh"
+    },
+    {
+      "id": "q94",
+      "source": null,
+      "query": "去年的机票报销流程",
+      "kind": "unanswerable",
+      "language": "zh"
+    },
+    {
+      "id": "q95",
+      "source": null,
+      "query": "What is the capital of Mongolia?",
+      "kind": "unanswerable",
+      "language": "en"
+    },
+    {
+      "id": "q96",
+      "source": null,
+      "query": "How do I renew a passport?",
+      "kind": "unanswerable",
+      "language": "en"
+    },
+    {
+      "id": "q97",
+      "source": null,
+      "query": "Which violin concerto was played in June?",
+      "kind": "unanswerable",
+      "language": "en"
+    },
+    {
+      "id": "q98",
+      "source": null,
+      "query": "the development signing key owner phone number",
+      "kind": "unanswerable",
+      "language": "en"
+    },
+    {
+      "id": "q99",
+      "source": null,
+      "query": "Quot naves in portu Ostiensi sunt?",
+      "kind": "unanswerable",
+      "language": "la"
+    },
+    {
+      "id": "q100",
+      "source": null,
+      "query": "ZX_0000",
+      "kind": "unanswerable",
+      "language": "numeric"
+    }
+  ]
+}

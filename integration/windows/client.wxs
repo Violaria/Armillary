@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Armillary CLI" Language="1033" Version="$(var.Version)"
+           Manufacturer="Stardust Reverie Technology" UpgradeCode="0124E757-0CDF-46C3-BBF1-67D16B97869D">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer Armillary CLI is installed."/>
+    <Media Id="1" Cabinet="client.cab" EmbedCab="yes"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="Armillary">
+            <Component Id="Client" Guid="233C633F-A919-4294-97C9-E859A5932983" Win64="yes">
+              <File Id="ArmillaryExe" Name="armillary.exe" Source="armillary.exe"/>
+              <RegistryValue Root="HKCU" Key="Software\Armillary\CLI" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes"/>
+              <RemoveFolder Id="RemoveClient" On="uninstall"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="Armillary CLI" Level="1"><ComponentRef Id="Client"/></Feature>
+  </Product>
+</Wix>

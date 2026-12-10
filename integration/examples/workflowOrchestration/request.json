@@ -1,0 +1,9 @@
+{
+  "kind": "escapement",
+  "input": {
+    "workflow": "review",
+    "input": {
+      "task": "请用 Read 阅读工作区的 README.md，写一段面向新用户的中文项目介绍。说明用途与使用入口，不编造功能。"
+    }
+  }
+}

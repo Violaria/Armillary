@@ -1,0 +1,10 @@
+{
+  "id": "imageOcr",
+  "revision": 1,
+  "capability": {"id": "vision.ocr", "revision": 1},
+  "instance": {"id": "ocrLocal", "revision": 1},
+  "model": "ocr",
+  "parameters": {},
+  "timeoutSeconds": 30,
+  "maxOutputBytes": 262144
+}

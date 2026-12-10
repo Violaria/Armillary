@@ -1,0 +1,305 @@
+[
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "research",
+      "revision": 1,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "minItems": 2,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "query",
+          "documents"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "embedding",
+          "ranking"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "embed",
+          "kind": "capability",
+          "config": {
+            "binding": "embed"
+          },
+          "input": {
+            "texts": {
+              "$input": "/documents"
+            }
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 120,
+          "maxAttempts": 2
+        },
+        {
+          "id": "rerank",
+          "kind": "capability",
+          "config": {
+            "binding": "rerank"
+          },
+          "input": {
+            "query": {
+              "$input": "/query"
+            },
+            "documents": {
+              "$input": "/documents"
+            },
+            "topN": 2
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 120,
+          "maxAttempts": 2
+        },
+        {
+          "id": "result",
+          "kind": "value",
+          "config": {},
+          "input": {
+            "embedding": {
+              "$step": "embed",
+              "pointer": "/output"
+            },
+            "ranking": {
+              "$step": "rerank",
+              "pointer": "/output"
+            }
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 120,
+          "maxAttempts": 2
+        }
+      ],
+      "output": {
+        "$step": "result",
+        "pointer": ""
+      },
+      "maxConcurrent": 2,
+      "timeoutSeconds": 300
+    }
+  },
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "researchReusable",
+      "revision": 1,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "documents": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "minItems": 2,
+            "maxItems": 32
+          }
+        },
+        "required": [
+          "query",
+          "documents"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "required": [
+          "embedding",
+          "ranking"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "research",
+          "kind": "subflow",
+          "config": {
+            "workflow": "research"
+          },
+          "input": {
+            "$input": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 300,
+          "maxAttempts": 2
+        }
+      ],
+      "output": {
+        "$step": "research",
+        "pointer": ""
+      },
+      "maxConcurrent": 1,
+      "timeoutSeconds": 300
+    }
+  },
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "researchBatch",
+      "revision": 1,
+      "inputSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            },
+            "documents": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8192
+              },
+              "minItems": 2,
+              "maxItems": 32
+            }
+          },
+          "required": [
+            "query",
+            "documents"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 4
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "embedding",
+            "ranking"
+          ]
+        },
+        "maxItems": 4
+      },
+      "nodes": [
+        {
+          "id": "items",
+          "kind": "foreach",
+          "config": {
+            "workflow": "reusable",
+            "maxItems": 4
+          },
+          "input": {
+            "$input": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 300,
+          "maxAttempts": 2
+        }
+      ],
+      "output": {
+        "$step": "items",
+        "pointer": ""
+      },
+      "maxConcurrent": 2,
+      "timeoutSeconds": 300
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "id": "escapementBatch",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 1
+      },
+      "prompts": {
+        "system": {
+          "mode": "reference",
+          "reference": {
+            "id": "default",
+            "revision": 1
+          }
+        }
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read",
+          "InspectFile",
+          "Write",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Exec",
+          "StartJob",
+          "GetJob",
+          "CancelJob",
+          "CallCapability"
+        ],
+        "requireApproval": [
+          "Read",
+          "Write",
+          "Edit",
+          "Exec",
+          "StartJob"
+        ]
+      },
+      "budget": {
+        "maxTurns": 16,
+        "maxOutputTokens": 16384,
+        "timeoutSeconds": 300
+      },
+      "capabilityBindings": {
+        "embed": {
+          "id": "embed",
+          "revision": 1
+        },
+        "rerank": {
+          "id": "rerank",
+          "revision": 1
+        },
+        "embedCpu": {
+          "id": "embedCpu",
+          "revision": 1
+        }
+      },
+      "workflowBindings": {
+        "research": {
+          "id": "research",
+          "revision": 1
+        },
+        "reusable": {
+          "id": "researchReusable",
+          "revision": 1
+        },
+        "batch": {
+          "id": "researchBatch",
+          "revision": 1
+        }
+      }
+    }
+  }
+]

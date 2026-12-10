@@ -1,0 +1,55 @@
+{
+  "id": "memoryDraft",
+  "revision": 1,
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      },
+      "sources": {
+        "type": "array",
+        "items": {
+          "type": "object"
+        },
+        "minItems": 1,
+        "maxItems": 8,
+        "uniqueItems": true
+      }
+    },
+    "required": [
+      "question",
+      "sources"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object"
+  },
+  "nodes": [
+    {
+      "id": "draft",
+      "kind": "memoryDraft",
+      "config": {
+        "archive": "project",
+        "model": "advisor",
+        "prompt": "memoryDraft",
+        "maxOutputTokens": 512
+      },
+      "input": {
+        "$input": ""
+      },
+      "dependsOn": [],
+      "timeoutSeconds": 45,
+      "maxAttempts": 1
+    }
+  ],
+  "output": {
+    "$step": "draft",
+    "pointer": ""
+  },
+  "maxConcurrent": 1,
+  "timeoutSeconds": 60
+}

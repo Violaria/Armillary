@@ -1,0 +1,5 @@
+{
+  "toolDescriptions": {
+    "Skill": "Load one of the Session-bound skills listed below when it is relevant. Pass the catalog alias as skill and the original arguments as args. The resulting instructions apply within the existing tools, permissions and budget."
+  }
+}

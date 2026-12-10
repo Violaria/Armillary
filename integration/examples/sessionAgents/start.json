@@ -1,0 +1,15 @@
+{
+  "agent": "helper",
+  "input": "Read README.md and describe this project in three sentences.",
+  "origin": {
+    "kind": "host"
+  },
+  "contextMode": "empty",
+  "mode": "background",
+  "budget": {
+    "maxTurns": 8,
+    "maxOutputTokens": 8192,
+    "maxTokensPerTurn": 2048,
+    "timeoutSeconds": 180
+  }
+}

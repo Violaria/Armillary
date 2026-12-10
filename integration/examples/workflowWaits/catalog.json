@@ -1,0 +1,127 @@
+[
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "delayNote",
+      "revision": 1,
+      "inputSchema": {},
+      "outputSchema": {},
+      "nodes": [
+        {
+          "id": "wait",
+          "kind": "wait",
+          "config": {
+            "seconds": 3
+          },
+          "input": {
+            "$input": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 3600,
+          "maxAttempts": 1
+        },
+        {
+          "id": "result",
+          "kind": "value",
+          "config": {},
+          "input": {
+            "$step": "wait",
+            "pointer": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 30,
+          "maxAttempts": 1
+        }
+      ],
+      "output": {
+        "$step": "result",
+        "pointer": ""
+      },
+      "maxConcurrent": 1,
+      "timeoutSeconds": 3600
+    }
+  },
+  {
+    "kind": "workflows",
+    "body": {
+      "id": "awaitInput",
+      "revision": 1,
+      "inputSchema": {},
+      "outputSchema": {},
+      "nodes": [
+        {
+          "id": "wait",
+          "kind": "wait",
+          "config": {
+            "signal": "continue"
+          },
+          "input": {
+            "$input": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 86400,
+          "maxAttempts": 1
+        },
+        {
+          "id": "result",
+          "kind": "value",
+          "config": {},
+          "input": {
+            "$step": "wait",
+            "pointer": ""
+          },
+          "dependsOn": [],
+          "timeoutSeconds": 30,
+          "maxAttempts": 1
+        }
+      ],
+      "output": {
+        "$step": "result",
+        "pointer": ""
+      },
+      "maxConcurrent": 1,
+      "timeoutSeconds": 86400
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "id": "escapementWaits",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 1
+      },
+      "workflowBindings": {
+        "timer": {
+          "id": "delayNote",
+          "revision": 1
+        },
+        "signal": {
+          "id": "awaitInput",
+          "revision": 1
+        }
+      },
+      "prompts": {
+        "system": {
+          "mode": "none"
+        }
+      },
+      "permissions": {
+        "allowedTools": [
+          "StartJob",
+          "GetJob",
+          "CancelJob"
+        ],
+        "requireApproval": [
+          "StartJob"
+        ]
+      },
+      "budget": {
+        "maxTurns": 6,
+        "maxOutputTokens": 8192,
+        "timeoutSeconds": 300
+      }
+    }
+  }
+]

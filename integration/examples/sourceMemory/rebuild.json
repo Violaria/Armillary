@@ -1,0 +1,15 @@
+{
+  "operationId": "initial-project-index",
+  "chunking": {
+    "maxBytes": 2048,
+    "overlapBytes": 128,
+    "maxChunks": 4096
+  },
+  "embedding": {
+    "binding": {
+      "id": "embed",
+      "revision": 1
+    },
+    "dimensions": 1024
+  }
+}

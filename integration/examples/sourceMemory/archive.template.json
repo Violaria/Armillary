@@ -1,0 +1,18 @@
+{
+  "id": "projectOriginals",
+  "revision": 1,
+  "identity": {
+    "authority": "REPLACE_WITH_HOST_ID",
+    "spaceId": "projectOriginals"
+  },
+  "scope": {
+    "kind": "project",
+    "key": "project"
+  },
+  "workspaceIds": [
+    "project"
+  ],
+  "maxSourceBytes": 262144,
+  "maxTotalBytes": 134217728,
+  "maxVersions": 10000
+}

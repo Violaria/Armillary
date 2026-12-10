@@ -1,0 +1,7 @@
+{
+  "AgentStart": "Delegate a bounded task to a configured Session Agent. Foreground waits at most waitMs; background returns the durable Agent and execution IDs. The Host supplies origin; choose an explicit budget. Read child results through AgentResult.",
+  "AgentContinue": "Continue an existing completed Agent identity with new input and a new explicit budget. Reuses private history; never use this to recover interrupted unknown effects.",
+  "AgentSend": "Deliver a bounded message into an existing Agent inbox. This does not start a completed or interrupted execution.",
+  "AgentResult": "Inspect an Agent execution and its final result; optionally wait at most 30000 ms. Use the accepted Agent and execution IDs.",
+  "AgentStop": "Stop the selected Agent and its execution descendants without stopping sibling Agents."
+}

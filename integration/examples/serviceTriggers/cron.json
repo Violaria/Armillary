@@ -1,0 +1,33 @@
+{
+  "expectedVersion": 0,
+  "definition": {
+    "revision": 1,
+    "recipe": {
+      "id": "escapementWaits",
+      "revision": 1
+    },
+    "workspaceId": "project",
+    "action": {
+      "kind": "workflow",
+      "workflow": "timer",
+      "input": {
+        "note": "Review scheduled work"
+      },
+      "eventPayload": false
+    },
+    "overlap": "defer",
+    "expiresAtUnixMs": 0,
+    "id": "weekdayNote",
+    "schedule": {
+      "kind": "cron",
+      "expression": "0 9 * * 1-5",
+      "timezone": "Europe/London",
+      "fold": "first",
+      "gap": "skip",
+      "recurring": true,
+      "missedPolicy": "review",
+      "graceSeconds": 60,
+      "jitterSeconds": 0
+    }
+  }
+}

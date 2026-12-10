@@ -1,0 +1,11 @@
+{
+  "id": "terminal",
+  "revision": 1,
+  "modelBinding": {"id": "esmeralda", "revision": 1},
+  "prompts": {"system": {"mode": "none"}},
+  "permissions": {
+    "allowedTools": ["StartJob", "GetJob", "CancelJob", "InteractJob"],
+    "requireApproval": ["StartJob", "InteractJob"]
+  },
+  "budget": {"maxTurns": 8, "maxOutputTokens": 8192, "timeoutSeconds": 300}
+}

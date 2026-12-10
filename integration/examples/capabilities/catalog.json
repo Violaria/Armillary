@@ -1,0 +1,306 @@
+[
+  {
+    "kind": "capabilities",
+    "body": {
+      "id": "text.embedding",
+      "revision": 1,
+      "version": "1.0.0",
+      "streaming": false,
+      "sideEffect": "none",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "texts": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            }
+          }
+        },
+        "required": [
+          "texts"
+        ],
+        "additionalProperties": false
+      },
+      "parametersSchema": {
+        "type": "object",
+        "properties": {
+          "dimensions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "vectors": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16384,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "dimensions": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 16384
+          }
+        },
+        "required": [
+          "vectors",
+          "dimensions"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "kind": "capabilities",
+    "body": {
+      "id": "text.rerank",
+      "revision": 1,
+      "version": "1.0.0",
+      "streaming": false,
+      "sideEffect": "none",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8192
+          },
+          "documents": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 8192
+            }
+          },
+          "topN": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 64
+          }
+        },
+        "required": [
+          "query",
+          "documents"
+        ],
+        "additionalProperties": false
+      },
+      "parametersSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "rankings": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 64,
+            "items": {
+              "type": "object",
+              "properties": {
+                "index": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 63
+                },
+                "score": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "index",
+                "score"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "rankings"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  {
+    "kind": "instances",
+    "body": {
+      "id": "infinityLocal",
+      "revision": 1,
+      "driver": "openaiEmbeddings",
+      "endpoint": "http://127.0.0.1:8180",
+      "resourceGroup": "local-gpu",
+      "maxConcurrency": 1,
+      "parameters": {}
+    }
+  },
+  {
+    "kind": "capabilityBindings",
+    "body": {
+      "id": "embed",
+      "revision": 1,
+      "capability": {
+        "id": "text.embedding",
+        "revision": 1
+      },
+      "instance": {
+        "id": "infinityLocal",
+        "revision": 1
+      },
+      "model": "bge-m3",
+      "parameters": {},
+      "timeoutSeconds": 120,
+      "maxOutputBytes": 1048576
+    }
+  },
+  {
+    "kind": "instances",
+    "body": {
+      "id": "rerankLocal",
+      "revision": 1,
+      "driver": "cohereRerank",
+      "endpoint": "http://127.0.0.1:8104",
+      "resourceGroup": "local-gpu",
+      "maxConcurrency": 1,
+      "parameters": {}
+    }
+  },
+  {
+    "kind": "capabilityBindings",
+    "body": {
+      "id": "rerank",
+      "revision": 1,
+      "capability": {
+        "id": "text.rerank",
+        "revision": 1
+      },
+      "instance": {
+        "id": "rerankLocal",
+        "revision": 1
+      },
+      "model": "llama-nemotron-rerank-1b-v2",
+      "parameters": {},
+      "timeoutSeconds": 120,
+      "maxOutputBytes": 1048576
+    }
+  },
+  {
+    "kind": "instances",
+    "body": {
+      "id": "ollamaLocal",
+      "revision": 1,
+      "driver": "ollamaEmbed",
+      "endpoint": "http://127.0.0.1:11434",
+      "resourceGroup": "local-cpu",
+      "maxConcurrency": 1,
+      "parameters": {
+        "numGpu": 0,
+        "keepAliveSeconds": 0
+      }
+    }
+  },
+  {
+    "kind": "capabilityBindings",
+    "body": {
+      "id": "embedCpu",
+      "revision": 1,
+      "capability": {
+        "id": "text.embedding",
+        "revision": 1
+      },
+      "instance": {
+        "id": "ollamaLocal",
+        "revision": 1
+      },
+      "model": "bge-m3:latest",
+      "parameters": {},
+      "timeoutSeconds": 120,
+      "maxOutputBytes": 1048576
+    }
+  },
+  {
+    "kind": "recipes",
+    "body": {
+      "id": "capabilities",
+      "revision": 1,
+      "modelBinding": {
+        "id": "esmeralda",
+        "revision": 1
+      },
+      "prompts": {
+        "system": {
+          "mode": "reference",
+          "reference": {
+            "id": "default",
+            "revision": 1
+          }
+        }
+      },
+      "permissions": {
+        "allowedTools": [
+          "Read",
+          "InspectFile",
+          "Write",
+          "Edit",
+          "Glob",
+          "Grep",
+          "Exec",
+          "StartJob",
+          "GetJob",
+          "CancelJob",
+          "CallCapability"
+        ],
+        "requireApproval": [
+          "Read",
+          "Write",
+          "Edit",
+          "Exec",
+          "StartJob"
+        ]
+      },
+      "budget": {
+        "maxTurns": 16,
+        "maxOutputTokens": 16384,
+        "timeoutSeconds": 300
+      },
+      "capabilityBindings": {
+        "embed": {
+          "id": "embed",
+          "revision": 1
+        },
+        "rerank": {
+          "id": "rerank",
+          "revision": 1
+        },
+        "embedCpu": {
+          "id": "embedCpu",
+          "revision": 1
+        }
+      }
+    }
+  }
+]

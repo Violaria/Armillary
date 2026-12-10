@@ -1,0 +1,12 @@
+# Keep normal development and test builds small on shared workstations.
+# Release profiles are unchanged; the packager shares one consumer target.
+[build]
+jobs = 2
+
+[profile.dev]
+debug = 0
+incremental = false
+
+[profile.test]
+debug = 0
+incremental = false

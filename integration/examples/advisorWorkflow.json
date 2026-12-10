@@ -1,0 +1,49 @@
+{
+  "id": "advisor",
+  "revision": 1,
+  "inputSchema": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8192
+      },
+      "context": {
+        "type": "string",
+        "maxLength": 32768
+      }
+    },
+    "required": [
+      "question",
+      "context"
+    ],
+    "additionalProperties": false
+  },
+  "outputSchema": {
+    "type": "object"
+  },
+  "nodes": [
+    {
+      "id": "consult",
+      "kind": "advisor",
+      "config": {
+        "model": "advisor",
+        "prompt": "advisor",
+        "maxOutputTokens": 512
+      },
+      "input": {
+        "$input": ""
+      },
+      "dependsOn": [],
+      "timeoutSeconds": 45,
+      "maxAttempts": 1
+    }
+  ],
+  "output": {
+    "$step": "consult",
+    "pointer": ""
+  },
+  "maxConcurrent": 1,
+  "timeoutSeconds": 60
+}

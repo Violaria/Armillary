@@ -1,0 +1,79 @@
+[
+  {
+    "kind": "researchScopes",
+    "body": {
+      "id": "localSearch",
+      "revision": 1,
+      "publicWeb": false,
+      "allowedOrigins": [
+        "http://127.0.0.1:7888"
+      ],
+      "allowedPorts": [
+        7888
+      ],
+      "egressRef": "internal",
+      "maxRedirects": 0,
+      "timeoutMs": 60000,
+      "maxWireBytes": 1048576,
+      "maxDecodedBytes": 2097152,
+      "maxTextBytes": 100000
+    }
+  },
+  {
+    "kind": "researchScopes",
+    "body": {
+      "id": "publicWeb",
+      "revision": 1,
+      "publicWeb": true,
+      "allowedOrigins": [],
+      "allowedPorts": [
+        80,
+        443
+      ],
+      "egressRef": "proxy",
+      "maxRedirects": 5,
+      "timeoutMs": 60000,
+      "maxWireBytes": 1048576,
+      "maxDecodedBytes": 2097152,
+      "maxTextBytes": 100000
+    }
+  },
+  {
+    "kind": "searchInstances",
+    "body": {
+      "id": "local",
+      "revision": 1,
+      "provider": "searxng",
+      "endpoint": "http://127.0.0.1:7888/search",
+      "scope": {
+        "id": "localSearch",
+        "revision": 1
+      },
+      "maxConcurrency": 2
+    }
+  },
+  {
+    "kind": "searchRecipes",
+    "body": {
+      "id": "web",
+      "revision": 1,
+      "instance": {
+        "id": "local",
+        "revision": 1
+      },
+      "nativeParameters": {
+        "query": {
+          "categories": "general",
+          "language": "en",
+          "safesearch": 1
+        }
+      },
+      "allowedOverrides": [
+        "/query/pageno"
+      ],
+      "allowedDomains": [],
+      "blockedDomains": [],
+      "maxResults": 20
+    }
+  }
+]

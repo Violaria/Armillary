@@ -117,7 +117,7 @@ def main():
                 '--release',
                 '--locked',
                 '-p',
-                'armillaryTools',
+                'ArmillaryTools',
                 '--bin',
                 'armillaryPty',
                 '--target-dir',

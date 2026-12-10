@@ -13,14 +13,18 @@ import sys
 
 root = Path(__file__).resolve().parents[2]
 PATTERN = re.compile(r'\.unwrap_or_default\(|\.unwrap_or\(|\.unwrap_or_else\(|\blet _ =')
-GENERATED = ('messages.rs', 'generated.rs')
-SOURCES = {'Runtime': 'src/Runtime/crates', 'Server': 'src/Server/crates', 'Client': 'src/Client/cli/src'}
+GENERATED = ('Messages.rs', 'Generated.rs')
+SOURCES = {
+    'Runtime': ['src/Runtime/crates'],
+    'Server': ['src/Server/crates'],
+    'Client': ['src/Client/cli/src', 'src/Client/core/src'],
+}
 approved = json.loads(sys.argv[1])
 failures = []
-for name, source in SOURCES.items():
+for name, directories in SOURCES.items():
     count = 0
-    for path in (root / source).rglob('*.rs'):
-        if 'tests' in path.parts or path.name in GENERATED or path.name == 'tests.rs' or path.name.endswith('Tests.rs'):
+    for path in (path for directory in directories for path in (root / directory).rglob('*.rs')):
+        if {'tests', 'Tests'}.intersection(path.parts) or path.name in GENERATED or path.name.endswith('Tests.rs'):
             continue
         count += len(PATTERN.findall(path.read_text()))
     if count > approved[name]:

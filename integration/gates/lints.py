@@ -10,7 +10,7 @@ SOURCES = {
     'src/Protocol': ['bindings/rust'],
     'src/Runtime': ['crates'],
     'src/Server': ['crates'],
-    'src/Client': ['cli'],
+    'src/Client': ['cli', 'core'],
 }
 SUPPRESSION = re.compile(r'#!?\[\s*(allow|expect)\s*\(')
 failures = []
@@ -28,7 +28,7 @@ for repository, sources in SOURCES.items():
         failures.append(f'{repository}: unsafe_code is not forbidden')
     for source in sources:
         for path in (root / repository / source).rglob('*.rs'):
-            if 'target' in path.parts or path.name == 'generated.rs':
+            if 'target' in path.parts or path.name == 'Generated.rs':
                 continue
             for number, line in enumerate(path.read_text().split('\n'), 1):
                 if SUPPRESSION.search(line):

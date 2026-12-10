@@ -44,6 +44,14 @@
       ]
     },
     {
+      "id": "CrateNames",
+      "rule": "VI",
+      "command": [
+        "python3",
+        "integration/gates/CrateNames.py"
+      ]
+    },
+    {
       "id": "rustNames",
       "rule": "VI",
       "command": [
@@ -53,11 +61,12 @@
         "src/Runtime/crates",
         "src/Server/crates",
         "src/Client/cli",
+        "src/Client/core",
         "--check"
       ],
       "environment": {
-        "CAMEL_CRATES": "[\"armillaryCore\",\"armillaryStore\",\"armillaryDrivers\",\"armillaryTools\",\"armillaryHost\",\"armillaryMemoryIndex\",\"armillaryGateway\",\"armillaryProtocol\",\"armillarium\",\"armillaryCli\"]",
-        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\"]"
+        "CAMEL_CRATES": "[\"ArmillaryCore\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryHost\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryCli\"]",
+        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\"]"
       }
     },
     {

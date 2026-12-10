@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check, or rewrite, first-party Rust identifiers as camelCase.
+"""Check migrated Rust names or convert remaining first-party snake_case tokens to PascalCase.
 
 Usage: rustNames.py <root>... --check
        rustNames.py <root>... [--declare=<root>] [--write] [--report=FILE]
@@ -51,12 +51,12 @@ FOREIGN = set(json.loads(os.environ.get('CAMEL_FOREIGN', '[]')))
 SERDE_PATH_KEYS = {'default', 'with', 'serialize_with', 'deserialize_with', 'skip_serializing_if'}
 
 
-def camel(name):
+def Pascal(name):
     lead = len(name) - len(name.lstrip('_'))
     core = name.strip('_')
     trail = len(name) - lead - len(core)
     parts = [part for part in core.split('_') if part]
-    out = parts[0] + ''.join(part[0].upper() + part[1:] for part in parts[1:])
+    out = ''.join(part[0].upper() + part[1:] for part in parts)
     return '_' * lead + out + '_' * trail
 
 
@@ -250,6 +250,8 @@ def foreignRanges(f, traits):
 def attributeRanges(f):
     ranges = []
     for s in range(len(f.sig)):
+        if f.tok(s) == 'cfg' and f.tok(s + 1) == '!' and f.tok(s + 2) == '(':
+            ranges.append((s, matching(f, s + 2, '(', ')')))
         if f.tok(s) == '#':
             k = s + 1
             if f.tok(k) == '!':
@@ -322,7 +324,7 @@ def plan(f, decl, firstRoots, report):
                 edits[index] = (
                     '"'
                     + '::'.join(
-                        camel(part) if SNAKE.match(part) else part for part in (m.group(1) + m.group(2)).split('::')
+                        Pascal(part) if SNAKE.match(part) else part for part in (m.group(1) + m.group(2)).split('::')
                     )
                     + '"'
                 )
@@ -369,7 +371,7 @@ def plan(f, decl, firstRoots, report):
                 continue
         elif bare in foreignNames:
             continue
-        edits[index] = ('r#' if raw else '') + camel(bare)
+        edits[index] = ('r#' if raw else '') + Pascal(bare)
     return edits
 
 
@@ -420,13 +422,13 @@ def formatStrings(f):
 def renameFormat(literal):
     def replace(match):
         name = match.group(1)
-        return '{' + (camel(name) if SNAKE.match(name) else name) + match.group(2) + '}'
+        return '{' + (Pascal(name) if SNAKE.match(name) else name) + match.group(2) + '}'
 
     return re.sub(r'(?<!\{)\{([A-Za-z_][A-Za-z0-9_]*)((?::[^{}]*)?)\}(?!\})', replace, literal)
 
 
 def serdeRenames(f, edits):
-    """Explicit wire names for serialized fields whose container has no camelCase rule.
+    """Explicit wire names for serialized fields to preserve existing contracts.
 
     Returns {token index: text to insert before that token}.
     """
@@ -436,8 +438,6 @@ def serdeRenames(f, edits):
             continue
         header = attributesBefore(f, s)
         if not re.search(r'\b(Serialize|Deserialize)\b', header):
-            continue
-        if re.search(r'rename_all\s*=\s*"camelCase"', header):
             continue
         rule = re.search(r'rename_all\s*=\s*"([^"]+)"', header)
         k = s + 2
@@ -483,6 +483,8 @@ def applyRule(name, rule):
         return '-'.join(parts)
     if rule == 'SCREAMING_SNAKE_CASE':
         return name.upper()
+    if rule == 'camelCase':
+        return parts[0] + ''.join(part.capitalize() for part in parts[1:])
     if rule == 'PascalCase':
         return ''.join(part.capitalize() for part in parts)
     if rule == 'lowercase':
@@ -525,7 +527,7 @@ def serdePaths(f, decl):
                 new = re.sub(
                     r'[A-Za-z_][A-Za-z0-9_]*',
                     lambda m: (
-                        camel(m.group(0))
+                        Pascal(m.group(0))
                         if SNAKE.match(m.group(0))
                         and (m.group(0) in decl['functions'] or m.group(0) in decl['modules'])
                         else m.group(0)
@@ -536,7 +538,7 @@ def serdePaths(f, decl):
                     edits[f.sig[s]] = new
             if f.kind(s) == 'str' and f.tok(s - 1) == '=' and f.tok(s - 2) == 'path':
                 literal = f.tok(s)
-                new = re.sub(r'[a-z0-9]+(?:_[a-z0-9]+)+(?=\.rs|/)', lambda m: camel(m.group(0)), literal)
+                new = re.sub(r'[a-z0-9]+(?:_[a-z0-9]+)+(?=\.rs|/)', lambda m: Pascal(m.group(0)), literal)
                 if new != literal:
                     edits[f.sig[s]] = new
     return edits
@@ -556,6 +558,7 @@ def render(f, edits, inserts):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     write = '--write' in sys.argv
+    Rewrites = {}
     paths = []
     for root in args:
         for base, dirs, names in os.walk(root):
@@ -577,6 +580,20 @@ def main():
     renames = []
     findings = []
     for f in files:
+        if '--check' in sys.argv:
+            Stem = os.path.basename(f.path)[:-3]
+            if Stem not in ('build', 'lib', 'main', 'mod') and not re.fullmatch(r'[A-Z][A-Za-z0-9]*', Stem):
+                findings.append(f'{f.path}: Rust source file must use PascalCase')
+            Protocol = 'bindings/rust/src/' in f.path.replace(os.sep, '/')
+            for Index in range(len(f.sig) - 2):
+                if f.tok(Index) == 'mod' and f.tok(Index + 2) in {';', '{'}:
+                    Module = f.tok(Index + 1)
+                    if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', Module):
+                        findings.append(f'{f.path}: module must use PascalCase: {Module}')
+                if Protocol and f.tok(Index) == 'pub' and f.tok(Index + 1) in {'fn', 'const'}:
+                    Export = f.tok(Index + 2)
+                    if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', Export) or len(Export) > 1 and Export.isupper():
+                        findings.append(f'{f.path}: public Protocol symbol must use PascalCase: {Export}')
         edits = plan(f, decl, firstRoots, report)
         inserts = serdeRenames(f, edits)
         edits.update(serdePaths(f, decl))
@@ -585,7 +602,7 @@ def main():
         base = os.path.basename(f.path)[:-3]
         directory = os.path.dirname(f.path)
         if SNAKE.match(base):
-            target = os.path.join(directory, camel(base) + '.rs')
+            target = os.path.join(directory, Pascal(base) + '.rs')
         if new != f.text or target != f.path:
             changed += 1
             for index in sorted(edits):
@@ -593,7 +610,7 @@ def main():
                 if kind == 'ident':
                     findings.append(f'{f.path}:{f.text.count(chr(10), 0, a) + 1}: {f.text[a:b]}')
             if write:
-                open(f.path, 'w', encoding='utf-8').write(new)
+                Rewrites[f.path] = new
             if target != f.path:
                 renames.append((f.path, target))
     directories = set()
@@ -604,10 +621,21 @@ def main():
                 if SNAKE.match(d) and any(n.endswith('.rs') for _, _, ns in os.walk(os.path.join(base, d)) for n in ns):
                     directories.add(os.path.join(base, d))
     if write:
+        DirectoryRenames = [(d, os.path.join(os.path.dirname(d), Pascal(os.path.basename(d)))) for d in directories]
+        Destinations = set()
+        for Old, New in [*renames, *DirectoryRenames]:
+            Key = os.path.abspath(New).casefold()
+            Siblings = os.listdir(os.path.dirname(New))
+            if Key in Destinations or any(Name.casefold() == os.path.basename(New).casefold() for Name in Siblings):
+                raise SystemExit(f'{Old}: rename target already in use: {New}')
+            Destinations.add(Key)
+        for Source, Body in Rewrites.items():
+            with open(Source, 'w', encoding='utf-8') as Output:
+                Output.write(Body)
         for old, new in renames:
             os.rename(old, new)
         for d in sorted(directories, key=len, reverse=True):
-            os.rename(d, os.path.join(os.path.dirname(d), camel(os.path.basename(d))))
+            os.rename(d, os.path.join(os.path.dirname(d), Pascal(os.path.basename(d))))
     summary = {k: sorted(v) for k, v in report.items()}
     summary['files'] = changed
     summary['fileRenames'] = len(renames)
@@ -619,8 +647,10 @@ def main():
             print(line)
         findings += [f'{old}: file name' for old, _ in renames]
         if findings:
-            raise SystemExit(f'{len(findings)} first-party names are not camelCase')
-        print(f'{len(files)} Rust files use camelCase for first-party names.')
+            raise SystemExit(f'{len(findings)} first-party Rust naming violations')
+        print(
+            f'Checked {len(files)} Rust files for PascalCase source paths, modules, public Protocol symbols and retired snake_case identifiers.'
+        )
         return
     out = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--report=')]
     if out:

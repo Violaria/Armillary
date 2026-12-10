@@ -5,8 +5,8 @@
     "timeoutSeconds": 180
   },
   "id": "metered",
-  "modelBinding": {
-    "id": "esmeralda",
+  "modelRoute": {
+    "id": "exampleChat",
     "revision": 2
   },
   "permissions": {

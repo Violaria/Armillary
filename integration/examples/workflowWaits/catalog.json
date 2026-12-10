@@ -88,8 +88,8 @@
     "body": {
       "id": "escapementWaits",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
       "workflowBindings": {

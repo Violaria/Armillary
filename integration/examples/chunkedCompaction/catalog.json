@@ -53,8 +53,8 @@
         "maxSummaryTokens": 4096
       },
       "id": "chunked",
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "permissions": {
@@ -119,8 +119,8 @@
         "maxSummaryTokens": 4096
       },
       "id": "chunkedDemo",
-      "modelBinding": {
-        "id": "esmeraldaChunkDemo",
+      "modelRoute": {
+        "id": "exampleChunkChat",
         "revision": 1
       },
       "permissions": {
@@ -169,8 +169,8 @@
         "timeoutSeconds": 600
       },
       "id": "chunked",
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "permissions": {
@@ -240,8 +240,8 @@
         "timeoutSeconds": 600
       },
       "id": "chunkedDemo",
-      "modelBinding": {
-        "id": "esmeraldaChunkDemo",
+      "modelRoute": {
+        "id": "exampleChunkChat",
         "revision": 1
       },
       "permissions": {

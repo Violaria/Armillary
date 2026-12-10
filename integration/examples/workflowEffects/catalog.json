@@ -132,10 +132,16 @@
     "body": {
       "id": "escapementEffects",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
+      "modelRoutes": [
+        {
+          "modelBinding": { "id": "esmeralda", "revision": 1 },
+          "route": { "id": "exampleChat", "revision": 1 }
+        }
+      ],
       "modelBindings": {
         "writer": {
           "id": "esmeralda",

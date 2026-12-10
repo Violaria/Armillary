@@ -49,8 +49,8 @@
         "timeoutSeconds": 600
       },
       "id": "memory",
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "permissions": {
@@ -141,8 +141,8 @@
     "body": {
       "id": "memoryDemo",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "prompts": {

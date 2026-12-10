@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Run the published orchestration example through both Hosts with a fixture provider."""
 
+from fixtures.modelRoute import publishChatRoute
 import argparse
 import hashlib
 import http.server
@@ -256,6 +257,7 @@ def run_host(args, mode, endpoint, reports):
                     'recipe': {'version': '1', 'profile': 'agent'},
                 },
             )
+            publishChatRoute(publish, 'exampleChat', 'esmeralda', 'fixture', 'agent')
             for item in json.loads((ROOT / 'integration/examples/workflowOrchestration/catalog.json').read_text()):
                 publish(item['kind'], item['body'])
             kinds = {node['kind'] for node in cli('workflow', 'nodes')['items']}

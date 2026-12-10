@@ -3,6 +3,7 @@
 The provider is an HTTP fixture; this is not cloud service acceptance.
 """
 
+from fixtures.modelRoute import publishChatRoute
 import argparse
 import http.server
 import json
@@ -187,7 +188,7 @@ def main():
                     'id': 'brain',
                     'revision': 1,
                     'instance': {'id': 'provider', 'revision': 1},
-                    'model': 'fixture',
+                    'providerModel': 'fixture',
                     'contextTokens': 32768,
                     'maxOutputTokens': 128,
                     'capabilities': ['chat', 'tools'],
@@ -195,10 +196,13 @@ def main():
                     'recipe': {'version': '1', 'profile': 'media'},
                 }
                 publish('bindings', binding)
+                chatRoute = publishChatRoute(
+                    publish, 'fixtureChat', binding['id'], binding['instance']['id'], binding['recipe']['profile']
+                )
                 recipe = {
                     'id': 'agent',
                     'revision': 1,
-                    'modelBinding': {'id': 'brain', 'revision': 1},
+                    'modelRoute': chatRoute,
                     'prompts': {'system': {'mode': 'none'}},
                     'permissions': {
                         'allowedTools': ['Read'],

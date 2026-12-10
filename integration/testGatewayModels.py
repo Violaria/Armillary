@@ -203,7 +203,7 @@ def main():
                 for instance in {v[-1]['instance']['id']: v[-1]['instance'] for _, v in selected}.values():
                     gateway(
                         'instancePolicies',
-                        dict(id=instance['id'], revision=1, instance=instance, enabled=True, locality='local'),
+                        dict(id=instance['id'], revision=1, instance=instance, enabled=True),
                     )
                 # Keep the configured provider parameters and choose a small,
                 # explicit output bound for this isolated acceptance only.
@@ -225,7 +225,7 @@ def main():
                     native_ref = {'id': native_instance['id'], 'revision': 1}
                     gateway(
                         'instancePolicies',
-                        dict(id=native_instance['id'], revision=1, instance=native_ref, enabled=True, locality='local'),
+                        dict(id=native_instance['id'], revision=1, instance=native_ref, enabled=True),
                     )
                     test_brain.update(
                         instance=native_ref,
@@ -237,9 +237,7 @@ def main():
                         },
                     )
                 if args.nativeVllmCandidates:
-                    test_brain['recipe'].update(
-                        profile='candidates', candidateSelection={'kind': 'index', 'index': 1}
-                    )
+                    test_brain['recipe'].update(profile='candidates', candidateSelection={'kind': 'index', 'index': 1})
                     test_brain['parameters'].update(n=2)
                 publish('bindings', test_brain)
                 gateway(
@@ -247,7 +245,6 @@ def main():
                     dict(
                         id='gateway-test-policy',
                         revision=1,
-                        maximumLocality='local',
                         retry=dict(maxAttempts=1, allowFallback=False),
                         maxQueueMs=30000,
                         maxQueued=8,
@@ -278,13 +275,7 @@ def main():
                     dict(
                         id='gateway-test',
                         revision=1,
-                        modelBinding={'id': 'gateway-test-brain', 'revision': 1},
-                        modelRoutes=[
-                            dict(
-                                modelBinding={'id': 'gateway-test-brain', 'revision': 1},
-                                route={'id': 'gateway-test-route', 'revision': 1},
-                            )
-                        ],
+                        modelRoute={'id': 'gateway-test-route', 'revision': 1},
                         prompts={'system': {'mode': 'none'}},
                         permissions=dict(allowedTools=['Read'] if args.nativeVllm else [], requireApproval=[]),
                         budget=dict(
@@ -479,7 +470,6 @@ def main():
                             revision=1,
                             instance={'id': 'native-ollama', 'revision': 1},
                             enabled=True,
-                            locality='local',
                             probe={'enabled': True, 'intervalSeconds': 60},
                         ),
                     )

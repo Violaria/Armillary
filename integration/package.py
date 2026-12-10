@@ -83,6 +83,9 @@ def clientDownloads(client, buildTarget, windows, releaseId, output):
         program, installer = buildTarget / WINDOWS / 'release/armillary.exe', output / 'Armillary-x64.msi'
         windowsInstaller(client, program, installer)
         programs['windowsX64'] = (program, installer)
+    extension = output / 'Armillary-vscode.vsix'
+    subprocess.run(['python3', str(client / 'tools/editorPackage.py'), str(extension)], check=True)
+    programs['vscode'] = (extension, extension)
     packages = {
         platform: {
             'file': package.name,

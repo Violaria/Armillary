@@ -1,7 +1,7 @@
 {
   "id": "terminal",
   "revision": 1,
-  "modelBinding": {"id": "esmeralda", "revision": 1},
+  "modelRoute": {"id": "exampleChat", "revision": 1},
   "prompts": {"system": {"mode": "none"}},
   "permissions": {
     "allowedTools": ["StartJob", "GetJob", "CancelJob", "InteractJob"],

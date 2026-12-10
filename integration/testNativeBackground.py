@@ -3,6 +3,7 @@
 All provider traffic is a loopback fixture, never cloud-service acceptance.
 """
 
+from fixtures.modelRoute import publishChatRoute
 import argparse
 import http.server
 import json
@@ -308,10 +309,11 @@ def main():
                         'recipe': {'version': '1', 'profile': 'background'},
                     }
                     publish('bindings', binding)
+                    chatRoute = publishChatRoute(publish, 'fixtureChat', 'b', 'i', 'background')
                     recipe = {
                         'id': 'r',
                         'revision': 1,
-                        'modelBinding': {'id': 'b', 'revision': 1},
+                        'modelRoute': chatRoute,
                         'prompts': {'system': {'mode': 'none'}},
                         'permissions': {'allowedTools': ['Read'], 'requireApproval': []},
                         'budget': {
@@ -347,7 +349,7 @@ def main():
                             {
                                 'id': 'helper',
                                 'revision': 1,
-                                'modelBinding': {'id': 'b', 'revision': 1},
+                                'modelRoute': chatRoute,
                                 'prompt': {'mode': 'none'},
                                 'tools': ['Read'],
                                 'delegates': [],
@@ -395,6 +397,7 @@ def main():
                             },
                         )
                         recipe['modelBindings'] = {'reviewer': {'id': 'b', 'revision': 1}}
+                        recipe['modelRoutes'] = [{'modelBinding': {'id': 'b', 'revision': 1}, 'route': chatRoute}]
                         recipe['workflowBindings'] = {'flow': {'id': 'flow', 'revision': 1}}
                         recipe['permissions'] = {
                             'allowedTools': ['Read', 'StartJob', 'GetJob', 'CancelJob'],

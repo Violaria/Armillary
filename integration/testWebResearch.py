@@ -6,6 +6,7 @@ all network scopes, egress and credential references come from an operator file.
 No resolver/proxy fallback or production Session/configuration writes occur here.
 """
 
+from fixtures.modelRoute import publishChatRoute
 import argparse
 import hashlib
 import json
@@ -174,6 +175,7 @@ def main():
                         },
                     },
                 )
+                chatRoute = publishChatRoute(publish, 'fixtureChat', 'research-brain', native['id'], 'agent')
                 for scope in (research['search']['scope'], research['fetchScope']):
                     publish('researchScopes', scope)
                 publish('searchInstances', research['search']['instance'])
@@ -190,7 +192,7 @@ def main():
                 recipe = dict(
                     id='research-acceptance',
                     revision=1,
-                    modelBinding={'id': 'research-brain', 'revision': 1},
+                    modelRoute=chatRoute,
                     prompts={
                         'system': {'mode': 'reference', 'reference': {'id': 'research-acceptance', 'revision': 1}}
                     },

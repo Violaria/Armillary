@@ -14,7 +14,7 @@ parser.add_argument('--directory', type=Path, default=Path(__file__).parent / 'e
 args = parser.parse_args()
 headers = {
     'Authorization': 'Bearer ' + args.keyFile.read_text().strip(),
-    'Armillary-Protocol': '1.0',
+    'Armillary-Protocol': '2.0',
     'Content-Type': 'application/json',
 }
 for kind in ['instances', 'bindings', 'prompts', 'recipes']:

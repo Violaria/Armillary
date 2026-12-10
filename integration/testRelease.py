@@ -310,7 +310,7 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(credential({'browserKeyFile': '/x/browser.key'}, prefix), prefix / 'config/owner.key')
 
     def testDatabaseVersionAndRuntimeMigrationTableAreAuthoritative(self):
-        self.assertEqual(schemaVersion(ROOT / 'src/Runtime'), 11)
+        self.assertEqual(schemaVersion(ROOT / 'src/Runtime'), 22)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             database = sqlite3.connect(root / 'armillarium.sqlite3')

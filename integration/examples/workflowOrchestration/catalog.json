@@ -555,8 +555,8 @@
     "body": {
       "id": "escapementOrchestrator",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
       "workflowBindings": {
@@ -1142,8 +1142,8 @@
     "body": {
       "id": "escapementOrchestrator",
       "revision": 2,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
       "workflowBindings": {
@@ -1729,8 +1729,8 @@
     "body": {
       "id": "escapementOrchestrator",
       "revision": 3,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
       "workflowBindings": {

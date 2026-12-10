@@ -247,8 +247,8 @@
     "body": {
       "id": "capabilities",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 1
       },
       "prompts": {

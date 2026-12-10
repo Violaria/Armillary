@@ -1,1 +1,1 @@
-{"id":"vllmLocal","revision":1,"driver":"openaiChat","endpoint":"http://127.0.0.1:8000","secretRef":"vllmLocal","resourceGroup":"local-gpu","maxConcurrency":1,"parameters":{"idleTimeoutSeconds":60}}
+{"id":"vllmLocal","revision":1,"driver":"vLLM","endpoint":"http://127.0.0.1:8000","secretRef":"vllmLocal","resourceGroup":"local-gpu","maxConcurrency":1,"parameters":{"idleTimeoutSeconds":60,"contextMeter":"utf8Estimate"}}

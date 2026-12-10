@@ -34,7 +34,7 @@ SUPERVISOR = Path('/etc/systemd/system/armillarium-terminals.service')
 ENTRY = Path('/usr/local/bin/armillarium')
 ENTRY_TARGET = '/opt/Armillarium/current/bin/armillarium'
 PROTOCOL_VERSION = '2.0'
-DATABASE_SCHEMA_VERSIONS = range(1, 20)
+DATABASE_SCHEMA_VERSIONS = range(1, 28)
 # The owner key the host keeps for its own CLI and readiness checks.
 OWNER_KEY = PREFIX / 'config/owner.key'
 EXECUTABLES = ('bin/armillarium', 'bin/armillaryPty', 'client/armillary')

@@ -22,8 +22,8 @@
     "body": {
       "id": "fileHelper",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "prompt": {
@@ -50,8 +50,8 @@
     "body": {
       "id": "sessionAgents",
       "revision": 1,
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "prompts": {
@@ -70,7 +70,10 @@
           "AgentContinue",
           "AgentSend",
           "AgentResult",
-          "AgentStop"
+          "AgentStop",
+          "TeamCreate",
+          "TeamSend",
+          "TeamDelete"
         ],
         "requireApproval": []
       },

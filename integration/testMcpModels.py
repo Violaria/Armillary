@@ -6,6 +6,7 @@ acceptance databases. MCP definitions (which can contain private descriptions)
 stay in the operator-supplied file and never enter the report.
 """
 
+from fixtures.modelRoute import publishChatRoute
 import argparse
 import json
 import os
@@ -198,6 +199,7 @@ def main():
                     },
                 }
                 publish('bindings', selected)
+                chatRoute = publishChatRoute(publish, 'fixtureChat', 'mcp-brain', selected['instance']['id'], 'agent')
                 publish(
                     'prompts',
                     dict(
@@ -231,7 +233,7 @@ def main():
                     recipe = dict(
                         id=f'mcp-case-{index}',
                         revision=1,
-                        modelBinding={'id': 'mcp-brain', 'revision': 1},
+                        modelRoute=chatRoute,
                         prompts=prompts,
                         permissions={'allowedTools': [tool], 'requireApproval': []},
                         budget={'maxTurns': 4, 'maxOutputTokens': 2048, 'timeoutSeconds': 120},
@@ -302,7 +304,7 @@ def main():
                         dict(
                             id='mcp-browser',
                             revision=1,
-                            modelBinding={'id': 'mcp-brain', 'revision': 1},
+                            modelRoute=chatRoute,
                             prompts=prompts,
                             permissions={'allowedTools': ['approvedTime'], 'requireApproval': ['approvedTime']},
                             budget={'maxTurns': 4, 'maxOutputTokens': 2048, 'timeoutSeconds': 120},

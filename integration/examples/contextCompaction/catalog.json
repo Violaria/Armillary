@@ -17,8 +17,8 @@
         "timeoutSeconds": 180
       },
       "id": "compactable",
-      "modelBinding": {
-        "id": "esmeralda",
+      "modelRoute": {
+        "id": "exampleChat",
         "revision": 2
       },
       "permissions": {

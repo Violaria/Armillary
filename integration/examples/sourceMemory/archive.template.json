@@ -1,18 +1,18 @@
 {
-  "id": "projectOriginals",
-  "revision": 1,
-  "identity": {
-    "authority": "REPLACE_WITH_HOST_ID",
-    "spaceId": "projectOriginals"
+  "Id": "projectOriginals",
+  "Revision": 1,
+  "Identity": {
+    "Authority": "REPLACE_WITH_HOST_ID",
+    "SpaceId": "projectOriginals"
   },
-  "scope": {
-    "kind": "project",
-    "key": "project"
+  "Scope": {
+    "Kind": "Project",
+    "Key": "project"
   },
-  "workspaceIds": [
+  "WorkspaceIds": [
     "project"
   ],
-  "maxSourceBytes": 262144,
-  "maxTotalBytes": 134217728,
-  "maxVersions": 10000
+  "MaxSourceBytes": 262144,
+  "MaxTotalBytes": 134217728,
+  "MaxVersions": 10000
 }

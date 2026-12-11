@@ -1,21 +1,21 @@
 {
-  "bind": "127.0.0.1:8642",
-  "allowLan": false,
-  "dataDir": "/opt/Armillarium/data",
+  "Bind": "127.0.0.1:8642",
+  "AllowLan": false,
+  "DataDir": "/opt/Armillarium/data",
   "authTokenFile": "/opt/Armillarium/config/auth.token",
-  "allowedOrigins": [
+  "AllowedOrigins": [
     "http://localhost:8642"
   ],
-  "secrets": {
+  "Secrets": {
     "vllmLocal": "/var/lib/armillary/credentials/vllm.key"
   },
-  "workspaces": {
+  "Workspaces": {
     "project": "/srv/workspace/project"
   },
-  "workers": [],
-  "readDescription": "Read UTF-8 text from a relative path within the authorized server workspace. Supply path, optionally offset in bytes and limit up to 65536 bytes.",
-  "webDirectory": "/opt/Armillarium/current/web",
-  "toolDescriptions": {
+  "Workers": [],
+  "ReadDescription": "Read UTF-8 text from a relative path within the authorized server workspace. Supply path, optionally offset in bytes and limit up to 65536 bytes.",
+  "WebDirectory": "/opt/Armillarium/current/web",
+  "ToolDescriptions": {
     "InspectFile": "Read the complete UTF-8 text and opaque version of a relative workspace file (128 KiB maximum). A missing file returns version missing. Inspect before Write/Edit.",
     "Write": "Create or replace a UTF-8 text file. Supply content and expectedVersion from InspectFile; use missing only for a new file. Parent directory must exist. A change preview requires user approval.",
     "Edit": "Replace exact oldText with newText in a UTF-8 file. expectedVersion must be the opaque version returned by InspectFile. oldText must match exactly once unless replaceAll is true. User approves the preview.",

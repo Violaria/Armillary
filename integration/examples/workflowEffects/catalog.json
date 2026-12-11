@@ -1,19 +1,19 @@
 [
   {
-    "kind": "prompts",
+    "Kind": "Prompts",
     "body": {
-      "id": "workflowWriter",
-      "revision": 1,
-      "content": "Use only the authorized workspace tools for the requested task. Inspect existing files with InspectFile before Write or Edit, and use its exact version as expectedVersion. All changes require explicit approval. After a successful change report the path and result; never repeat a confirmed write. For a read-only request use Read and make no changes.",
-      "variables": []
+      "Id": "workflowWriter",
+      "Revision": 1,
+      "Content": "Use only the authorized workspace tools for the requested task. Inspect existing files with InspectFile before Write or Edit, and use its exact version as expectedVersion. All changes require explicit approval. After a successful change report the path and result; never repeat a confirmed write. For a read-only request use Read and make no changes.",
+      "Variables": []
     }
   },
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "fileChange",
-      "revision": 1,
-      "inputSchema": {
+      "Id": "fileChange",
+      "Revision": 1,
+      "InputSchema": {
         "type": "object",
         "properties": {
           "task": {
@@ -27,48 +27,48 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object"
       },
-      "nodes": [
+      "Nodes": [
         {
-          "id": "writer",
-          "kind": "agentWithEffects",
-          "config": {
-            "model": "writer",
-            "prompt": "writer",
-            "tools": [
+          "Id": "writer",
+          "Kind": "AgentWithEffects",
+          "Config": {
+            "Model": "writer",
+            "Prompt": "writer",
+            "Tools": [
               "Read",
               "InspectFile",
               "Write",
               "Edit"
             ],
-            "maxTurns": 8,
-            "maxOutputTokens": 8192,
-            "maxTokensPerTurn": 2048
+            "MaxTurns": 8,
+            "MaxOutputTokens": 8192,
+            "MaxTokensPerTurn": 2048
           },
-          "input": {
+          "Input": {
             "$input": "/task"
           },
-          "dependsOn": [],
-          "timeoutSeconds": 240,
-          "maxAttempts": 3
+          "DependsOn": [],
+          "TimeoutSeconds": 240,
+          "MaxAttempts": 3
         }
       ],
-      "output": {
+      "Output": {
         "$step": "writer",
-        "pointer": ""
+        "Pointer": ""
       },
-      "maxConcurrent": 1,
-      "timeoutSeconds": 300
+      "MaxConcurrent": 1,
+      "TimeoutSeconds": 300
     }
   },
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "approvedWrite",
-      "revision": 1,
-      "inputSchema": {
+      "Id": "approvedWrite",
+      "Revision": 1,
+      "InputSchema": {
         "type": "object",
         "properties": {
           "path": {
@@ -93,85 +93,91 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object"
       },
-      "nodes": [
+      "Nodes": [
         {
-          "id": "write",
-          "kind": "toolWithEffects",
-          "config": {
-            "tool": "Write"
+          "Id": "write",
+          "Kind": "ToolWithEffects",
+          "Config": {
+            "Tool": "Write"
           },
-          "input": {
-            "path": {
+          "Input": {
+            "Path": {
               "$input": "/path"
             },
-            "expectedVersion": {
+            "ExpectedVersion": {
               "$input": "/expectedVersion"
             },
-            "content": {
+            "Content": {
               "$input": "/content"
             }
           },
-          "dependsOn": [],
-          "timeoutSeconds": 240,
-          "maxAttempts": 3
+          "DependsOn": [],
+          "TimeoutSeconds": 240,
+          "MaxAttempts": 3
         }
       ],
-      "output": {
+      "Output": {
         "$step": "write",
-        "pointer": ""
+        "Pointer": ""
       },
-      "maxConcurrent": 1,
-      "timeoutSeconds": 300
+      "MaxConcurrent": 1,
+      "TimeoutSeconds": 300
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "escapementEffects",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 1
+      "Id": "escapementEffects",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 1
       },
-      "modelRoutes": [
+      "ModelRoutes": [
         {
-          "modelBinding": { "id": "esmeralda", "revision": 1 },
-          "route": { "id": "exampleChat", "revision": 1 }
+          "ModelBinding": {
+            "Id": "esmeralda",
+            "Revision": 1
+          },
+          "Route": {
+            "Id": "exampleChat",
+            "Revision": 1
+          }
         }
       ],
-      "modelBindings": {
+      "ModelBindings": {
         "writer": {
-          "id": "esmeralda",
-          "revision": 1
+          "Id": "esmeralda",
+          "Revision": 1
         }
       },
-      "workflowBindings": {
+      "WorkflowBindings": {
         "writer": {
-          "id": "fileChange",
-          "revision": 1
+          "Id": "fileChange",
+          "Revision": 1
         },
         "write": {
-          "id": "approvedWrite",
-          "revision": 1
+          "Id": "approvedWrite",
+          "Revision": 1
         }
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "none"
+          "Mode": "None"
         },
         "writer": {
-          "mode": "reference",
-          "reference": {
-            "id": "workflowWriter",
-            "revision": 1
+          "Mode": "Reference",
+          "Reference": {
+            "Id": "workflowWriter",
+            "Revision": 1
           }
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "Read",
           "InspectFile",
           "Write",
@@ -180,16 +186,16 @@
           "GetJob",
           "CancelJob"
         ],
-        "requireApproval": [
+        "RequireApproval": [
           "StartJob",
           "Write",
           "Edit"
         ]
       },
-      "budget": {
-        "maxTurns": 12,
-        "maxOutputTokens": 16384,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 12,
+        "MaxOutputTokens": 16384,
+        "TimeoutSeconds": 300
       }
     }
   }

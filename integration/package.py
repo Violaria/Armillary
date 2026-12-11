@@ -24,13 +24,15 @@ def checksum(path):
 
 def schemaVersion(runtime):
     source = (runtime / 'crates/store/src/lib.rs').read_text()
-    table = re.search(r'const MIGRATIONS:.*?= &\[(.*?)\];', source, re.S)
-    if table is None:
+    baseline = re.search(r'const Baseline: i64 = (\d+);', source)
+    table = re.search(r'const Migrations:.*?= &\[(.*?)\];', source, re.S)
+    if baseline is None or table is None:
         raise ValueError('Runtime has no migration table')
+    first = int(baseline[1])
     steps = [int(value) for value in re.findall(r'\(\s*(\d+)\s*,\s*include_str!', table[1])]
-    if not steps or steps != list(range(1, len(steps) + 1)):
+    if steps != list(range(first + 1, first + 1 + len(steps))):
         raise ValueError('Migration versions must be contiguous from the baseline')
-    return steps[-1]
+    return first + len(steps)
 
 
 def sources(overrides):
@@ -45,7 +47,7 @@ def sources(overrides):
         if subprocess.check_output(['git', 'status', '--porcelain'], cwd=repository).strip():
             raise ValueError(f'{name} has uncommitted changes')
         revisions[name] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip()
-    version = json.loads((repositories['Protocol'] / 'registries/protocol.json').read_text())['version']
+    version = json.loads((repositories['Protocol'] / 'registries/protocol.json').read_text())['Version']
     for name in ['Runtime', 'Server', 'Client']:
         repository = repositories[name]
         subprocess.run(['python3', 'tools/checkBoundaries.py'], cwd=repository, check=True)
@@ -78,24 +80,24 @@ def clientDownloads(client, buildTarget, windows, releaseId, output):
     linux = output / 'Armillary-linux-x64'
     subprocess.run(['strip', '-o', str(linux), str(buildTarget / LINUX / 'release/armillary')], check=True)
     # Each platform's program, and the package that installs it.
-    programs = {'linuxX64': (linux, linux)}
+    programs = {'LinuxX64': (linux, linux)}
     if windows:
         program, installer = buildTarget / WINDOWS / 'release/armillary.exe', output / 'Armillary-x64.msi'
         windowsInstaller(client, program, installer)
-        programs['windowsX64'] = (program, installer)
+        programs['WindowsX64'] = (program, installer)
     extension = output / 'Armillary-vscode.vsix'
     subprocess.run(['python3', str(client / 'tools/editorPackage.py'), str(extension)], check=True)
-    programs['vscode'] = (extension, extension)
+    programs['Vscode'] = (extension, extension)
     packages = {
         platform: {
-            'file': package.name,
-            'size': package.stat().st_size,
-            'sha256': checksum(package),
-            'program': checksum(program),
+            'File': package.name,
+            'Size': package.stat().st_size,
+            'Sha256': checksum(package),
+            'Program': checksum(program),
         }
         for platform, (program, package) in programs.items()
     }
-    manifest = {'release': releaseId, 'packages': packages}
+    manifest = {'Release': releaseId, 'Packages': packages}
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 

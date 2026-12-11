@@ -66,7 +66,7 @@
       ],
       "environment": {
         "CAMEL_CRATES": "[\"ArmillaryCore\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryHost\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryCli\"]",
-        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\"]"
+        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\"]"
       }
     },
     {

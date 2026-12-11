@@ -1,35 +1,35 @@
 {
-  "id": "files",
-  "revision": 1,
-  "modelRoute": {
-    "id": "exampleChat",
-    "revision": 1
+  "Id": "files",
+  "Revision": 1,
+  "ModelRoute": {
+    "Id": "exampleChat",
+    "Revision": 1
   },
-  "prompts": {
+  "Prompts": {
     "system": {
-      "mode": "reference",
-      "reference": {
-        "id": "default",
-        "revision": 1
+      "Mode": "Reference",
+      "Reference": {
+        "Id": "default",
+        "Revision": 1
       }
     }
   },
-  "permissions": {
-    "allowedTools": [
+  "Permissions": {
+    "AllowedTools": [
       "Read",
       "InspectFile",
       "Write",
       "Edit"
     ],
-    "requireApproval": [
+    "RequireApproval": [
       "Read",
       "Write",
       "Edit"
     ]
   },
-  "budget": {
-    "maxTurns": 16,
-    "maxOutputTokens": 16384,
-    "timeoutSeconds": 300
+  "Budget": {
+    "MaxTurns": 16,
+    "MaxOutputTokens": 16384,
+    "TimeoutSeconds": 300
   }
 }

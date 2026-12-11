@@ -1,6 +1,6 @@
 {
-  "sessionCron": {
-    "descriptions": {
+  "SessionCron": {
+    "Descriptions": {
       "CronCreate": "Schedule a literal prompt in this Session. Specify a five-field cron and IANA timezone. Creation requires approval. Recurring defaults true; durable defaults false. Host-lifetime schedules stop on Host exit; durable schedules require Session recovery after restart. Recurring schedules expire after seven days unless expiresAtUnixMs is explicit (zero means no expiry).",
       "CronList": "List this Session's active schedules, including their IDs, timing, persistence and next due time. Prompts in this tool result are truncated to 160 characters.",
       "CronDelete": "Delete an active schedule by its ID in this Session. This stops future delivery; already accepted notifications remain in the input queue."

@@ -1,28 +1,28 @@
 {
-  "expectedVersion": 0,
-  "definition": {
-    "revision": 1,
-    "recipe": {
-      "id": "escapementWaits",
-      "revision": 1
+  "ExpectedVersion": 0,
+  "Definition": {
+    "Revision": 1,
+    "Recipe": {
+      "Id": "escapementWaits",
+      "Revision": 1
     },
-    "workspaceId": "project",
-    "action": {
-      "kind": "workflow",
-      "workflow": "timer",
-      "input": {
-        "note": "Review scheduled work"
+    "WorkspaceId": "project",
+    "Action": {
+      "Kind": "Workflow",
+      "Workflow": "timer",
+      "Input": {
+        "Note": "Review scheduled work"
       },
-      "eventPayload": true
+      "EventPayload": true
     },
-    "overlap": "defer",
-    "expiresAtUnixMs": 0,
-    "id": "readyNote",
-    "schedule": {
-      "kind": "event",
-      "name": "ready",
-      "payloadSchema": {
-        "type": "object"
+    "Overlap": "defer",
+    "ExpiresAtUnixMs": 0,
+    "Id": "readyNote",
+    "Schedule": {
+      "Kind": "Event",
+      "Name": "ready",
+      "PayloadSchema": {
+        "Type": "Object"
       }
     }
   }

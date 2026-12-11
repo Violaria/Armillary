@@ -1,10 +1,10 @@
 [
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "research",
-      "revision": 1,
-      "inputSchema": {
+      "Id": "research",
+      "Revision": 1,
+      "InputSchema": {
         "type": "object",
         "properties": {
           "query": {
@@ -29,95 +29,95 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object",
         "required": [
           "embedding",
           "ranking"
         ]
       },
-      "nodes": [
+      "Nodes": [
         {
-          "id": "embed",
-          "kind": "capability",
-          "config": {
-            "binding": "embed"
+          "Id": "embed",
+          "Kind": "Capability",
+          "Config": {
+            "Binding": "embed"
           },
-          "input": {
+          "Input": {
             "texts": {
               "$input": "/documents"
             }
           },
-          "dependsOn": [],
-          "timeoutSeconds": 120,
-          "maxAttempts": 2
+          "DependsOn": [],
+          "TimeoutSeconds": 120,
+          "MaxAttempts": 2
         },
         {
-          "id": "rerank",
-          "kind": "capability",
-          "config": {
-            "binding": "rerank"
+          "Id": "rerank",
+          "Kind": "Capability",
+          "Config": {
+            "Binding": "rerank"
           },
-          "input": {
-            "query": {
+          "Input": {
+            "Query": {
               "$input": "/query"
             },
-            "documents": {
+            "Documents": {
               "$input": "/documents"
             },
             "topN": 2
           },
-          "dependsOn": [],
-          "timeoutSeconds": 120,
-          "maxAttempts": 2
+          "DependsOn": [],
+          "TimeoutSeconds": 120,
+          "MaxAttempts": 2
         },
         {
-          "id": "result",
-          "kind": "value",
-          "config": {},
-          "input": {
-            "embedding": {
+          "Id": "result",
+          "Kind": "Value",
+          "Config": {},
+          "Input": {
+            "Embedding": {
               "$step": "embed",
-              "pointer": "/output"
+              "Pointer": "/output"
             },
             "ranking": {
               "$step": "rerank",
-              "pointer": "/output"
+              "Pointer": "/output"
             }
           },
-          "dependsOn": [],
-          "timeoutSeconds": 120,
-          "maxAttempts": 2
+          "DependsOn": [],
+          "TimeoutSeconds": 120,
+          "MaxAttempts": 2
         }
       ],
-      "output": {
+      "Output": {
         "$step": "result",
-        "pointer": ""
+        "Pointer": ""
       },
-      "maxConcurrent": 2,
-      "timeoutSeconds": 300
+      "MaxConcurrent": 2,
+      "TimeoutSeconds": 300
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "escapement",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 1
+      "Id": "escapement",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 1
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "reference",
-          "reference": {
-            "id": "default",
-            "revision": 1
+          "Mode": "Reference",
+          "Reference": {
+            "Id": "default",
+            "Revision": 1
           }
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "Read",
           "InspectFile",
           "Write",
@@ -130,7 +130,7 @@
           "CancelJob",
           "CallCapability"
         ],
-        "requireApproval": [
+        "RequireApproval": [
           "Read",
           "Write",
           "Edit",
@@ -138,29 +138,29 @@
           "StartJob"
         ]
       },
-      "budget": {
-        "maxTurns": 16,
-        "maxOutputTokens": 16384,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 16,
+        "MaxOutputTokens": 16384,
+        "TimeoutSeconds": 300
       },
-      "capabilityBindings": {
+      "CapabilityBindings": {
         "embed": {
-          "id": "embed",
-          "revision": 1
+          "Id": "embed",
+          "Revision": 1
         },
         "rerank": {
-          "id": "rerank",
-          "revision": 1
+          "Id": "rerank",
+          "Revision": 1
         },
         "embedCpu": {
-          "id": "embedCpu",
-          "revision": 1
+          "Id": "embedCpu",
+          "Revision": 1
         }
       },
-      "workflowBindings": {
+      "WorkflowBindings": {
         "research": {
-          "id": "research",
-          "revision": 1
+          "Id": "research",
+          "Revision": 1
         }
       }
     }

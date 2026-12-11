@@ -1,79 +1,79 @@
 [
   {
-    "kind": "researchScopes",
+    "Kind": "ResearchScopes",
     "body": {
-      "id": "localSearch",
-      "revision": 1,
-      "publicWeb": false,
-      "allowedOrigins": [
+      "Id": "localSearch",
+      "Revision": 1,
+      "PublicWeb": false,
+      "AllowedOrigins": [
         "http://127.0.0.1:7888"
       ],
-      "allowedPorts": [
+      "AllowedPorts": [
         7888
       ],
-      "egressRef": "internal",
-      "maxRedirects": 0,
-      "timeoutMs": 60000,
-      "maxWireBytes": 1048576,
-      "maxDecodedBytes": 2097152,
-      "maxTextBytes": 100000
+      "EgressRef": "internal",
+      "MaxRedirects": 0,
+      "TimeoutMs": 60000,
+      "MaxWireBytes": 1048576,
+      "MaxDecodedBytes": 2097152,
+      "MaxTextBytes": 100000
     }
   },
   {
-    "kind": "researchScopes",
+    "Kind": "ResearchScopes",
     "body": {
-      "id": "publicWeb",
-      "revision": 1,
-      "publicWeb": true,
-      "allowedOrigins": [],
-      "allowedPorts": [
+      "Id": "publicWeb",
+      "Revision": 1,
+      "PublicWeb": true,
+      "AllowedOrigins": [],
+      "AllowedPorts": [
         80,
         443
       ],
-      "egressRef": "proxy",
-      "maxRedirects": 5,
-      "timeoutMs": 60000,
-      "maxWireBytes": 1048576,
-      "maxDecodedBytes": 2097152,
-      "maxTextBytes": 100000
+      "EgressRef": "proxy",
+      "MaxRedirects": 5,
+      "TimeoutMs": 60000,
+      "MaxWireBytes": 1048576,
+      "MaxDecodedBytes": 2097152,
+      "MaxTextBytes": 100000
     }
   },
   {
-    "kind": "searchInstances",
+    "Kind": "SearchInstances",
     "body": {
-      "id": "local",
-      "revision": 1,
-      "provider": "searxng",
-      "endpoint": "http://127.0.0.1:7888/search",
-      "scope": {
-        "id": "localSearch",
-        "revision": 1
+      "Id": "local",
+      "Revision": 1,
+      "Provider": "searxng",
+      "Endpoint": "http://127.0.0.1:7888/search",
+      "Scope": {
+        "Id": "localSearch",
+        "Revision": 1
       },
-      "maxConcurrency": 2
+      "MaxConcurrency": 2
     }
   },
   {
-    "kind": "searchRecipes",
+    "Kind": "SearchRecipes",
     "body": {
-      "id": "web",
-      "revision": 1,
-      "instance": {
-        "id": "local",
-        "revision": 1
+      "Id": "web",
+      "Revision": 1,
+      "Instance": {
+        "Id": "local",
+        "Revision": 1
       },
-      "nativeParameters": {
+      "NativeParameters": {
         "query": {
           "categories": "general",
           "language": "en",
           "safesearch": 1
         }
       },
-      "allowedOverrides": [
+      "AllowedOverrides": [
         "/query/pageno"
       ],
-      "allowedDomains": [],
-      "blockedDomains": [],
-      "maxResults": 20
+      "AllowedDomains": [],
+      "BlockedDomains": [],
+      "MaxResults": 20
     }
   }
 ]

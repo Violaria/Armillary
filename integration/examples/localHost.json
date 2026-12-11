@@ -1,14 +1,14 @@
 {
-  "dataDir": "/var/lib/armillary/local",
-  "workspaces": {
+  "DataDir": "/var/lib/armillary/local",
+  "Workspaces": {
     "project": "/srv/workspace/project"
   },
-  "secrets": {
+  "Secrets": {
     "vllmLocal": "/var/lib/armillary/credentials/vllm.key"
   },
-  "workers": [],
-  "readDescription": "Read UTF-8 text from a relative path within the authorized local workspace. Supply path, optionally offset in bytes and limit up to 65536 bytes.",
-  "toolDescriptions": {
+  "Workers": [],
+  "ReadDescription": "Read UTF-8 text from a relative path within the authorized local workspace. Supply path, optionally offset in bytes and limit up to 65536 bytes.",
+  "ToolDescriptions": {
     "InspectFile": "Read the complete UTF-8 text and opaque version of a relative workspace file (128 KiB maximum). A missing file returns version missing. Inspect before Write/Edit.",
     "Write": "Create or replace a UTF-8 text file. Supply content and expectedVersion from InspectFile; use missing only for a new file. Parent directory must exist. A change preview requires user approval.",
     "Edit": "Replace exact oldText with newText in a UTF-8 file. expectedVersion must be the opaque version returned by InspectFile. oldText must match exactly once unless replaceAll is true. User approves the preview.",

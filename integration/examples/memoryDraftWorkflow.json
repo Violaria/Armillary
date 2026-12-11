@@ -1,7 +1,7 @@
 {
-  "id": "memoryDraft",
-  "revision": 1,
-  "inputSchema": {
+  "Id": "memoryDraft",
+  "Revision": 1,
+  "InputSchema": {
     "type": "object",
     "properties": {
       "question": {
@@ -25,31 +25,31 @@
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object"
   },
-  "nodes": [
+  "Nodes": [
     {
-      "id": "draft",
-      "kind": "memoryDraft",
-      "config": {
-        "archive": "project",
-        "model": "advisor",
-        "prompt": "memoryDraft",
-        "maxOutputTokens": 512
+      "Id": "draft",
+      "Kind": "MemoryDraft",
+      "Config": {
+        "Archive": "project",
+        "Model": "advisor",
+        "Prompt": "memoryDraft",
+        "MaxOutputTokens": 512
       },
-      "input": {
+      "Input": {
         "$input": ""
       },
-      "dependsOn": [],
-      "timeoutSeconds": 45,
-      "maxAttempts": 1
+      "DependsOn": [],
+      "TimeoutSeconds": 45,
+      "MaxAttempts": 1
     }
   ],
-  "output": {
+  "Output": {
     "$step": "draft",
-    "pointer": ""
+    "Pointer": ""
   },
-  "maxConcurrent": 1,
-  "timeoutSeconds": 60
+  "MaxConcurrent": 1,
+  "TimeoutSeconds": 60
 }

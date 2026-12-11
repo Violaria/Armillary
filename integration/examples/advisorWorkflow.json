@@ -1,7 +1,7 @@
 {
-  "id": "advisor",
-  "revision": 1,
-  "inputSchema": {
+  "Id": "advisor",
+  "Revision": 1,
+  "InputSchema": {
     "type": "object",
     "properties": {
       "question": {
@@ -20,30 +20,30 @@
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object"
   },
-  "nodes": [
+  "Nodes": [
     {
-      "id": "consult",
-      "kind": "advisor",
-      "config": {
-        "model": "advisor",
-        "prompt": "advisor",
-        "maxOutputTokens": 512
+      "Id": "consult",
+      "Kind": "Advisor",
+      "Config": {
+        "Model": "advisor",
+        "Prompt": "advisor",
+        "MaxOutputTokens": 512
       },
-      "input": {
+      "Input": {
         "$input": ""
       },
-      "dependsOn": [],
-      "timeoutSeconds": 45,
-      "maxAttempts": 1
+      "DependsOn": [],
+      "TimeoutSeconds": 45,
+      "MaxAttempts": 1
     }
   ],
-  "output": {
+  "Output": {
     "$step": "consult",
-    "pointer": ""
+    "Pointer": ""
   },
-  "maxConcurrent": 1,
-  "timeoutSeconds": 60
+  "MaxConcurrent": 1,
+  "TimeoutSeconds": 60
 }

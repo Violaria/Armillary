@@ -1,6 +1,6 @@
 # Escapement：调研、写作、审核和有限返工
 
-此目录是 Protocol 2.0 的可导入配置。目录按顺序保留第一至第三版配置；导入后创建 Session 时显式传入 `--revision 3`；未指定 revision 的 CLI 仍选择第一版，已有执行继续使用其原预算与定义。第二版给实际项目文档的写作推理增加输出额度；第三版把每个步骤的 `maxAttempts` 设为 2，Host 重启中断正在执行的步骤后，可以显式恢复一次。三个角色使用各自发布的提示词，由 Escapement 交接结果、推进轮次并控制共同预算。默认引用 `esmeralda@1` 模型绑定；使用其他模型时，在导入前修改配方的 `modelBinding`，或发布新的配方版本。
+此目录是 Protocol 2.0 的可导入配置。目录按顺序保留第一至第三版配置；导入后创建 Session 时显式传入 `--revision 3`；未指定 revision 的 CLI 仍选择第一版，已有执行继续使用其原预算与定义。第二版给实际项目文档的写作推理增加输出额度；第三版把每个步骤的 `MaxAttempts` 设为 2，Host 重启中断正在执行的步骤后，可以显式恢复一次。三个角色使用各自发布的提示词，由 Escapement 交接结果、推进轮次并控制共同预算。默认引用 `esmeralda@1` 模型绑定；使用其他模型时，在导入前修改配方的 `ModelBinding`，或发布新的配方版本。
 
 ## 在隔离 Host 中运行
 
@@ -12,15 +12,15 @@ python3 integration/importCapabilities.py \
   --local /path/to/isolated-host.json \
   --catalog integration/examples/workflowOrchestration/catalog.json
 
-/path/to/armillary --local /path/to/isolated-host.json \
+/path/to/armillary --Local /path/to/isolated-host.json \
   session create --recipe escapementOrchestrator --revision 3 --workspace project
 ```
 
 向新 Session 提交任务，让主 Agent 按 `request.json` 调用一次 `StartJob`。确认准备计划中的工作流版本、三个提示词、`Read` 权限、最大轮次和整单预算后批准。`StartJob` 返回 Job 标识；后续进度由 Job 管理。
 
 ```bash
-/path/to/armillary --local /path/to/isolated-host.json job get SESSION JOB
-/path/to/armillary --local /path/to/isolated-host.json \
+/path/to/armillary --Local /path/to/isolated-host.json Job Get SESSION JOB
+/path/to/armillary --Local /path/to/isolated-host.json \
   workflow activity SESSION JOB refine/iterations/0/write
 ```
 
@@ -40,18 +40,18 @@ python3 integration/importCapabilities.py \
 
 根预算为 10 次模型采样、32,768 个输出令牌；循环各轮、所有子步骤及模型选择器共同使用这份额度。调研节点最多 4 次采样，写作和审核每轮各 1 次。写作与审核每次各允许 4,096 个输出令牌，给带推理的模型留下生成最终 JSON 的空间；推理令牌也会消耗额度。未确定的调用继续占用预留额度。
 
-本样例默认遇到执行故障即停止。`maxAttempts` 同时约束自动重试和显式恢复：恢复被中断的步骤也计一次尝试，第三版的 2 次即一次恢复。
+本样例默认遇到执行故障即停止。`MaxAttempts` 同时约束自动重试和显式恢复：恢复被中断的步骤也计一次尝试，第三版的 2 次即一次恢复。
 
-需要自动重试时，只能给可以只读重试的叶子节点添加 `failurePolicy`：不带工具、只调用模型的 Agent 节点（本样例的写作与审核）；或所用工具都在属性中声明 `retrySafety: readOnly` 的节点。调研节点使用 `Read`，内置工具目前都未声明，因此不能自动重试。业务审核不通过仍由循环处理。
+需要自动重试时，只能给可以只读重试的叶子节点添加 `FailurePolicy`：不带工具、只调用模型的 Agent 节点（本样例的写作与审核）；或所用工具都在属性中声明 `retrySafety: readOnly` 的节点。调研节点使用 `Read`，内置工具目前都未声明，因此不能自动重试。业务审核不通过仍由循环处理。
 
 ```json
 {
-  "maxAttempts": 3,
-  "failurePolicy": {
-    "mode": "retry",
-    "retryOn": ["upstream", "unavailable"],
-    "initialDelayMilliseconds": 1000,
-    "maxDelayMilliseconds": 4000
+  "MaxAttempts": 3,
+  "FailurePolicy": {
+    "Mode": "Retry",
+    "RetryOn": ["upstream", "unavailable"],
+    "InitialDelayMilliseconds": 1000,
+    "MaxDelayMilliseconds": 4000
   }
 }
 ```

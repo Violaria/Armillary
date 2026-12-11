@@ -1,40 +1,40 @@
 {
-  "budget": {
-    "maxOutputTokens": 8192,
-    "maxTurns": 12,
-    "timeoutSeconds": 180
+  "Budget": {
+    "MaxOutputTokens": 8192,
+    "MaxTurns": 12,
+    "TimeoutSeconds": 180
   },
-  "id": "metered",
-  "modelRoute": {
-    "id": "exampleChat",
-    "revision": 2
+  "Id": "metered",
+  "ModelRoute": {
+    "Id": "exampleChat",
+    "Revision": 2
   },
-  "permissions": {
-    "allowedTools": [
+  "Permissions": {
+    "AllowedTools": [
       "Read",
       "Skill",
       "CronCreate",
       "CronList",
       "CronDelete"
     ],
-    "requireApproval": [
+    "RequireApproval": [
       "CronCreate"
     ]
   },
-  "prompts": {
+  "Prompts": {
     "system": {
-      "mode": "none"
+      "Mode": "None"
     }
   },
-  "revision": 1,
-  "skillBindings": {
+  "Revision": 1,
+  "SkillBindings": {
     "loop": {
-      "id": "sessionLoop",
-      "revision": 1
+      "Id": "sessionLoop",
+      "Revision": 1
     },
     "review": {
-      "id": "reviewChange",
-      "revision": 1
+      "Id": "reviewChange",
+      "Revision": 1
     }
   }
 }

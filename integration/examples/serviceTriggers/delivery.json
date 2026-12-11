@@ -1,8 +1,8 @@
 {
-  "revision": 1,
-  "name": "ready",
-  "idempotencyKey": "example-review-1",
-  "payload": {
-    "note": "Review this event"
+  "Revision": 1,
+  "Name": "ready",
+  "IdempotencyKey": "example-review-1",
+  "Payload": {
+    "Note": "Review this event"
   }
 }

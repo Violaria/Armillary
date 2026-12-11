@@ -40,7 +40,7 @@ shutil.copy2(binary, destination / 'armillary')
 (destination / 'armillary').chmod(0o755)
 # Links in the terminal open the web console at the address the Host serves to browsers.
 try:
-    origins = json.loads(Path('/opt/Armillarium/config/server.json').read_text())['allowedOrigins']
+    origins = json.loads(Path('/opt/Armillarium/config/server.json').read_text())['AllowedOrigins']
 except (OSError, KeyError):
     origins = []
 web = next((origin for origin in origins if origin.startswith('https://')), None)

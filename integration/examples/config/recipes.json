@@ -1,1 +1,30 @@
-{"id":"local","revision":1,"modelRoute":{"id":"exampleChat","revision":1},"prompts":{"system":{"mode":"reference","reference":{"id":"default","revision":1}}},"permissions":{"allowedTools":["Read"],"requireApproval":["Read"]},"budget":{"maxTurns":16,"maxOutputTokens":16384,"timeoutSeconds":300}}
+{
+  "Id": "local",
+  "Revision": 1,
+  "ModelRoute": {
+    "Id": "exampleChat",
+    "Revision": 1
+  },
+  "Prompts": {
+    "system": {
+      "Mode": "Reference",
+      "Reference": {
+        "Id": "default",
+        "Revision": 1
+      }
+    }
+  },
+  "Permissions": {
+    "AllowedTools": [
+      "Read"
+    ],
+    "RequireApproval": [
+      "Read"
+    ]
+  },
+  "Budget": {
+    "MaxTurns": 16,
+    "MaxOutputTokens": 16384,
+    "TimeoutSeconds": 300
+  }
+}

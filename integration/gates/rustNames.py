@@ -555,6 +555,40 @@ def render(f, edits, inserts):
     return ''.join(out)
 
 
+# Functions of foreign traits whose name is one word, and the entry point.
+TraitFunctions = {
+    'default',
+    'deref',
+    'deserialize',
+    'drop',
+    'end',
+    'expecting',
+    'flush',
+    'fmt',
+    'from',
+    'main',
+    'serialize',
+    'write',
+}
+
+
+def Declared(File):
+    """Yield (token index, name) for the names that functions, constants, bindings, fields and parameters declare."""
+    for Index in range(len(File.sig) - 1):
+        if File.kind(Index) != 'ident':
+            continue
+        Word, Next = File.tok(Index), File.tok(Index + 1)
+        if Word == 'fn' and File.kind(Index + 1) == 'ident' and Next not in TraitFunctions:
+            yield Index + 1, Next
+        elif Word in {'let', 'for', 'const', 'static'}:
+            Name = Index + 2 if Next == 'mut' else Index + 1
+            if File.kind(Name) == 'ident' and File.tok(Name) not in {'fn', 'unsafe', 'async'}:
+                yield Name, File.tok(Name)
+        elif Next == ':' and File.tok(Index + 2) != ':' and Index:
+            if File.tok(Index - 1) in {'{', ',', '(', '|', 'pub', ')', 'mut', ']'}:
+                yield Index, Word
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     write = '--write' in sys.argv
@@ -594,6 +628,13 @@ def main():
                     Export = f.tok(Index + 2)
                     if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', Export) or len(Export) > 1 and Export.isupper():
                         findings.append(f'{f.path}: public Protocol symbol must use PascalCase: {Export}')
+            for Index, Name in Declared(f):
+                if Name in {'self', 'crate'} or SNAKE.match(Name):
+                    continue
+                Constant = sum(map(str.isalpha, Name)) > 1 and Name.isupper() and f.tok(Index - 1) in {'const', 'static', 'mut'}
+                if Name[0].islower() or Constant:
+                    Line = f.text.count('\n', 0, f.tokens[f.sig[Index]][1]) + 1
+                    findings.append(f'{f.path}:{Line}: {Name}')
         edits = plan(f, decl, firstRoots, report)
         inserts = serdeRenames(f, edits)
         edits.update(serdePaths(f, decl))
@@ -649,7 +690,7 @@ def main():
         if findings:
             raise SystemExit(f'{len(findings)} first-party Rust naming violations')
         print(
-            f'Checked {len(files)} Rust files for PascalCase source paths, modules, public Protocol symbols and retired snake_case identifiers.'
+            f'Checked {len(files)} Rust files for PascalCase source paths, modules and declared names.'
         )
         return
     out = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--report=')]

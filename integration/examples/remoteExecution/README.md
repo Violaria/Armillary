@@ -4,14 +4,14 @@
 
 ## 节点
 
-在节点配置中启用 `execution` 和 `executionNode`。使用既有 `bubblewrap` 配置固定 launcher、可执行文件及其 SHA-256。以下字段将节点工作区 `buildWork` 的权限收窄到两个已注册程序。
+在节点配置中启用 `execution` 和 `ExecutionNode`。使用既有 `bubblewrap` 配置固定 launcher、可执行文件及其 SHA-256。以下字段将节点工作区 `buildWork` 的权限收窄到两个已注册程序。
 
 ```json
 {
-  "executionNode": {
-    "id": "buildNode",
-    "maxConcurrent": 2,
-    "workspaces": {
+  "ExecutionNode": {
+    "Id": "buildNode",
+    "MaxConcurrent": 2,
+    "Workspaces": {
       "buildWork": ["formatter", "interpreter"]
     }
   }
@@ -26,15 +26,15 @@
 
 ```json
 {
-  "executionTargets": {
+  "ExecutionTargets": {
     "build": {
-      "nodeId": "buildNode",
-      "origin": "https://build.example.org",
-      "secretRef": "buildNodeKey",
-      "workspaces": {
+      "NodeId": "buildNode",
+      "Origin": "https://build.example.org",
+      "SecretRef": "buildNodeKey",
+      "Workspaces": {
         "project": "buildWork"
       },
-      "programs": ["formatter"],
+      "Programs": ["formatter"],
       "interpreters": ["interpreter"]
     }
   }
@@ -45,17 +45,17 @@
 
 ```json
 {
-  "kind": "remoteCommand",
-  "input": {
-    "target": "build",
-    "program": "formatter",
-    "arguments": ["--check"],
-    "timeoutSeconds": 30
+  "Kind": "RemoteCommand",
+  "Input": {
+    "Target": "build",
+    "Program": "formatter",
+    "Arguments": ["--check"],
+    "TimeoutSeconds": 30
   }
 }
 ```
 
-使用 `armillary job get SESSION JOB` 查看结果，用 `armillary job cancel SESSION JOB` 发送取消。节点记录接收的票据身份及保留结果。运行租约每次续约至接下来最多 30 秒，且受原执行截止时间限制。连接失效时控制端查原票据。节点重启后无法确认的效果进入待核实状态。
+使用 `armillary Job Get SESSION JOB` 查看结果，用 `armillary Job Cancel SESSION JOB` 发送取消。节点记录接收的票据身份及保留结果。运行租约每次续约至接下来最多 30 秒，且受原执行截止时间限制。连接失效时控制端查原票据。节点重启后无法确认的效果进入待核实状态。
 
 `remoteInterpreter` 使用独立的 `interpreters` 白名单。配置独立程序时应提供绝对路径和 SHA-256。系统目录以外的程序以单个只读文件挂入沙箱，程序所在的目录与账户凭据不会继承。该沙箱关闭外网。依赖模型调用的 Runner 需要一种明确授权、兼容该隔离配置的模型入口。
 

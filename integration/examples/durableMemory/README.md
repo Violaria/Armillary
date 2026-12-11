@@ -11,11 +11,11 @@
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/durableMemory/catalog.json
 python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/durableMemory/catalog.json
-armillary session create --recipe memory --revision 1 --workspace project
-armillary session open SESSION_ID
+armillary Session Create --Recipe memory --Revision 1 --Workspace project
+armillary Session Open SESSION_ID
 ```
 
-`SESSION_ID` 替换为 create 返回的 ID。要求 Agent 保存一项明确确认、以后需要的事实，然后在同配方的新 Session 中询问该事实。Agent 应先读当前文档版本，再写专题和 MEMORY.md 索引。可以用 `armillary --json session get SESSION_ID` 查看 memoryContext；网页和终端显示本次加载时间、Run、空间版本、索引版本、原文字节数和截断状态。内容在下一次 Run 重新加载，既有 Run 的冻结证据不变。
+`SESSION_ID` 替换为 create 返回的 ID。要求 Agent 保存一项明确确认、以后需要的事实，然后在同配方的新 Session 中询问该事实。Agent 应先读当前文档版本，再写专题和 MEMORY.md 索引。可以用 `armillary --Json Session Get SESSION_ID` 查看 memoryContext；网页和终端显示本次加载时间、Run、空间版本、索引版本、原文字节数和截断状态。内容在下一次 Run 重新加载，既有 Run 的冻结证据不变。
 
 ## 配置含义
 

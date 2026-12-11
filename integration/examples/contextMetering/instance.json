@@ -1,13 +1,13 @@
 {
-  "driver": "openaiChat",
-  "endpoint": "http://127.0.0.1:8000",
-  "id": "vllmLocal",
-  "maxConcurrency": 1,
-  "parameters": {
+  "Driver": "openaiChat",
+  "Endpoint": "http://127.0.0.1:8000",
+  "Id": "vllmLocal",
+  "MaxConcurrency": 1,
+  "Parameters": {
     "idleTimeoutSeconds": 60,
     "contextMeter": "vllmTokenize"
   },
-  "resourceGroup": "local-gpu",
-  "revision": 2,
-  "secretRef": "vllmLocal"
+  "ResourceGroup": "local-gpu",
+  "Revision": 2,
+  "SecretRef": "vllmLocal"
 }

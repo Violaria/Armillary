@@ -1,126 +1,126 @@
 [
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "delayNote",
-      "revision": 1,
-      "inputSchema": {},
-      "outputSchema": {},
-      "nodes": [
+      "Id": "delayNote",
+      "Revision": 1,
+      "InputSchema": {},
+      "OutputSchema": {},
+      "Nodes": [
         {
-          "id": "wait",
-          "kind": "wait",
-          "config": {
+          "Id": "wait",
+          "Kind": "Wait",
+          "Config": {
             "seconds": 3
           },
-          "input": {
+          "Input": {
             "$input": ""
           },
-          "dependsOn": [],
-          "timeoutSeconds": 3600,
-          "maxAttempts": 1
+          "DependsOn": [],
+          "TimeoutSeconds": 3600,
+          "MaxAttempts": 1
         },
         {
-          "id": "result",
-          "kind": "value",
-          "config": {},
-          "input": {
+          "Id": "result",
+          "Kind": "Value",
+          "Config": {},
+          "Input": {
             "$step": "wait",
-            "pointer": ""
+            "Pointer": ""
           },
-          "dependsOn": [],
-          "timeoutSeconds": 30,
-          "maxAttempts": 1
+          "DependsOn": [],
+          "TimeoutSeconds": 30,
+          "MaxAttempts": 1
         }
       ],
-      "output": {
+      "Output": {
         "$step": "result",
-        "pointer": ""
+        "Pointer": ""
       },
-      "maxConcurrent": 1,
-      "timeoutSeconds": 3600
+      "MaxConcurrent": 1,
+      "TimeoutSeconds": 3600
     }
   },
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "awaitInput",
-      "revision": 1,
-      "inputSchema": {},
-      "outputSchema": {},
-      "nodes": [
+      "Id": "awaitInput",
+      "Revision": 1,
+      "InputSchema": {},
+      "OutputSchema": {},
+      "Nodes": [
         {
-          "id": "wait",
-          "kind": "wait",
-          "config": {
-            "signal": "continue"
+          "Id": "wait",
+          "Kind": "Wait",
+          "Config": {
+            "Signal": "continue"
           },
-          "input": {
+          "Input": {
             "$input": ""
           },
-          "dependsOn": [],
-          "timeoutSeconds": 86400,
-          "maxAttempts": 1
+          "DependsOn": [],
+          "TimeoutSeconds": 86400,
+          "MaxAttempts": 1
         },
         {
-          "id": "result",
-          "kind": "value",
-          "config": {},
-          "input": {
+          "Id": "result",
+          "Kind": "Value",
+          "Config": {},
+          "Input": {
             "$step": "wait",
-            "pointer": ""
+            "Pointer": ""
           },
-          "dependsOn": [],
-          "timeoutSeconds": 30,
-          "maxAttempts": 1
+          "DependsOn": [],
+          "TimeoutSeconds": 30,
+          "MaxAttempts": 1
         }
       ],
-      "output": {
+      "Output": {
         "$step": "result",
-        "pointer": ""
+        "Pointer": ""
       },
-      "maxConcurrent": 1,
-      "timeoutSeconds": 86400
+      "MaxConcurrent": 1,
+      "TimeoutSeconds": 86400
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "escapementWaits",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 1
+      "Id": "escapementWaits",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 1
       },
-      "workflowBindings": {
+      "WorkflowBindings": {
         "timer": {
-          "id": "delayNote",
-          "revision": 1
+          "Id": "delayNote",
+          "Revision": 1
         },
         "signal": {
-          "id": "awaitInput",
-          "revision": 1
+          "Id": "awaitInput",
+          "Revision": 1
         }
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "none"
+          "Mode": "None"
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "StartJob",
           "GetJob",
           "CancelJob"
         ],
-        "requireApproval": [
+        "RequireApproval": [
           "StartJob"
         ]
       },
-      "budget": {
-        "maxTurns": 6,
-        "maxOutputTokens": 8192,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 6,
+        "MaxOutputTokens": 8192,
+        "TimeoutSeconds": 300
       }
     }
   }

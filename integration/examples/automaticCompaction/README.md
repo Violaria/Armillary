@@ -5,7 +5,7 @@
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/automaticCompaction/catalog.json
 python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/automaticCompaction/catalog.json
-armillary session create --recipe automatic --revision 1 --workspace project
+armillary Session Create --Recipe automatic --Revision 1 --Workspace project
 ```
 
 `automatic@1` 沿用 compactable 的模型、权限、技能与 8192 token Run 预算，设置输入余量 13000、每 Run 最多 2 次、连续失败最多 3 次。在 esmeralda@2 的 131072 窗口／8192 输出预留下，触发输入阈值为 109880；后端窗口较小或 Run 剩余输出较少时按实际计量调整。

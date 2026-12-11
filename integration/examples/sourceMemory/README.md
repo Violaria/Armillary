@@ -24,10 +24,10 @@ path = Path.home()/'.config/armillary/projectOriginals.json'
 path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(body, indent=2)+'\n')
 PY
-armillary config publish memoryArchives --file ~/.config/armillary/projectOriginals.json
-armillary config publish recipes --file integration/examples/sourceMemory/recipe.json
-armillary memory rebuild --archive projectOriginals --workspace project --file integration/examples/sourceMemory/rebuild.json
-armillary memory status --archive projectOriginals --workspace project
+armillary Config Publish memoryArchives --File ~/.config/armillary/projectOriginals.json
+armillary Config Publish recipes --File integration/examples/sourceMemory/recipe.json
+armillary Memory Rebuild --Archive projectOriginals --Workspace project --File integration/examples/sourceMemory/rebuild.json
+armillary Memory Status --Archive projectOriginals --Workspace project
 ```
 
 等索引出现 ready 和发布指针后再创建 Session。首次索引可为空；之后 worker 跟进已接受原文。已存在的同版本配置应先读取核对；修改配置须发布新 revision，再新建 Session，旧 Session 保留原冻结引用。
@@ -35,10 +35,10 @@ armillary memory status --archive projectOriginals --workspace project
 ## 使用与参数
 
 ```bash
-armillary --lang zh-Hans session create --recipe sourceMemory --workspace project
-armillary --lang zh-Hans session open
-armillary memory sources --archive projectOriginals --workspace project
-armillary memory search --archive projectOriginals --workspace project --query "原始问题" --planFile integration/examples/sourceMemory/queryPlan.json
+armillary --Lang zh-Hans Session Create --Recipe sourceMemory --Workspace project
+armillary --Lang zh-Hans Session Open
+armillary Memory Sources --Archive projectOriginals --Workspace project
+armillary Memory Search --Archive projectOriginals --Workspace project --Query "原始问题" --PlanFile integration/examples/sourceMemory/queryPlan.json
 ```
 
 网页的「原文记忆」页可检查来源、原文、查询、索引任务和撤回授权；「配置」页可发布新的档案／配方版本。页面显示来源水位和索引水位；两者不同表示查询可能尚未覆盖最新记录。查询回执的候选与排序固定，旧页读取时仍重新核验原文权限与删除状态。
@@ -53,6 +53,6 @@ armillary memory search --archive projectOriginals --workspace project --query "
 
 手动导入使用 `memory import --source ID --expected N --key OP --file FILE`；新来源 N=0，更正时先从 sources 读取当前 revision。删除使用 `memory delete --source ID --expected N --key OP`。每个修改命令都要保持操作键；请求超时后使用原键和原参数重试。删除会撤回引用，旧索引和旧查询页不能复活该来源。
 
-索引可用 `memory inspect` 检查，失败后以新的 operationId 执行 rebuild。`memory cleanup` 清理已经退役且无运行依赖的 generation。服务自带 backup 保存 SQLite 原文与回执；restore 后从原文重建派生索引，完成查询页仍可按原始字节范围读证据。
+索引可用 `Memory Inspect` 检查，失败后以新的 operationId 执行 rebuild。`Memory Cleanup` 清理已经退役且无运行依赖的 generation。服务自带 backup 保存 SQLite 原文与回执；restore 后从原文重建派生索引，完成查询页仍可按原始字节范围读证据。
 
 临时贡献和跨 Host 转存需要双端显式授权，CLI `memory relay --help` 给出所需参数。租约、目标 Session／提交键、源／目标空间、公钥及完整来源集合都参与签名。此示例未启用贡献策略；需要时在新 recipe revision 配置 contributions，并创建相应接收授权。

@@ -13,11 +13,11 @@
 
 ## 配置和权限
 
-Host 配置提供 `capabilityDescription`、`jobs.capabilityDescription` 和 `jobs.workflowDescription`，并设置 `jobs.descriptions` 中的作业操作说明。启用证据检索时，配置 `toolDescriptions.WebSearch` 和 Recipe 的 `research.search` 绑定。
+Host 配置提供 `CapabilityDescription`、`Jobs.CapabilityDescription` 和 `Jobs.WorkflowDescription`，并设置 `Jobs.Descriptions` 中的作业操作说明。启用证据检索时，配置 `toolDescriptions.WebSearch` 和 Recipe 的 `Research.Search` 绑定。
 
 先发布 Protocol 仓 `capabilities/` 中对应的定义，再发布实例和能力绑定。实例保存管理员选择的服务地址、凭据引用、资源组和并发上限。使用同一设备的实例在同一个 Host 里须使用相同资源组和并发值。真实设备共用时，部署方还须按该设备的资源预算设置各后端的容量，并核验与其他进程同时运行的情况。
 
-发音绑定的 `parameters` 包含后端服务器上的参考文件 `referenceAudio`、参考文字 `referenceText` 和语种 `referenceLanguage`。支持具有相同 `POST /tts` 契约的 GPT-SoVITS 或 Qwen3-TTS。音色绑定的 `parameters` 固定 `voice` 文件名和 `pitch`，两者由配置管理员选择。RVC 服务取用该声音前须已有使用许可。 发音和换音色绑定的 `maxOutputBytes` 按实际 WAV 时长与采样率配置，单件上限为 8 MiB。40 kHz 单声道 16 位 WAV 每秒约 80 kB。
+发音绑定的 `parameters` 包含后端服务器上的参考文件 `referenceAudio`、参考文字 `referenceText` 和语种 `referenceLanguage`。支持具有相同 `POST /tts` 契约的 GPT-SoVITS 或 Qwen3-TTS。音色绑定的 `parameters` 固定 `voice` 文件名和 `pitch`，两者由配置管理员选择。RVC 服务取用该声音前须已有使用许可。 发音和换音色绑定的 `MaxOutputBytes` 按实际 WAV 时长与采样率配置，单件上限为 8 MiB。40 kHz 单声道 16 位 WAV 每秒约 80 kB。
 
 [绘图绑定示例](renderBinding.json)固定 Qwen-Image 2.1 的 API 图，并由 `promptNode` 指定描述入口、`outputNode` 指定受管理的输出节点。根据现场模型路径选定实例和工作流。发布者审阅图内所有节点和资产。运行输入只提供提示词。ComfyUI 服务须支持外部指定 UUID、按 UUID 的查询及取消 API。
 
@@ -26,15 +26,15 @@ Host 配置提供 `capabilityDescription`、`jobs.capabilityDescription` 和 `jo
 ## 运行
 
 ```sh
-armillary --json artifact import SESSION --file screenshot.png
-armillary artifact list SESSION
-armillary workflow start SESSION --file narration.json
-armillary artifact export SESSION AUDIO_ARTIFACT --file narration.wav
+armillary --Json Artifact Import SESSION --File screenshot.png
+armillary Artifact List SESSION
+armillary Workflow Start SESSION --File narration.json
+armillary Artifact Export SESSION AUDIO_ARTIFACT --File narration.wav
 ```
 
-`narration.json` 使用 `{"workflow":"narrate","input":{"artifactId":"IMAGE","question":"图里写了什么？","language":"zh"}}`。需要音色转换时选择 `narrateWithVoice`。录音走 `transcribeRecording`，输入只有 `artifactId`。浏览器的会话媒体面板可导入、浏览、预览和下载。
+`narration.json` 使用 `{"Workflow":"narrate","Input":{"artifactId":"IMAGE","Question":"图里写了什么？","Language":"zh"}}`。需要音色转换时选择 `narrateWithVoice`。录音走 `transcribeRecording`，输入只有 `artifactId`。浏览器的会话媒体面板可导入、浏览、预览和下载。
 
-绘图用 `StartJob` 的 `mediaRender` 执行器，输入示例为 `{"binding":"render","input":{"prompt":"A diagram of an armillary sphere"}}`。使用 Armillary Job ID 查看 `job get`、`job output` 或执行 `job cancel`。后台的 ComfyUI UUID 在派发前保存，失联后查询原 UUID。未知状态留给 Job 对账。
+绘图用 `StartJob` 的 `mediaRender` 执行器，输入示例为 `{"Binding":"render","Input":{"Prompt":"A diagram of an armillary sphere"}}`。使用 Armillary Job ID 查看 `Job Get`、`Job Output` 或执行 `Job Cancel`。后台的 ComfyUI UUID 在派发前保存，失联后查询原 UUID。未知状态留给 Job 对账。
 
 ## 产物保留
 

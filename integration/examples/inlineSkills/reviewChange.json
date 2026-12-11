@@ -1,8 +1,8 @@
 {
-  "id": "reviewChange",
-  "revision": 1,
-  "description": "Review supplied code or a workspace-relative file for concrete defects and missing checks.",
-  "argumentHint": "<file or change description>",
-  "content": "Review this input: $ARGUMENTS\n\nIf it names a workspace-relative file, inspect it using Read. Report concrete correctness defects, evidence, and remaining verification gaps. Explain when no defect can be established. Do not change files or run commands as part of this review.",
-  "argumentNames": []
+  "Id": "reviewChange",
+  "Revision": 1,
+  "Description": "Review supplied code or a workspace-relative file for concrete defects and missing checks.",
+  "ArgumentHint": "<file or change description>",
+  "Content": "Review this input: $ARGUMENTS\n\nIf it names a workspace-relative file, inspect it using Read. Report concrete correctness defects, evidence, and remaining verification gaps. Explain when no defect can be established. Do not change files or run commands as part of this review.",
+  "ArgumentNames": []
 }

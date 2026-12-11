@@ -1,7 +1,7 @@
 {
-  "id": "branchState",
-  "revision": 1,
-  "inputSchema": {
+  "Id": "branchState",
+  "Revision": 1,
+  "InputSchema": {
     "type": "object",
     "properties": {
       "base": {
@@ -21,16 +21,16 @@
     ],
     "additionalProperties": false
   },
-  "outputSchema": {
+  "OutputSchema": {
     "type": "object"
   },
-  "nodes": [
+  "Nodes": [
     {
-      "id": "join",
-      "kind": "mergeState",
-      "config": {},
-      "input": {
-        "base": {
+      "Id": "join",
+      "Kind": "MergeState",
+      "Config": {},
+      "Input": {
+        "Base": {
           "$input": "/base"
         },
         "patches": [
@@ -42,15 +42,15 @@
           }
         ]
       },
-      "dependsOn": [],
-      "timeoutSeconds": 5,
-      "maxAttempts": 1
+      "DependsOn": [],
+      "TimeoutSeconds": 5,
+      "MaxAttempts": 1
     }
   ],
-  "output": {
+  "Output": {
     "$step": "join",
-    "pointer": ""
+    "Pointer": ""
   },
-  "maxConcurrent": 1,
-  "timeoutSeconds": 10
+  "MaxConcurrent": 1,
+  "TimeoutSeconds": 10
 }

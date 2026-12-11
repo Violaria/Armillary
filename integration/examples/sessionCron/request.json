@@ -1,7 +1,7 @@
 {
-  "cron": "*/5 * * * *",
-  "prompt": "Report the current state of this Session briefly. Do not create another schedule.",
-  "timezone": "Europe/London",
-  "recurring": true,
-  "durable": true
+  "Cron": "*/5 * * * *",
+  "Prompt": "Report the current state of this Session briefly. Do not create another schedule.",
+  "Timezone": "Europe/London",
+  "Recurring": true,
+  "Durable": true
 }

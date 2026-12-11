@@ -1,15 +1,15 @@
 {
-  "id": "render",
-  "revision": 1,
-  "capability": {
-    "id": "image.render",
-    "revision": 1
+  "Id": "render",
+  "Revision": 1,
+  "Capability": {
+    "Id": "image.render",
+    "Revision": 1
   },
-  "instance": {
-    "id": "comfyLocal",
-    "revision": 1
+  "Instance": {
+    "Id": "comfyLocal",
+    "Revision": 1
   },
-  "parameters": {
+  "Parameters": {
     "graph": {
       "1": {
         "class_type": "UNETLoader",
@@ -117,6 +117,6 @@
     "promptNode": "4",
     "outputNode": "9"
   },
-  "timeoutSeconds": 300,
-  "maxOutputBytes": 8388608
+  "TimeoutSeconds": 300,
+  "MaxOutputBytes": 8388608
 }

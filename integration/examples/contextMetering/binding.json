@@ -1,19 +1,19 @@
 {
-  "capabilities": [
+  "Capabilities": [
     "chat",
     "tools",
     "reasoning"
   ],
-  "contextTokens": 131072,
-  "id": "esmeralda",
-  "instance": {
-    "id": "vllmLocal",
-    "revision": 2
+  "ContextTokens": 131072,
+  "Id": "esmeralda",
+  "Instance": {
+    "Id": "vllmLocal",
+    "Revision": 2
   },
-  "maxOutputTokens": 8192,
-  "model": "Esmeralda",
-  "parameters": {
+  "MaxOutputTokens": 8192,
+  "Model": "Esmeralda",
+  "Parameters": {
     "temperature": 0.6
   },
-  "revision": 2
+  "Revision": 2
 }

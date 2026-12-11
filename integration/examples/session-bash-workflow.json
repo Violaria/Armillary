@@ -1,25 +1,46 @@
 {
-  "id": "session-bash",
-  "revision": 1,
-  "inputSchema": {
+  "Id": "session-bash",
+  "Revision": 1,
+  "InputSchema": {
     "type": "object",
-    "properties": {"script": {"type": "string", "minLength": 1, "maxLength": 4096}},
-    "required": ["script"],
+    "properties": {
+      "script": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      }
+    },
+    "required": [
+      "script"
+    ],
     "additionalProperties": false
   },
-  "outputSchema": {},
-  "nodes": [
+  "OutputSchema": {},
+  "Nodes": [
     {
-      "id": "exec",
-      "kind": "toolWithEffects",
-      "config": {"tool": "Exec"},
-      "input": {"program": "bash", "arguments": ["-c", {"$input": "/script"}]},
-      "dependsOn": [],
-      "timeoutSeconds": 30,
-      "maxAttempts": 1
+      "Id": "exec",
+      "Kind": "ToolWithEffects",
+      "Config": {
+        "Tool": "Exec"
+      },
+      "Input": {
+        "Program": "bash",
+        "Arguments": [
+          "-c",
+          {
+            "$input": "/script"
+          }
+        ]
+      },
+      "DependsOn": [],
+      "TimeoutSeconds": 30,
+      "MaxAttempts": 1
     }
   ],
-  "output": {"$step": "exec", "pointer": ""},
-  "maxConcurrent": 1,
-  "timeoutSeconds": 60
+  "Output": {
+    "$step": "exec",
+    "Pointer": ""
+  },
+  "MaxConcurrent": 1,
+  "TimeoutSeconds": 60
 }

@@ -6,11 +6,11 @@
 新建使用该配方的 Session，在对话中请求：
 
 ```text
-只调用一次 StartJob，参数为 {"kind":"escapement","input":{"workflow":"signal","input":{}}}。收到接受回执后结束回复，不轮询。
+只调用一次 StartJob，参数为 {"Kind":"Escapement","Input":{"Workflow":"signal","Input":{}}}。收到接受回执后结束回复，不轮询。
 ```
 
 批准整单后，Job 进入 waiting。网页的任务详情显示信号表单；输入数据并发送即可继续。
-CLI 使用 `armillary workflow signal SESSION JOB --file signal.json`；TUI 使用
+CLI 使用 `armillary Workflow Signal SESSION JOB --File signal.json`；TUI 使用
 `/workflow-signal JOB /绝对路径/signal.json`。`signal.json` 是可修改的请求示例。
 结果不确定时保留原投递标识和数据重试；同一等待只能接收一个结果。
 

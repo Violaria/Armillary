@@ -33,8 +33,8 @@ UNIT = Path('/etc/systemd/system/armillarium.service')
 SUPERVISOR = Path('/etc/systemd/system/armillarium-terminals.service')
 ENTRY = Path('/usr/local/bin/armillarium')
 ENTRY_TARGET = '/opt/Armillarium/current/bin/armillarium'
-PROTOCOL_VERSION = '2.0'
-DATABASE_SCHEMA_VERSIONS = range(1, 34)
+PROTOCOL_VERSION = '3.0'
+DATABASE_SCHEMA_VERSIONS = range(36, 37)
 # The owner key the host keeps for its own CLI and readiness checks.
 OWNER_KEY = PREFIX / 'config/owner.key'
 EXECUTABLES = ('bin/armillarium', 'bin/armillaryPty', 'client/armillary')
@@ -51,7 +51,7 @@ Type=simple
 User={user}
 Group={group}
 WorkingDirectory=/opt/Armillarium
-ExecStart=/opt/Armillarium/current/bin/armillarium serve --config /opt/Armillarium/config/server.json
+ExecStart=/opt/Armillarium/current/bin/armillarium Serve --Config /opt/Armillarium/config/server.json
 Restart=on-failure
 RestartSec=3
 TimeoutStopSec=10
@@ -171,9 +171,9 @@ def writeConfiguration(bootstrap, user):
     if not configPath.exists():
         config = json.loads(bootstrap.read_text())
         expected = {
-            'dataDir': str(PREFIX / 'data'),
-            'browserKeyFile': str(PREFIX / 'config/browser-session.key'),
-            'webDirectory': str(PREFIX / 'current/web'),
+            'DataDir': str(PREFIX / 'data'),
+            'BrowserKeyFile': str(PREFIX / 'config/browser-session.key'),
+            'WebDirectory': str(PREFIX / 'current/web'),
         }
         for key, value in expected.items():
             if config.get(key) != value:
@@ -181,9 +181,7 @@ def writeConfiguration(bootstrap, user):
         configPath.write_text(json.dumps(config, indent=2) + '\n')
         configPath.chmod(0o600)
         os.chown(configPath, user.pw_uid, user.pw_gid)
-    config = json.loads(configPath.read_text())
-    # A configuration of an earlier release names its shared token; a current one is reached with the owner key.
-    return configPath, Path(config['authTokenFile']) if 'authTokenFile' in config else OWNER_KEY
+    return configPath, OWNER_KEY
 
 
 def bootstrapOwner(releaseId, configPath, user):
@@ -195,11 +193,11 @@ def bootstrapOwner(releaseId, configPath, user):
     binary = PREFIX / 'releases' / releaseId / 'bin/armillarium'
 
     def run(*arguments):
-        command = ['/usr/sbin/runuser', '-u', user.pw_name, '--', str(binary), *arguments, '--config', str(configPath)]
+        command = ['/usr/sbin/runuser', '-u', user.pw_name, '--', str(binary), *arguments, '--Config', str(configPath)]
         return subprocess.run(command, check=True, capture_output=True, text=True).stdout
 
-    run('principal', 'create', '--id', 'owner', '--name', 'Owner')
-    secret = run('key', 'create', '--principal', 'owner', '--name', 'host').strip().splitlines()[-1]
+    run('Principal', 'Create', '--Id', 'owner', '--Name', 'Owner')
+    secret = run('Key', 'Create', '--Principal', 'owner', '--Name', 'host').strip().splitlines()[-1]
     descriptor = os.open(OWNER_KEY, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
     with os.fdopen(descriptor, 'w') as file:
         file.write(secret + '\n')
@@ -222,10 +220,10 @@ def backUpAndSwitch(releaseId, configPath, user):
                 user.pw_name,
                 '--',
                 str(current / 'bin/armillarium'),
-                'backup',
-                '--config',
+                'Backup',
+                '--Config',
                 str(configPath),
-                '--destination',
+                '--Destination',
                 str(backup),
             ],
             check=True,
@@ -239,13 +237,13 @@ def backUpAndSwitch(releaseId, configPath, user):
 def supervision(configPath):
     """The pinned holder and terminals root when the Host starts holders through the supervisor."""
     config = json.loads(configPath.read_text())
-    terminal = config.get('jobs', {}).get('terminal')
-    if not terminal or not terminal.get('supervised'):
+    terminal = config.get('Jobs', {}).get('Terminal')
+    if not terminal or not terminal.get('Supervised'):
         return None
-    holder = terminal['holder']
-    if not Path(holder['path']).is_absolute() or not re.fullmatch(r'[0-9a-f]{64}', holder['sha256']):
+    holder = terminal['Holder']
+    if not Path(holder['Path']).is_absolute() or not re.fullmatch(r'[0-9a-f]{64}', holder['Sha256']):
         raise SystemExit('Invalid supervised holder')
-    return {'holder': holder, 'root': str(Path(config['dataDir']) / 'terminals')}
+    return {'holder': holder, 'root': str(Path(config['DataDir']) / 'terminals')}
 
 
 def installUnit(user, supervised=None):
@@ -255,7 +253,7 @@ def installUnit(user, supervised=None):
     UNIT.chmod(0o644)
     if supervised:
         text = SUPERVISOR_TEXT.format(
-            user=user.pw_name, group=group, holder=supervised['holder']['path'], root=supervised['root']
+            user=user.pw_name, group=group, holder=supervised['holder']['Path'], root=supervised['root']
         )
         supervised['unitChanged'] = not SUPERVISOR.exists() or SUPERVISOR.read_text() != text
         SUPERVISOR.write_text(text)
@@ -290,7 +288,7 @@ def supervisorCurrent(holder):
         running = hashlib.sha256(Path(f'/proc/{pid}/exe').read_bytes()).hexdigest()
     except OSError:
         return False
-    return running == holder['sha256']
+    return running == holder['Sha256']
 
 
 def startSupervisor(supervised):
@@ -309,9 +307,9 @@ def startAndAwaitReadiness(configPath, tokenFile, supervised=None):
         startSupervisor(supervised)
     subprocess.run(['systemctl', 'enable', 'armillarium.service'], check=True)
     subprocess.run(['systemctl', 'restart', 'armillarium.service'], check=True)
-    address = localAddress(json.loads(configPath.read_text())['bind'])
+    address = localAddress(json.loads(configPath.read_text())['Bind'])
     request = urllib.request.Request(
-        f'http://{address}/api/v2/health',
+        f'http://{address}/Api/V3/Health',
         headers={'Authorization': 'Bearer ' + tokenFile.read_text().strip(), 'Armillary-Protocol': PROTOCOL_VERSION},
     )
     # The opener ignores shell proxy settings so the request reaches the local service.
@@ -320,7 +318,7 @@ def startAndAwaitReadiness(configPath, tokenFile, supervised=None):
         try:
             with opener.open(request, timeout=READINESS_TIMEOUT_SECONDS) as response:
                 health = json.load(response)
-            if health.get('storageReady'):
+            if health.get('StorageReady'):
                 return health
         except (OSError, ValueError):
             # The service is still starting; the attempt limit bounds the wait.
@@ -337,10 +335,10 @@ def pinnedReleases(configPath):
     """Releases holding a file an MCP server pins: the service refuses to start without it."""
     config = json.loads(configPath.read_text())
     releases = set()
-    for server in config.get('mcpServers', []):
-        transport = server.get('transport', {})
-        directory = Path(transport.get('directory', PREFIX))
-        for name in transport.get('files', {}):
+    for server in config.get('McpServers', []):
+        transport = server.get('Transport', {})
+        directory = Path(transport.get('Directory', PREFIX))
+        for name in transport.get('Files', {}):
             path = Path(os.path.normpath(directory / name))
             if path.parent != path and (PREFIX / 'releases') in path.parents:
                 releases.add(str(path.relative_to(PREFIX / 'releases').parts[0]))
@@ -411,7 +409,7 @@ def main():
         )
         raise
     # The supervisor keeps running the pinned holder from the release it was installed with.
-    holder = supervised and Path(supervised['holder']['path']).resolve()
+    holder = supervised and Path(supervised['holder']['Path']).resolve()
     holderRelease = holder and next((parent for parent in holder.parents if parent.parent == PREFIX / 'releases'), None)
     retention = applyRetention(
         [f'releases/{releaseId}', previous, holderRelease and str(holderRelease), *pinnedReleases(configPath)],

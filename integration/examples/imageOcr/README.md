@@ -4,23 +4,23 @@ OCR 使用已有的 `CallCapability` 或 `capability` Job。两种入口都读�
 
 ## 配置
 
-1. 管理员确认 OCR 服务地址和模型 ID，使用现有凭据管理方式为实例声明 `secretRef`。创建实例时填写与其他同卡实例一致的资源组和并发配置。
-2. 发布能力定义和绑定，并在 Agent Recipe 的 `capabilityBindings` 中加入 `"ocr": {"id":"imageOcr","revision":1}`。给配方授权 `CallCapability`。如需使用后台任务，沿用配方的 Job 审批配置。
+1. 管理员确认 OCR 服务地址和模型 ID，使用现有凭据管理方式为实例声明 `SecretRef`。创建实例时填写与其他同卡实例一致的资源组和并发配置。
+2. 发布能力定义和绑定，并在 Agent Recipe 的 `CapabilityBindings` 中加入 `"ocr": {"Id":"imageOcr","Revision":1}`。给配方授权 `CallCapability`。如需使用后台任务，沿用配方的 Job 审批配置。
 3. 新建会话以冻结配置版本。此后可从当前会话导入图片并调用已固定的 OCR 绑定。
 
 ```bash
-armillary config publish capabilities --file src/Protocol/capabilities/vision.ocr.v1.json
-armillary config publish instances --file /path/to/ocr-instance.json
-armillary config publish capabilityBindings --file integration/examples/imageOcr/binding.json
-armillary --json artifact import SESSION --file /path/to/image.png
+armillary Config Publish capabilities --File src/Protocol/capabilities/vision.ocr.v1.json
+armillary Config Publish instances --File /path/to/ocr-instance.json
+armillary Config Publish capabilityBindings --File integration/examples/imageOcr/binding.json
+armillary --Json Artifact Import SESSION --File /path/to/image.png
 ```
 
 实例的 `id` 使用 `ocrLocal`，驱动使用 `miniCpmOcr`。若服务暴露的模型 ID 不是 `ocr`，在绑定中填写现场值。
 
-使用返回的 `id` 构造工具输入 `{"binding":"ocr","input":{"artifactId":"ARTIFACT"}}`。工具结果给出文字预览和完整 JSON 产物引用。
+使用返回的 `id` 构造工具输入 `{"Binding":"ocr","Input":{"artifactId":"ARTIFACT"}}`。工具结果给出文字预览和完整 JSON 产物引用。
 
 ```bash
-armillary artifact export SESSION OCR_RESULT --file recognized.json
+armillary Artifact Export SESSION OCR_RESULT --File recognized.json
 ```
 
 图片导入支持 PNG 和 JPEG，文件最多 8 MiB，每边最多 4096 像素。同一会话重传相同的图片会返回已有引用。对其他会话的附件引用会在调用 OCR 服务前被拒绝。OCR 结果包含完整文字、来源附件 ID 和 SHA-256。OCR 服务返回截断结果时，任务返回故障。

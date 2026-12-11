@@ -69,41 +69,44 @@ def databaseFacts(directory, version, empty=False):
             raise ValueError('Seed contains execution history')
         if empty:
             allowed = {
-                'configs',
-                'recipeMembers',
-                'recipeLegacyBranches',
-                'gatewayConfigVersions',
-                'gatewayConfigHeads',
-                'gatewayConfigOperations',
-                'gatewayRouteNames',
-                'gatewayConsumers',
-                'gatewayInstances',
-                'memorySigningIdentity',
-                # The owner principal and its key reach the new service.
-                'principals',
-                'principalKeys',
+                name.lower()
+                for name in (
+                    'configs',
+                    'recipeMembers',
+                    'recipeLegacyBranches',
+                    'gatewayConfigVersions',
+                    'gatewayConfigHeads',
+                    'gatewayConfigOperations',
+                    'gatewayRouteNames',
+                    'gatewayConsumers',
+                    'gatewayInstances',
+                    'memorySigningIdentity',
+                    # The owner principal and its key reach the new service.
+                    'principals',
+                    'principalKeys',
+                )
             }
             for (table,) in database.execute(
                 "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
             ):
                 quoted = '"' + table.replace('"', '""') + '"'
-                if table not in allowed and database.execute(f'SELECT count(*) FROM {quoted}').fetchone()[0]:
+                if table.lower() not in allowed and database.execute(f'SELECT count(*) FROM {quoted}').fetchone()[0]:
                     raise ValueError(f'Seed contains non-configuration records in {table}')
         for table in ['runs', 'jobs']:
             active = database.execute(
-                f"SELECT count(*) FROM {table} WHERE state NOT IN ('completed','failed','cancelled')"
+                f"SELECT count(*) FROM {table} WHERE lower(state) NOT IN ('completed','failed','cancelled')"
             ).fetchone()[0]
             if active:
                 raise ValueError(f'{table} has unfinished work; deployment must not interrupt it')
-        tables = {name for (name,) in database.execute("SELECT name FROM sqlite_master WHERE type='table'")}
+        tables = {name.lower() for (name,) in database.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if (
-            'modelCalls' in tables
-            and database.execute("SELECT count(*) FROM modelCalls WHERE status IN ('queued','running')").fetchone()[0]
+            'modelcalls' in tables
+            and database.execute("SELECT count(*) FROM modelCalls WHERE lower(status) IN ('queued','running')").fetchone()[0]
         ):
             raise ValueError('modelCalls has unfinished work; deployment must not interrupt it')
         agentTable = 'agent_executions' if version == 42 else 'agentExecutions'
         if database.execute(
-            f"SELECT count(*) FROM {agentTable} WHERE state NOT IN ('completed','failed','cancelled')"
+            f"SELECT count(*) FROM {agentTable} WHERE lower(state) NOT IN ('completed','failed','cancelled')"
         ).fetchone()[0]:
             raise ValueError('Agent execution is unfinished')
         # Protocol 1.0 (schema 42) named the cron table and its live state differently.
@@ -113,7 +116,7 @@ def databaseFacts(directory, version, empty=False):
             else [('triggers', 'enabled'), ('sessionCrons', 'scheduled')]
         )
         for table, state in scheduled:
-            if database.execute(f'SELECT count(*) FROM {table} WHERE state=?', (state,)).fetchone()[0]:
+            if database.execute(f'SELECT count(*) FROM {table} WHERE lower(state)=?', (state,)).fetchone()[0]:
                 raise ValueError('Scheduled work must be drained before archiving')
         return counts
 
@@ -204,11 +207,12 @@ def credential(config, prefix=PREFIX):
 
 
 def health(config, protocol, attempts=60, keyFile=None):
-    host = config['bind'].replace('0.0.0.0:', '127.0.0.1:').replace('[::]:', '[::1]:')
-    prefix = '/api/v2' if protocol == '2.0' else '/api/v1'
+    bind = 'Bind' if protocol == '3.0' else 'bind'
+    host = config[bind].replace('0.0.0.0:', '127.0.0.1:').replace('[::]:', '[::1]:')
+    path = {'3.0': '/Api/V3/Health', '2.0': '/api/v2/health'}.get(protocol, '/api/v1/health')
     token = (keyFile or credential(config)).read_text().strip()
     request = urllib.request.Request(
-        'http://' + host + prefix + '/health',
+        'http://' + host + path,
         headers={'Authorization': 'Bearer ' + token, 'Armillary-Protocol': protocol},
     )
     opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
@@ -216,7 +220,7 @@ def health(config, protocol, attempts=60, keyFile=None):
         try:
             with opener.open(request, timeout=2) as response:
                 result = json.load(response)
-            if result.get('storageReady'):
+            if result.get('StorageReady') or result.get('storageReady'):
                 return result
         except (OSError, ValueError):
             pass

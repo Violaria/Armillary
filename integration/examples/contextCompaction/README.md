@@ -5,8 +5,8 @@
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/contextCompaction/catalog.json
 python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/contextCompaction/catalog.json
-armillary session create --recipe compactable --revision 1 --workspace project
-armillary session compact SESSION_ID --instructions "保留文件路径、已验证结果和下一步"
+armillary Session Create --Recipe compactable --Revision 1 --Workspace project
+armillary Session Compact SESSION_ID --Instructions "保留文件路径、已验证结果和下一步"
 ```
 
 替换 SESSION_ID。终端或网页对话可输入 `/compact [要求]`；网页另有独立表单，不覆盖聊天草稿。策略保留 1 个近期 API round，摘要输出最多 4096 tokens（含推理用量，且受绑定与 Run 预算限制）。保留轮数为 0 时允许压缩全部历史。

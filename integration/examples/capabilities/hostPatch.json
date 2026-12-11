@@ -1,6 +1,6 @@
 {
-  "capabilityDescription": "Call a configured inference capability by its binding alias and typed input. embed returns embedding vectors via Infinity, rerank scores candidate documents via vLLM, and embedCpu uses Ollama CPU embeddings. Full output is a Session artifact; the reply contains a summary and artifact reference. Use StartJob kind capability for background execution.",
-  "jobs": {
-    "capabilityDescription": "Submit a background job with kind command for an approved program, or capability for inference. For capability, input contains binding (a Session alias) and input (the capability payload). The user approves the fixed plan. The receipt confirms acceptance and a job ID; completion is tracked separately. Do not submit again to poll a result."
+  "CapabilityDescription": "Call a configured inference capability by its binding alias and typed input. embed returns embedding vectors via Infinity, rerank scores candidate documents via vLLM, and embedCpu uses Ollama CPU embeddings. Full output is a Session artifact; the reply contains a summary and artifact reference. Use StartJob kind capability for background execution.",
+  "Jobs": {
+    "CapabilityDescription": "Submit a background job with kind command for an approved program, or capability for inference. For capability, input contains binding (a Session alias) and input (the capability payload). The user approves the fixed plan. The receipt confirms acceptance and a job ID; completion is tracked separately. Do not submit again to poll a result."
   }
 }

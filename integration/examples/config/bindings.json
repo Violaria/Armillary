@@ -1,1 +1,23 @@
-{"id":"esmeralda","revision":1,"instance":{"id":"vllmLocal","revision":1},"contextTokens":131072,"maxOutputTokens":8192,"capabilities":["chat","tools","reasoning"],"parameters":{"temperature":0.6},"providerModel":"Esmeralda","recipe":{"version":"1","profile":"agent"}}
+{
+  "Id": "esmeralda",
+  "Revision": 1,
+  "Instance": {
+    "Id": "vllmLocal",
+    "Revision": 1
+  },
+  "ContextTokens": 131072,
+  "MaxOutputTokens": 8192,
+  "Capabilities": [
+    "chat",
+    "tools",
+    "reasoning"
+  ],
+  "Parameters": {
+    "temperature": 0.6
+  },
+  "ProviderModel": "Esmeralda",
+  "Recipe": {
+    "Version": "1",
+    "Profile": "Agent"
+  }
+}

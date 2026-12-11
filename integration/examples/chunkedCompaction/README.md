@@ -5,7 +5,7 @@
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/chunkedCompaction/catalog.json
 python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/chunkedCompaction/catalog.json
-armillary session create --recipe chunked --revision 2 --workspace project
+armillary Session Create --Recipe chunked --Revision 2 --Workspace project
 ```
 
 `chunked@2` 保留 automatic 的权限、技能和自动策略，增加外部 `contextChunkSummary@2`、最多 16 次摘要调用、24576 总输出 token、1 MiB 序列化源上限；Run 预算 32768、截止时间 600 秒。每次摘要上限仍为 4096。只有单次摘要输入超窗口才分块；成功扣实际累计输出，自动失败／未知退出扣整次预留。

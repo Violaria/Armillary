@@ -1,9 +1,9 @@
 {
-  "protocolVersion": "2.0",
+  "protocolVersion": "3.0",
   "revisions": {
-    "Protocol": "5d06ec5dfd38d169b55fdb2c14fe18a1f3bd93fe",
-    "Runtime": "f8bb1bcbc2db0b2d09586f3e0242ef62c2f621e3",
-    "Server": "a2d216ed169d35c5859a2c4f0cdba980a03a9506",
-    "Client": "c04a32ea72d2d18312a99eba9fe287e72cb7dd30"
+    "Protocol": "6cfb6322824d0d5c9bb5ccf1c99671aa813de48d",
+    "Runtime": "0cf9add8a55ef5a1ea4f327f3da86bdd7752c8f6",
+    "Server": "4725f92f59683c68764ece3d3699da2ad6859aca",
+    "Client": "a674d6bcb3438d2dde73fd3d7c3efad331831516"
   }
 }

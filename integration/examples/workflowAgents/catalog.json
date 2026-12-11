@@ -1,19 +1,19 @@
 [
   {
-    "kind": "prompts",
+    "Kind": "Prompts",
     "body": {
-      "id": "workflowReader",
-      "revision": 1,
-      "content": "Inspect the requested workspace file using the allowed Read tool. Answer the requested question from that evidence, identify the file, and distinguish observed facts from inference. Keep your response concise.",
-      "variables": []
+      "Id": "workflowReader",
+      "Revision": 1,
+      "Content": "Inspect the requested workspace file using the allowed Read tool. Answer the requested question from that evidence, identify the file, and distinguish observed facts from inference. Keep your response concise.",
+      "Variables": []
     }
   },
   {
-    "kind": "workflows",
+    "Kind": "Workflows",
     "body": {
-      "id": "fileReview",
-      "revision": 1,
-      "inputSchema": {
+      "Id": "fileReview",
+      "Revision": 1,
+      "InputSchema": {
         "type": "object",
         "properties": {
           "path": {
@@ -33,116 +33,122 @@
         ],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object"
       },
-      "nodes": [
+      "Nodes": [
         {
-          "id": "read",
-          "kind": "tool",
-          "config": {
-            "tool": "Read"
+          "Id": "read",
+          "Kind": "Tool",
+          "Config": {
+            "Tool": "Read"
           },
-          "input": {
-            "path": {
+          "Input": {
+            "Path": {
               "$input": "/path"
             }
           },
-          "dependsOn": [],
-          "timeoutSeconds": 180,
-          "maxAttempts": 2
+          "DependsOn": [],
+          "TimeoutSeconds": 180,
+          "MaxAttempts": 2
         },
         {
-          "id": "review",
-          "kind": "agent",
-          "config": {
-            "model": "reviewer",
-            "prompt": "reviewer",
-            "tools": [
+          "Id": "review",
+          "Kind": "Agent",
+          "Config": {
+            "Model": "reviewer",
+            "Prompt": "reviewer",
+            "Tools": [
               "Read"
             ],
-            "maxTurns": 6,
-            "maxOutputTokens": 8192,
-            "maxTokensPerTurn": 2048
+            "MaxTurns": 6,
+            "MaxOutputTokens": 8192,
+            "MaxTokensPerTurn": 2048
           },
-          "input": {
+          "Input": {
             "$input": "/task"
           },
-          "dependsOn": [
+          "DependsOn": [
             "read"
           ],
-          "timeoutSeconds": 180,
-          "maxAttempts": 2
+          "TimeoutSeconds": 180,
+          "MaxAttempts": 2
         }
       ],
-      "output": {
-        "read": {
+      "Output": {
+        "Read": {
           "$step": "read",
-          "pointer": ""
+          "Pointer": ""
         },
         "review": {
           "$step": "review",
-          "pointer": ""
+          "Pointer": ""
         }
       },
-      "maxConcurrent": 1,
-      "timeoutSeconds": 300
+      "MaxConcurrent": 1,
+      "TimeoutSeconds": 300
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "escapementAgent",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 1
+      "Id": "escapementAgent",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 1
       },
-      "modelRoutes": [
+      "ModelRoutes": [
         {
-          "modelBinding": { "id": "esmeralda", "revision": 1 },
-          "route": { "id": "exampleChat", "revision": 1 }
+          "ModelBinding": {
+            "Id": "esmeralda",
+            "Revision": 1
+          },
+          "Route": {
+            "Id": "exampleChat",
+            "Revision": 1
+          }
         }
       ],
-      "modelBindings": {
+      "ModelBindings": {
         "reviewer": {
-          "id": "esmeralda",
-          "revision": 1
+          "Id": "esmeralda",
+          "Revision": 1
         }
       },
-      "workflowBindings": {
+      "WorkflowBindings": {
         "review": {
-          "id": "fileReview",
-          "revision": 1
+          "Id": "fileReview",
+          "Revision": 1
         }
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "none"
+          "Mode": "None"
         },
         "reviewer": {
-          "mode": "reference",
-          "reference": {
-            "id": "workflowReader",
-            "revision": 1
+          "Mode": "Reference",
+          "Reference": {
+            "Id": "workflowReader",
+            "Revision": 1
           }
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "Read",
           "StartJob",
           "GetJob",
           "CancelJob"
         ],
-        "requireApproval": [
+        "RequireApproval": [
           "StartJob"
         ]
       },
-      "budget": {
-        "maxTurns": 8,
-        "maxOutputTokens": 16384,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 8,
+        "MaxOutputTokens": 16384,
+        "TimeoutSeconds": 300
       }
     }
   }

@@ -1,13 +1,13 @@
 [
   {
-    "kind": "capabilities",
+    "Kind": "Capabilities",
     "body": {
-      "id": "text.embedding",
-      "revision": 1,
-      "version": "1.0.0",
-      "streaming": false,
-      "sideEffect": "none",
-      "inputSchema": {
+      "Id": "text.embedding",
+      "Revision": 1,
+      "Version": "1.0.0",
+      "Streaming": false,
+      "SideEffect": "None",
+      "InputSchema": {
         "type": "object",
         "properties": {
           "texts": {
@@ -26,7 +26,7 @@
         ],
         "additionalProperties": false
       },
-      "parametersSchema": {
+      "ParametersSchema": {
         "type": "object",
         "properties": {
           "dimensions": {
@@ -38,7 +38,7 @@
         "required": [],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object",
         "properties": {
           "vectors": {
@@ -69,14 +69,14 @@
     }
   },
   {
-    "kind": "capabilities",
+    "Kind": "Capabilities",
     "body": {
-      "id": "text.rerank",
-      "revision": 1,
-      "version": "1.0.0",
-      "streaming": false,
-      "sideEffect": "none",
-      "inputSchema": {
+      "Id": "text.rerank",
+      "Revision": 1,
+      "Version": "1.0.0",
+      "Streaming": false,
+      "SideEffect": "None",
+      "InputSchema": {
         "type": "object",
         "properties": {
           "query": {
@@ -106,13 +106,13 @@
         ],
         "additionalProperties": false
       },
-      "parametersSchema": {
+      "ParametersSchema": {
         "type": "object",
         "properties": {},
         "required": [],
         "additionalProperties": false
       },
-      "outputSchema": {
+      "OutputSchema": {
         "type": "object",
         "properties": {
           "rankings": {
@@ -147,121 +147,121 @@
     }
   },
   {
-    "kind": "instances",
+    "Kind": "Instances",
     "body": {
-      "id": "infinityLocal",
-      "revision": 1,
-      "driver": "openaiEmbeddings",
-      "endpoint": "http://127.0.0.1:8180",
-      "resourceGroup": "local-gpu",
-      "maxConcurrency": 1,
-      "parameters": {}
+      "Id": "infinityLocal",
+      "Revision": 1,
+      "Driver": "openaiEmbeddings",
+      "Endpoint": "http://127.0.0.1:8180",
+      "ResourceGroup": "local-gpu",
+      "MaxConcurrency": 1,
+      "Parameters": {}
     }
   },
   {
-    "kind": "capabilityBindings",
+    "Kind": "CapabilityBindings",
     "body": {
-      "id": "embed",
-      "revision": 1,
-      "capability": {
-        "id": "text.embedding",
-        "revision": 1
+      "Id": "embed",
+      "Revision": 1,
+      "Capability": {
+        "Id": "text.embedding",
+        "Revision": 1
       },
-      "instance": {
-        "id": "infinityLocal",
-        "revision": 1
+      "Instance": {
+        "Id": "infinityLocal",
+        "Revision": 1
       },
-      "model": "bge-m3",
-      "parameters": {},
-      "timeoutSeconds": 120,
-      "maxOutputBytes": 1048576
+      "Model": "bge-m3",
+      "Parameters": {},
+      "TimeoutSeconds": 120,
+      "MaxOutputBytes": 1048576
     }
   },
   {
-    "kind": "instances",
+    "Kind": "Instances",
     "body": {
-      "id": "rerankLocal",
-      "revision": 1,
-      "driver": "cohereRerank",
-      "endpoint": "http://127.0.0.1:8104",
-      "resourceGroup": "local-gpu",
-      "maxConcurrency": 1,
-      "parameters": {}
+      "Id": "rerankLocal",
+      "Revision": 1,
+      "Driver": "cohereRerank",
+      "Endpoint": "http://127.0.0.1:8104",
+      "ResourceGroup": "local-gpu",
+      "MaxConcurrency": 1,
+      "Parameters": {}
     }
   },
   {
-    "kind": "capabilityBindings",
+    "Kind": "CapabilityBindings",
     "body": {
-      "id": "rerank",
-      "revision": 1,
-      "capability": {
-        "id": "text.rerank",
-        "revision": 1
+      "Id": "rerank",
+      "Revision": 1,
+      "Capability": {
+        "Id": "text.rerank",
+        "Revision": 1
       },
-      "instance": {
-        "id": "rerankLocal",
-        "revision": 1
+      "Instance": {
+        "Id": "rerankLocal",
+        "Revision": 1
       },
-      "model": "llama-nemotron-rerank-1b-v2",
-      "parameters": {},
-      "timeoutSeconds": 120,
-      "maxOutputBytes": 1048576
+      "Model": "llama-nemotron-rerank-1b-v2",
+      "Parameters": {},
+      "TimeoutSeconds": 120,
+      "MaxOutputBytes": 1048576
     }
   },
   {
-    "kind": "instances",
+    "Kind": "Instances",
     "body": {
-      "id": "ollamaLocal",
-      "revision": 1,
-      "driver": "ollamaEmbed",
-      "endpoint": "http://127.0.0.1:11434",
-      "resourceGroup": "local-cpu",
-      "maxConcurrency": 1,
-      "parameters": {
+      "Id": "ollamaLocal",
+      "Revision": 1,
+      "Driver": "ollamaEmbed",
+      "Endpoint": "http://127.0.0.1:11434",
+      "ResourceGroup": "local-cpu",
+      "MaxConcurrency": 1,
+      "Parameters": {
         "numGpu": 0,
         "keepAliveSeconds": 0
       }
     }
   },
   {
-    "kind": "capabilityBindings",
+    "Kind": "CapabilityBindings",
     "body": {
-      "id": "embedCpu",
-      "revision": 1,
-      "capability": {
-        "id": "text.embedding",
-        "revision": 1
+      "Id": "embedCpu",
+      "Revision": 1,
+      "Capability": {
+        "Id": "text.embedding",
+        "Revision": 1
       },
-      "instance": {
-        "id": "ollamaLocal",
-        "revision": 1
+      "Instance": {
+        "Id": "ollamaLocal",
+        "Revision": 1
       },
-      "model": "bge-m3:latest",
-      "parameters": {},
-      "timeoutSeconds": 120,
-      "maxOutputBytes": 1048576
+      "Model": "bge-m3:latest",
+      "Parameters": {},
+      "TimeoutSeconds": 120,
+      "MaxOutputBytes": 1048576
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "capabilities",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 1
+      "Id": "capabilities",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 1
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "reference",
-          "reference": {
-            "id": "default",
-            "revision": 1
+          "Mode": "Reference",
+          "Reference": {
+            "Id": "default",
+            "Revision": 1
           }
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "Read",
           "InspectFile",
           "Write",
@@ -274,7 +274,7 @@
           "CancelJob",
           "CallCapability"
         ],
-        "requireApproval": [
+        "RequireApproval": [
           "Read",
           "Write",
           "Edit",
@@ -282,23 +282,23 @@
           "StartJob"
         ]
       },
-      "budget": {
-        "maxTurns": 16,
-        "maxOutputTokens": 16384,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 16,
+        "MaxOutputTokens": 16384,
+        "TimeoutSeconds": 300
       },
-      "capabilityBindings": {
+      "CapabilityBindings": {
         "embed": {
-          "id": "embed",
-          "revision": 1
+          "Id": "embed",
+          "Revision": 1
         },
         "rerank": {
-          "id": "rerank",
-          "revision": 1
+          "Id": "rerank",
+          "Revision": 1
         },
         "embedCpu": {
-          "id": "embedCpu",
-          "revision": 1
+          "Id": "embedCpu",
+          "Revision": 1
         }
       }
     }

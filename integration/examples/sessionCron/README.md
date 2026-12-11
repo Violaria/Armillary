@@ -2,21 +2,21 @@
 
 Merge `hostPatch.json` into the remote server configuration or embedded Host
 configuration. For model calls, publish a new recipe revision allowing
-`CronCreate`, `CronList`, `CronDelete`, with `CronCreate` in `requireApproval`.
+`CronCreate`, `CronList`, `CronDelete`, with `CronCreate` in `RequireApproval`.
 Existing Sessions retain their original recipe and tool descriptors.
 
 Operator commands use the same Session-owned Store contract:
 
 ```sh
-armillary cron create SESSION --file request.json
-armillary cron list SESSION
-armillary cron get SESSION TASK
-armillary cron fires SESSION TASK
-armillary cron delete SESSION TASK
-armillary cron decide SESSION TASK run
-armillary cron decide SESSION TASK skip
-armillary cron pending SESSION
-armillary cron retry SESSION
+armillary Cron Create SESSION --File request.json
+armillary Cron List SESSION
+armillary Cron Get SESSION TASK
+armillary Cron Fires SESSION TASK
+armillary Cron Delete SESSION TASK
+armillary Cron Decide SESSION TASK run
+armillary Cron Decide SESSION TASK skip
+armillary Cron Pending SESSION
+armillary Cron Retry SESSION
 ```
 
 `run` and `skip` only review missed durable one-shots. Creation retries use the

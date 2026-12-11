@@ -1,8 +1,8 @@
 {
-  "stepPath": "wait",
-  "signal": "continue",
-  "idempotencyKey": "operator-delivery-1",
-  "payload": {
-    "message": "继续执行 / continue / perge"
+  "StepPath": "wait",
+  "Signal": "continue",
+  "IdempotencyKey": "operator-delivery-1",
+  "Payload": {
+    "Message": "继续执行 / continue / perge"
   }
 }

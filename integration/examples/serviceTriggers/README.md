@@ -1,27 +1,27 @@
 # 服务触发器示例
 
 要求已安装 schema 8，并在 Armillarium 的 server.json 中显式配置
-`"triggers": {"maxActive": 8}`。重启服务后 `GET /api/meta` 应包含
+`"Triggers": {"MaxActive": 8}`。重启服务后 `GET /api/meta` 应包含
 `serviceTriggers`。本地前台 CLI 不启用常驻服务调度。
 
 先按相邻 `workflowWaits/README.md` 发布 `escapementWaits` 配方与工作流。
 本目录的 publish 文件固定该配方修订和 project 工作区；使用前按实际配置核对。
 
 ```sh
-armillary trigger publish --file integration/examples/serviceTriggers/cron.json
-armillary trigger publish --file integration/examples/serviceTriggers/event.json
-armillary trigger list
-armillary trigger get weekdayNote
+armillary Trigger Publish --File integration/examples/serviceTriggers/cron.json
+armillary Trigger Publish --File integration/examples/serviceTriggers/event.json
+armillary Trigger List
+armillary Trigger Get weekdayNote
 ```
 
 发布后状态为 paused。网页“服务触发器”提供时区预览、启用／暂停、版本编辑、
 事件投递、触发历史及 Session 跳转；CLI 使用各协议请求的 JSON 文件操作。
-启用文件内容为 `{"expectedVersion":1,"state":"enabled"}`：
+启用文件内容为 `{"ExpectedVersion":1,"State":"Enabled"}`：
 
 ```sh
-armillary trigger state readyNote --file /path/to/enable.json
-armillary trigger event readyNote --file integration/examples/serviceTriggers/delivery.json
-armillary trigger history readyNote
+armillary Trigger State readyNote --File /path/to/enable.json
+armillary Trigger Event readyNote --File integration/examples/serviceTriggers/delivery.json
+armillary Trigger History readyNote
 ```
 
 每次接受触发后创建新 Session。到对应 Session 审批 StartJob，Job 完成后核对

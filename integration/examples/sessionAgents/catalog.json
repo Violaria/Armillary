@@ -1,70 +1,70 @@
 [
   {
-    "kind": "prompts",
+    "Kind": "Prompts",
     "body": {
-      "id": "sessionAgentReader",
-      "revision": 1,
-      "content": "Use Read when a task asks for workspace evidence. Report only what the tool confirms. Keep answers concise. Do not delegate.",
-      "variables": []
+      "Id": "sessionAgentReader",
+      "Revision": 1,
+      "Content": "Use Read when a task asks for workspace evidence. Report only what the tool confirms. Keep answers concise. Do not delegate.",
+      "Variables": []
     }
   },
   {
-    "kind": "prompts",
+    "Kind": "Prompts",
     "body": {
-      "id": "sessionAgentCoordinator",
-      "revision": 1,
-      "content": "You coordinate bounded Session Agents. Follow the requested task and use the explicit tools. Use helper for reading workspace evidence. When delegating use an explicit budget: maxTurns 8, maxOutputTokens 8192, maxTokensPerTurn 2048, timeoutSeconds 180. Use contextMode empty unless asked otherwise. Never invent acceptance IDs or results. Read completed results with AgentResult. Keep the final answer concise.",
-      "variables": []
+      "Id": "sessionAgentCoordinator",
+      "Revision": 1,
+      "Content": "You coordinate bounded Session Agents. Follow the requested task and use the explicit tools. Use helper for reading workspace evidence. When delegating use an explicit budget: maxTurns 8, maxOutputTokens 8192, maxTokensPerTurn 2048, timeoutSeconds 180. Use contextMode empty unless asked otherwise. Never invent acceptance IDs or results. Read completed results with AgentResult. Keep the final answer concise.",
+      "Variables": []
     }
   },
   {
-    "kind": "agents",
+    "Kind": "Agents",
     "body": {
-      "id": "fileHelper",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 2
+      "Id": "fileHelper",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 2
       },
-      "prompt": {
-        "mode": "reference",
-        "reference": {
-          "id": "sessionAgentReader",
-          "revision": 1
+      "Prompt": {
+        "Mode": "Reference",
+        "Reference": {
+          "Id": "sessionAgentReader",
+          "Revision": 1
         }
       },
-      "tools": [
+      "Tools": [
         "Read"
       ],
-      "delegates": [],
-      "budget": {
-        "maxTurns": 8,
-        "maxOutputTokens": 8192,
-        "maxTokensPerTurn": 2048,
-        "timeoutSeconds": 180
+      "Delegates": [],
+      "Budget": {
+        "MaxTurns": 8,
+        "MaxOutputTokens": 8192,
+        "MaxTokensPerTurn": 2048,
+        "TimeoutSeconds": 180
       }
     }
   },
   {
-    "kind": "recipes",
+    "Kind": "Recipes",
     "body": {
-      "id": "sessionAgents",
-      "revision": 1,
-      "modelRoute": {
-        "id": "exampleChat",
-        "revision": 2
+      "Id": "sessionAgents",
+      "Revision": 1,
+      "ModelRoute": {
+        "Id": "exampleChat",
+        "Revision": 2
       },
-      "prompts": {
+      "Prompts": {
         "system": {
-          "mode": "reference",
-          "reference": {
-            "id": "sessionAgentCoordinator",
-            "revision": 1
+          "Mode": "Reference",
+          "Reference": {
+            "Id": "sessionAgentCoordinator",
+            "Revision": 1
           }
         }
       },
-      "permissions": {
-        "allowedTools": [
+      "Permissions": {
+        "AllowedTools": [
           "Read",
           "AgentStart",
           "AgentContinue",
@@ -75,18 +75,18 @@
           "TeamSend",
           "TeamDelete"
         ],
-        "requireApproval": []
+        "RequireApproval": []
       },
-      "budget": {
-        "maxTurns": 16,
-        "maxOutputTokens": 32768,
-        "timeoutSeconds": 300
+      "Budget": {
+        "MaxTurns": 16,
+        "MaxOutputTokens": 32768,
+        "TimeoutSeconds": 300
       },
-      "agents": {
+      "Agents": {
         "bindings": {
           "helper": {
-            "id": "fileHelper",
-            "revision": 1
+            "Id": "fileHelper",
+            "Revision": 1
           }
         },
         "maxAgents": 16,

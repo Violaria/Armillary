@@ -7,7 +7,7 @@
 ```sh
 python3 integration/importCapabilities.py --catalog integration/examples/workflowEffects/catalog.json
 python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/workflowEffects/catalog.json
-armillary session create --recipe escapementEffects --workspace project
+armillary Session Create --Recipe escapementEffects --Workspace project
 ```
 
 `writer` 流程以 task 字符串驱动 Agent，允许 Read、InspectFile、Write、Edit。
@@ -20,7 +20,7 @@ Job 从接受开始总计最多 300 秒，节点最多三次尝试；等待审�
 先试不改文件的请求：让 Agent 调用 StartJob，参数如下，再批准完整计划。
 
 ```json
-{"kind":"escapement","input":{"workflow":"writer","input":{"task":"Use Read to inspect README.md. Return its first Markdown heading exactly. Do not change files."}}}
+{"Kind":"Escapement","Input":{"Workflow":"writer","Input":{"Task":"Use Read to inspect README.md. Return its first Markdown heading exactly. Do not change files."}}}
 ```
 
 需要写入时，在 task 中给出具体文件和修改要求，或向 write 流程提供完整
@@ -29,9 +29,9 @@ Job 从接受开始总计最多 300 秒，节点最多三次尝试；等待审�
 文件在等待期间变化会使写入失败，不能用旧批准覆盖新版本。
 
 ```sh
-armillary workflow activity SESSION JOB writer
-armillary workflow activity SESSION JOB write
-armillary approval decide APPROVAL approve --digest DIGEST
+armillary Workflow Activity SESSION JOB writer
+armillary Workflow Activity SESSION JOB write
+armillary Approval Decide APPROVAL approve --Digest DIGEST
 ```
 
 TUI 使用 `/activity JOB writer`，按 A 打开该路径的待审批调用；网页在
@@ -44,12 +44,12 @@ TUI 使用 `/activity JOB writer`，按 A 打开该路径的待审批调用；�
 根据调查填写；不要把示例当成执行成功的证据。
 
 ```json
-{"result":{"callId":"node","name":"Write","content":{"investigated":"Explain observed state"},"isError":false,"artifacts":[]},"note":"Explain which file, version or external receipt was checked"}
+{"Result":{"CallId":"node","Name":"Write","Content":{"investigated":"Explain observed state"},"IsError":false,"Artifacts":[]},"Note":"Explain which file, version or external receipt was checked"}
 ```
 
 ```sh
-armillary workflow reconcile SESSION JOB SEQUENCE --file investigation.json
-armillary workflow resume SESSION JOB
+armillary Workflow Reconcile SESSION JOB SEQUENCE --File investigation.json
+armillary Workflow Resume SESSION JOB
 ```
 
 核实只保存调查结论；所有未确认效果解决后才允许显式恢复。恢复复用

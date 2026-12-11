@@ -1,31 +1,31 @@
 {
-  "id": "skilled",
-  "revision": 1,
-  "modelRoute": {
-    "id": "exampleChat",
-    "revision": 1
+  "Id": "skilled",
+  "Revision": 1,
+  "ModelRoute": {
+    "Id": "exampleChat",
+    "Revision": 1
   },
-  "skillBindings": {
+  "SkillBindings": {
     "review": {
-      "id": "reviewChange",
-      "revision": 1
+      "Id": "reviewChange",
+      "Revision": 1
     }
   },
-  "prompts": {
+  "Prompts": {
     "system": {
-      "mode": "none"
+      "Mode": "None"
     }
   },
-  "permissions": {
-    "allowedTools": [
+  "Permissions": {
+    "AllowedTools": [
       "Read",
       "Skill"
     ],
-    "requireApproval": []
+    "RequireApproval": []
   },
-  "budget": {
-    "maxTurns": 8,
-    "maxOutputTokens": 4096,
-    "timeoutSeconds": 120
+  "Budget": {
+    "MaxTurns": 8,
+    "MaxOutputTokens": 4096,
+    "TimeoutSeconds": 120
   }
 }

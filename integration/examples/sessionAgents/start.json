@@ -1,15 +1,15 @@
 {
-  "agent": "helper",
-  "input": "Read README.md and describe this project in three sentences.",
-  "origin": {
-    "kind": "host"
+  "Agent": "helper",
+  "Input": "Read README.md and describe this project in three sentences.",
+  "Origin": {
+    "Kind": "Host"
   },
-  "contextMode": "empty",
-  "mode": "background",
-  "budget": {
-    "maxTurns": 8,
-    "maxOutputTokens": 8192,
-    "maxTokensPerTurn": 2048,
-    "timeoutSeconds": 180
+  "ContextMode": "empty",
+  "Mode": "Background",
+  "Budget": {
+    "MaxTurns": 8,
+    "MaxOutputTokens": 8192,
+    "MaxTokensPerTurn": 2048,
+    "TimeoutSeconds": 180
   }
 }

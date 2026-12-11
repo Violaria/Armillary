@@ -1,33 +1,33 @@
 {
-  "expectedVersion": 0,
-  "definition": {
-    "revision": 1,
-    "recipe": {
-      "id": "escapementWaits",
-      "revision": 1
+  "ExpectedVersion": 0,
+  "Definition": {
+    "Revision": 1,
+    "Recipe": {
+      "Id": "escapementWaits",
+      "Revision": 1
     },
-    "workspaceId": "project",
-    "action": {
-      "kind": "workflow",
-      "workflow": "timer",
-      "input": {
-        "note": "Review scheduled work"
+    "WorkspaceId": "project",
+    "Action": {
+      "Kind": "Workflow",
+      "Workflow": "timer",
+      "Input": {
+        "Note": "Review scheduled work"
       },
-      "eventPayload": false
+      "EventPayload": false
     },
-    "overlap": "defer",
-    "expiresAtUnixMs": 0,
-    "id": "weekdayNote",
-    "schedule": {
-      "kind": "cron",
-      "expression": "0 9 * * 1-5",
-      "timezone": "Europe/London",
-      "fold": "first",
-      "gap": "skip",
-      "recurring": true,
-      "missedPolicy": "review",
-      "graceSeconds": 60,
-      "jitterSeconds": 0
+    "Overlap": "defer",
+    "ExpiresAtUnixMs": 0,
+    "Id": "weekdayNote",
+    "Schedule": {
+      "Kind": "Cron",
+      "Expression": "0 9 * * 1-5",
+      "Timezone": "Europe/London",
+      "Fold": "first",
+      "Gap": "skip",
+      "Recurring": true,
+      "MissedPolicy": "review",
+      "GraceSeconds": 60,
+      "JitterSeconds": 0
     }
   }
 }

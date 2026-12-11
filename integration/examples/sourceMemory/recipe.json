@@ -1,78 +1,78 @@
 {
-  "id": "sourceMemory",
-  "revision": 1,
-  "modelRoute": {
-    "id": "exampleChat",
-    "revision": 2
+  "Id": "sourceMemory",
+  "Revision": 1,
+  "ModelRoute": {
+    "Id": "exampleChat",
+    "Revision": 2
   },
-  "prompts": {
+  "Prompts": {
     "system": {
-      "mode": "reference",
-      "reference": {
-        "id": "default",
-        "revision": 1
+      "Mode": "Reference",
+      "Reference": {
+        "Id": "default",
+        "Revision": 1
       }
     },
     "sourceMemory": {
-      "mode": "none"
+      "Mode": "None"
     }
   },
-  "permissions": {
-    "allowedTools": [
+  "Permissions": {
+    "AllowedTools": [
       "Read"
     ],
-    "requireApproval": [
+    "RequireApproval": [
       "Read"
     ]
   },
-  "budget": {
-    "maxTurns": 16,
-    "maxOutputTokens": 8192,
-    "timeoutSeconds": 300
+  "Budget": {
+    "MaxTurns": 16,
+    "MaxOutputTokens": 8192,
+    "TimeoutSeconds": 300
   },
-  "sourceMemory": {
-    "bindings": {
+  "SourceMemory": {
+    "Bindings": {
       "project": {
-        "archive": {
-          "id": "projectOriginals",
-          "revision": 1
+        "Archive": {
+          "Id": "projectOriginals",
+          "Revision": 1
         },
-        "policy": {
-          "revision": 1,
-          "visibleMessages": true,
-          "toolResults": true,
-          "assistantText": false,
-          "maxRecordBytes": 65536
+        "Policy": {
+          "Revision": 1,
+          "VisibleMessages": true,
+          "ToolResults": true,
+          "AssistantText": false,
+          "MaxRecordBytes": 65536
         },
-        "recall": {
-          "plan": {
-            "lexicalCandidates": 50,
-            "denseCandidates": 50,
-            "resultLimit": 8,
-            "rankConstant": 60,
-            "lexicalWeight": 1,
-            "denseWeight": 1,
-            "vectorFailure": "error",
-            "rerankFailure": "error",
-            "rerankCandidates": 40,
-            "rerank": {
-              "id": "rerank",
-              "revision": 1
+        "Recall": {
+          "Plan": {
+            "LexicalCandidates": 50,
+            "DenseCandidates": 50,
+            "ResultLimit": 8,
+            "RankConstant": 60,
+            "LexicalWeight": 1,
+            "DenseWeight": 1,
+            "VectorFailure": "error",
+            "RerankFailure": "error",
+            "RerankCandidates": 40,
+            "Rerank": {
+              "Id": "rerank",
+              "Revision": 1
             },
-            "expandParent": true,
-            "neighborChunks": 0,
-            "maxEvidenceBytes": 8192
+            "ExpandParent": true,
+            "NeighborChunks": 0,
+            "MaxEvidenceBytes": 8192
           },
-          "onUnavailable": "error"
+          "OnUnavailable": "error"
         }
       }
     },
-    "context": {
-      "maxBytes": 32768,
-      "historyMode": "window",
-      "keepRecentRounds": 4,
-      "preserveInitialUser": true,
-      "pinnedMessageIds": []
+    "Context": {
+      "MaxBytes": 32768,
+      "HistoryMode": "window",
+      "KeepRecentRounds": 4,
+      "PreserveInitialUser": true,
+      "PinnedMessageIds": []
     }
   }
 }

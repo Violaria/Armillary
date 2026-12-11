@@ -6,14 +6,14 @@
     "Revision": 2
   },
   "Prompts": {
-    "system": {
+    "System": {
       "Mode": "Reference",
       "Reference": {
         "Id": "default",
         "Revision": 1
       }
     },
-    "sourceMemory": {
+    "SourceMemory": {
       "Mode": "None"
     }
   },
@@ -52,8 +52,8 @@
             "RankConstant": 60,
             "LexicalWeight": 1,
             "DenseWeight": 1,
-            "VectorFailure": "error",
-            "RerankFailure": "error",
+            "VectorFailure": "Error",
+            "RerankFailure": "Error",
             "RerankCandidates": 40,
             "Rerank": {
               "Id": "rerank",
@@ -63,13 +63,13 @@
             "NeighborChunks": 0,
             "MaxEvidenceBytes": 8192
           },
-          "OnUnavailable": "error"
+          "OnUnavailable": "Error"
         }
       }
     },
     "Context": {
       "MaxBytes": 32768,
-      "HistoryMode": "window",
+      "HistoryMode": "Window",
       "KeepRecentRounds": 4,
       "PreserveInitialUser": true,
       "PinnedMessageIds": []

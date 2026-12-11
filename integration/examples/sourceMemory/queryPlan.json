@@ -5,8 +5,8 @@
   "RankConstant": 60,
   "LexicalWeight": 1,
   "DenseWeight": 1,
-  "VectorFailure": "error",
-  "RerankFailure": "error",
+  "VectorFailure": "Error",
+  "RerankFailure": "Error",
   "RerankCandidates": 40,
   "Rerank": {
     "Id": "rerank",

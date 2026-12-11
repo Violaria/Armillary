@@ -1,7 +1,7 @@
 [
   {
     "Kind": "ResearchScopes",
-    "body": {
+    "Body": {
       "Id": "localSearch",
       "Revision": 1,
       "PublicWeb": false,
@@ -21,7 +21,7 @@
   },
   {
     "Kind": "ResearchScopes",
-    "body": {
+    "Body": {
       "Id": "publicWeb",
       "Revision": 1,
       "PublicWeb": true,
@@ -40,7 +40,7 @@
   },
   {
     "Kind": "SearchInstances",
-    "body": {
+    "Body": {
       "Id": "local",
       "Revision": 1,
       "Provider": "searxng",
@@ -54,7 +54,7 @@
   },
   {
     "Kind": "SearchRecipes",
-    "body": {
+    "Body": {
       "Id": "web",
       "Revision": 1,
       "Instance": {

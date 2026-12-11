@@ -1,7 +1,7 @@
 [
   {
     "Kind": "MemorySpaces",
-    "body": {
+    "Body": {
       "Id": "projectMemory",
       "Revision": 1,
       "Store": "sqliteMemory",
@@ -17,7 +17,7 @@
   },
   {
     "Kind": "MemorySpaces",
-    "body": {
+    "Body": {
       "Id": "memoryDemo",
       "Revision": 1,
       "Store": "sqliteMemory",
@@ -33,7 +33,7 @@
   },
   {
     "Kind": "Prompts",
-    "body": {
+    "Body": {
       "Id": "memoryGuidance",
       "Revision": 1,
       "Variables": [],
@@ -42,7 +42,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Budget": {
         "MaxOutputTokens": 32768,
         "MaxTurns": 12,
@@ -71,24 +71,24 @@
         ]
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
-        "compact": {
+        "Compact": {
           "Mode": "Reference",
           "Reference": {
             "Id": "contextSummary",
             "Revision": 1
           }
         },
-        "compactChunk": {
+        "CompactChunk": {
           "Mode": "Reference",
           "Reference": {
             "Id": "contextChunkSummary",
             "Revision": 2
           }
         },
-        "memory": {
+        "Memory": {
           "Mode": "Reference",
           "Reference": {
             "Id": "memoryGuidance",
@@ -138,7 +138,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Id": "memoryDemo",
       "Revision": 1,
       "ModelRoute": {
@@ -146,10 +146,10 @@
         "Revision": 2
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
-        "memory": {
+        "Memory": {
           "Mode": "Reference",
           "Reference": {
             "Id": "memoryGuidance",

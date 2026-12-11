@@ -4,12 +4,12 @@
   "InputSchema": {
     "type": "object",
     "properties": {
-      "question": {
+      "Question": {
         "type": "string",
         "minLength": 1,
         "maxLength": 8192
       },
-      "sources": {
+      "Sources": {
         "type": "array",
         "items": {
           "type": "object"
@@ -20,8 +20,8 @@
       }
     },
     "required": [
-      "question",
-      "sources"
+      "Question",
+      "Sources"
     ],
     "additionalProperties": false
   },
@@ -39,7 +39,7 @@
         "MaxOutputTokens": 512
       },
       "Input": {
-        "$input": ""
+        "$Input": ""
       },
       "DependsOn": [],
       "TimeoutSeconds": 45,
@@ -47,7 +47,7 @@
     }
   ],
   "Output": {
-    "$step": "draft",
+    "$Step": "draft",
     "Pointer": ""
   },
   "MaxConcurrent": 1,

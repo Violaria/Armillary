@@ -24,8 +24,6 @@
     "session_cron": "sessionCron",
     "space_job": "spaceJob",
     "streamable_http": "streamableHttp",
-    "tool_call": "toolCall",
-    "tool_result": "toolResult",
     "utf8-estimate": "utf8Estimate",
     "vllm-render": "vllmRender",
     "vllm-render-lower-bound": "vllmRenderLowerBound",
@@ -858,6 +856,6 @@
     "workflow-nodes": "workflowNodes"
   },
   "parameter": {
-    "/api/v1/": "/api/v2/"
+    "/api/v2/": "/Api/V3/"
   }
 }

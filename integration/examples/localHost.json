@@ -7,17 +7,17 @@
     "vllmLocal": "/var/lib/armillary/credentials/vllm.key"
   },
   "Workers": [],
-  "ReadDescription": "Read UTF-8 text from a relative path within the authorized local workspace. Supply path, optionally offset in bytes and limit up to 65536 bytes.",
+  "ReadDescription": "Read UTF-8 text from a relative path within the authorized server workspace. Supply Path, optionally Offset in bytes and Limit up to 65536 bytes.",
   "ToolDescriptions": {
-    "InspectFile": "Read the complete UTF-8 text and opaque version of a relative workspace file (128 KiB maximum). A missing file returns version missing. Inspect before Write/Edit.",
-    "Write": "Create or replace a UTF-8 text file. Supply content and expectedVersion from InspectFile; use missing only for a new file. Parent directory must exist. A change preview requires user approval.",
-    "Edit": "Replace exact oldText with newText in a UTF-8 file. expectedVersion must be the opaque version returned by InspectFile. oldText must match exactly once unless replaceAll is true. User approves the preview.",
-    "Glob": "Find relative file paths matching a glob pattern. Optional path, limit, offset and includeHidden. Results are bounded; inspect truncated and skipped before treating results as complete.",
-    "Grep": "Search UTF-8 file lines with a regular expression. Optional path, glob, caseInsensitive, context, outputMode (content, filesWithMatches, count), limit and offset. Counts are matching lines. Results are bounded; inspect truncated and skipped.",
-    "MemoryList": "List bounded Markdown memory metadata in an explicitly bound space. Includes tombstones and versions; inspect truncated before assuming completeness.",
-    "MemoryRead": "Read a Markdown memory document by bound memory alias and relative .md path. Inspect revision, deleted, source and updatedAt; an absent document is null.",
+    "InspectFile": "Read the complete UTF-8 text and opaque version of a relative workspace file (128 KiB maximum). A missing file returns Version Missing. Inspect before Write/Edit.",
+    "Write": "Create or replace a UTF-8 text file. Supply Content and ExpectedVersion from InspectFile; use Missing only for a new file. Parent directory must exist. A change preview requires user approval.",
+    "Edit": "Replace exact OldText with NewText in a UTF-8 file. ExpectedVersion must be the opaque version returned by InspectFile. OldText must match exactly once unless ReplaceAll is true. User approves the preview.",
+    "Glob": "Find relative file paths matching a glob pattern. Optional Path, Limit, Offset and IncludeHidden. Results are bounded; inspect Truncated and Skipped before treating results as complete.",
+    "Grep": "Search UTF-8 file lines with a regular expression. Optional Path, Glob, CaseInsensitive, Context, OutputMode (Content, FilesWithMatches, Count), Limit and Offset. Counts are matching lines. Results are bounded; inspect Truncated and Skipped.",
+    "MemoryList": "List bounded Markdown memory metadata in an explicitly bound space. Includes tombstones and versions; inspect Truncated before assuming completeness.",
+    "MemoryRead": "Read a Markdown memory document by bound memory alias and relative .md path. Inspect Revision, Deleted, Source and UpdatedAt; an absent document is null.",
     "MemorySearch": "Search an explicitly bound memory space using the configured retriever. The default is literal case-insensitive text matching, not semantic search. Returns bounded excerpts with document versions and provenance.",
-    "MemoryWrite": "Create or replace a Markdown memory document in a writable bound space. expectedRevision is required: 0 only if never created, otherwise the current revision from MemoryRead, including tombstones. On conflict read again; do not overwrite silently. Maintain MEMORY.md as a concise topic index.",
-    "MemoryForget": "Forget a Markdown memory document using its current expectedRevision. Creates an empty versioned tombstone and removes active recall content. Existing audit records and backups remain. Update MEMORY.md links separately."
+    "MemoryWrite": "Create or replace a Markdown memory document in a writable bound space. ExpectedRevision is required: 0 only if never created, otherwise the current revision from MemoryRead, including tombstones. On conflict read again; do not overwrite silently. Maintain MEMORY.md as a concise topic index.",
+    "MemoryForget": "Forget a Markdown memory document using its current ExpectedRevision. Creates an empty versioned tombstone and removes active recall content. Existing audit records and backups remain. Update MEMORY.md links separately."
   }
 }

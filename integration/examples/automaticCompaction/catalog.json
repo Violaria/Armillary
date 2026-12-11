@@ -1,7 +1,7 @@
 [
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Budget": {
         "MaxOutputTokens": 8192,
         "MaxTurns": 12,
@@ -25,10 +25,10 @@
         ]
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
-        "compact": {
+        "Compact": {
           "Mode": "Reference",
           "Reference": {
             "Id": "contextSummary",
@@ -60,7 +60,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Budget": {
         "MaxOutputTokens": 16000,
         "MaxTurns": 6,
@@ -78,10 +78,10 @@
         "RequireApproval": []
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
-        "compact": {
+        "Compact": {
           "Mode": "Reference",
           "Reference": {
             "Id": "contextSummary",

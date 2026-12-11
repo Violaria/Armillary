@@ -8,9 +8,9 @@
   "ContextTokens": 131072,
   "MaxOutputTokens": 8192,
   "Capabilities": [
-    "chat",
-    "tools",
-    "reasoning"
+    "Chat",
+    "Tools",
+    "Reasoning"
   ],
   "Parameters": {
     "temperature": 0.6

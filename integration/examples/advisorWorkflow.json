@@ -4,19 +4,19 @@
   "InputSchema": {
     "type": "object",
     "properties": {
-      "question": {
+      "Question": {
         "type": "string",
         "minLength": 1,
         "maxLength": 8192
       },
-      "context": {
+      "Context": {
         "type": "string",
         "maxLength": 32768
       }
     },
     "required": [
-      "question",
-      "context"
+      "Question",
+      "Context"
     ],
     "additionalProperties": false
   },
@@ -33,7 +33,7 @@
         "MaxOutputTokens": 512
       },
       "Input": {
-        "$input": ""
+        "$Input": ""
       },
       "DependsOn": [],
       "TimeoutSeconds": 45,
@@ -41,7 +41,7 @@
     }
   ],
   "Output": {
-    "$step": "consult",
+    "$Step": "consult",
     "Pointer": ""
   },
   "MaxConcurrent": 1,

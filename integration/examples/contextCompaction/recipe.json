@@ -22,10 +22,10 @@
     ]
   },
   "Prompts": {
-    "system": {
+    "System": {
       "Mode": "None"
     },
-    "compact": {
+    "Compact": {
       "Mode": "Reference",
       "Reference": {
         "Id": "contextSummary",

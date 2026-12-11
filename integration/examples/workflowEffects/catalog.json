@@ -1,7 +1,7 @@
 [
   {
     "Kind": "Prompts",
-    "body": {
+    "Body": {
       "Id": "workflowWriter",
       "Revision": 1,
       "Content": "Use only the authorized workspace tools for the requested task. Inspect existing files with InspectFile before Write or Edit, and use its exact version as expectedVersion. All changes require explicit approval. After a successful change report the path and result; never repeat a confirmed write. For a read-only request use Read and make no changes.",
@@ -10,20 +10,20 @@
   },
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "fileChange",
       "Revision": 1,
       "InputSchema": {
         "type": "object",
         "properties": {
-          "task": {
+          "Task": {
             "type": "string",
             "minLength": 1,
             "maxLength": 8192
           }
         },
         "required": [
-          "task"
+          "Task"
         ],
         "additionalProperties": false
       },
@@ -48,7 +48,7 @@
             "MaxTokensPerTurn": 2048
           },
           "Input": {
-            "$input": "/task"
+            "$Input": "/Task"
           },
           "DependsOn": [],
           "TimeoutSeconds": 240,
@@ -56,7 +56,7 @@
         }
       ],
       "Output": {
-        "$step": "writer",
+        "$Step": "writer",
         "Pointer": ""
       },
       "MaxConcurrent": 1,
@@ -65,31 +65,31 @@
   },
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "approvedWrite",
       "Revision": 1,
       "InputSchema": {
         "type": "object",
         "properties": {
-          "path": {
+          "Path": {
             "type": "string",
             "maxLength": 4096,
             "minLength": 1
           },
-          "expectedVersion": {
+          "ExpectedVersion": {
             "type": "string",
             "maxLength": 256,
             "minLength": 1
           },
-          "content": {
+          "Content": {
             "type": "string",
             "maxLength": 32768
           }
         },
         "required": [
-          "path",
-          "expectedVersion",
-          "content"
+          "Path",
+          "ExpectedVersion",
+          "Content"
         ],
         "additionalProperties": false
       },
@@ -105,13 +105,13 @@
           },
           "Input": {
             "Path": {
-              "$input": "/path"
+              "$Input": "/Path"
             },
             "ExpectedVersion": {
-              "$input": "/expectedVersion"
+              "$Input": "/ExpectedVersion"
             },
             "Content": {
-              "$input": "/content"
+              "$Input": "/Content"
             }
           },
           "DependsOn": [],
@@ -120,7 +120,7 @@
         }
       ],
       "Output": {
-        "$step": "write",
+        "$Step": "write",
         "Pointer": ""
       },
       "MaxConcurrent": 1,
@@ -129,7 +129,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Id": "escapementEffects",
       "Revision": 1,
       "ModelRoute": {
@@ -165,7 +165,7 @@
         }
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
         "writer": {

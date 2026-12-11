@@ -1,8 +1,8 @@
 {
   "Capabilities": [
-    "chat",
-    "tools",
-    "reasoning"
+    "Chat",
+    "Tools",
+    "Reasoning"
   ],
   "ContextTokens": 131072,
   "Id": "esmeralda",

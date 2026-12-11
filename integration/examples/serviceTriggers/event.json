@@ -15,7 +15,7 @@
       },
       "EventPayload": true
     },
-    "Overlap": "defer",
+    "Overlap": "Defer",
     "ExpiresAtUnixMs": 0,
     "Id": "readyNote",
     "Schedule": {

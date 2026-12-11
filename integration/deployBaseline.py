@@ -60,9 +60,9 @@ def validate(args):
     user = pwd.getpwnam(args.serviceUser)
     config = json.loads(args.bootstrap.read_text())
     expected = {
-        'dataDir': str(PREFIX / 'data'),
-        'browserKeyFile': str(PREFIX / 'config/browser-session.key'),
-        'webDirectory': str(PREFIX / 'current/web'),
+        'DataDir': str(PREFIX / 'data'),
+        'BrowserKeyFile': str(PREFIX / 'config/browser-session.key'),
+        'WebDirectory': str(PREFIX / 'current/web'),
     }
     if any(config.get(key) != value for key, value in expected.items()):
         raise ValueError('Bootstrap must use the managed data, authentication and web paths')
@@ -199,7 +199,7 @@ def main():
             f'write {PREFIX}/{OWNER_KEY} from {args.ownerKey.resolve()} (owner {user.pw_name}, 0600)',
             f'point {PREFIX}/current at releases/{manifest["releaseId"]}',
             'systemctl start armillarium.service',
-            f'await storageReady from the service bound to {config["bind"]}',
+            f'await storageReady from the service bound to {config["Bind"]}',
             'on any failure: restore the archived data, configuration, client entry and release, then start it',
         ]
         report = {**plan, 'dryRun': True, 'serviceUser': user.pw_name, 'steps': steps}

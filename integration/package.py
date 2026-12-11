@@ -138,9 +138,7 @@ def main():
             command = ['cargo', 'build', '--release', '--locked', '--target', platform]
             # A distributed client only connects to a Host; the embedded one stays with the server.
             command += ['--no-default-features', '--bin', 'armillary']
-            subprocess.run(
-                [*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True
-            )
+            subprocess.run([*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True)
         subprocess.run(['npm', 'run', 'build'], cwd=repositories['Client'], check=True)
     releaseId = '0.1.0-' + hashlib.sha256(json.dumps(revisions, sort_keys=True).encode()).hexdigest()[:12]
     output = args.output.resolve()

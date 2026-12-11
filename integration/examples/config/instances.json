@@ -7,7 +7,7 @@
   "ResourceGroup": "local-gpu",
   "MaxConcurrency": 1,
   "Parameters": {
-    "idleTimeoutSeconds": 60,
-    "contextMeter": "utf8Estimate"
+    "IdleTimeoutSeconds": 60,
+    "ContextMeter": "Utf8Estimate"
   }
 }

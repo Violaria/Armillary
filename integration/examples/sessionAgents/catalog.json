@@ -1,7 +1,7 @@
 [
   {
     "Kind": "Prompts",
-    "body": {
+    "Body": {
       "Id": "sessionAgentReader",
       "Revision": 1,
       "Content": "Use Read when a task asks for workspace evidence. Report only what the tool confirms. Keep answers concise. Do not delegate.",
@@ -10,7 +10,7 @@
   },
   {
     "Kind": "Prompts",
-    "body": {
+    "Body": {
       "Id": "sessionAgentCoordinator",
       "Revision": 1,
       "Content": "You coordinate bounded Session Agents. Follow the requested task and use the explicit tools. Use helper for reading workspace evidence. When delegating use an explicit budget: maxTurns 8, maxOutputTokens 8192, maxTokensPerTurn 2048, timeoutSeconds 180. Use contextMode empty unless asked otherwise. Never invent acceptance IDs or results. Read completed results with AgentResult. Keep the final answer concise.",
@@ -19,7 +19,7 @@
   },
   {
     "Kind": "Agents",
-    "body": {
+    "Body": {
       "Id": "fileHelper",
       "Revision": 1,
       "ModelRoute": {
@@ -47,7 +47,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Id": "sessionAgents",
       "Revision": 1,
       "ModelRoute": {
@@ -55,7 +55,7 @@
         "Revision": 2
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "Reference",
           "Reference": {
             "Id": "sessionAgentCoordinator",
@@ -83,19 +83,19 @@
         "TimeoutSeconds": 300
       },
       "Agents": {
-        "bindings": {
+        "Bindings": {
           "helper": {
             "Id": "fileHelper",
             "Revision": 1
           }
         },
-        "maxAgents": 16,
-        "maxActiveExecutions": 4,
-        "maxDepth": 3,
-        "maxExecutions": 32,
-        "maxInboxMessages": 32,
-        "maxInboxBytes": 262144,
-        "maxTranscriptBytes": 1048576
+        "MaxAgents": 16,
+        "MaxActiveExecutions": 4,
+        "MaxDepth": 3,
+        "MaxExecutions": 32,
+        "MaxInboxMessages": 32,
+        "MaxInboxBytes": 262144,
+        "MaxTranscriptBytes": 1048576
       }
     }
   }

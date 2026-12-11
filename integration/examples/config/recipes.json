@@ -6,7 +6,7 @@
     "Revision": 1
   },
   "Prompts": {
-    "system": {
+    "System": {
       "Mode": "Reference",
       "Reference": {
         "Id": "default",

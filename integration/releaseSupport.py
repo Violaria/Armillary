@@ -101,7 +101,9 @@ def databaseFacts(directory, version, empty=False):
         tables = {name.lower() for (name,) in database.execute("SELECT name FROM sqlite_master WHERE type='table'")}
         if (
             'modelcalls' in tables
-            and database.execute("SELECT count(*) FROM modelCalls WHERE lower(status) IN ('queued','running')").fetchone()[0]
+            and database.execute(
+                "SELECT count(*) FROM modelCalls WHERE lower(status) IN ('queued','running')"
+            ).fetchone()[0]
         ):
             raise ValueError('modelCalls has unfinished work; deployment must not interrupt it')
         agentTable = 'agent_executions' if version == 42 else 'agentExecutions'

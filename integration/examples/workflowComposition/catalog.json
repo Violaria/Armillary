@@ -1,18 +1,18 @@
 [
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "research",
       "Revision": 1,
       "InputSchema": {
         "type": "object",
         "properties": {
-          "query": {
+          "Query": {
             "type": "string",
             "minLength": 1,
             "maxLength": 8192
           },
-          "documents": {
+          "Documents": {
             "type": "array",
             "items": {
               "type": "string",
@@ -24,16 +24,16 @@
           }
         },
         "required": [
-          "query",
-          "documents"
+          "Query",
+          "Documents"
         ],
         "additionalProperties": false
       },
       "OutputSchema": {
         "type": "object",
         "required": [
-          "embedding",
-          "ranking"
+          "Embedding",
+          "Ranking"
         ]
       },
       "Nodes": [
@@ -44,8 +44,8 @@
             "Binding": "embed"
           },
           "Input": {
-            "texts": {
-              "$input": "/documents"
+            "Texts": {
+              "$Input": "/Documents"
             }
           },
           "DependsOn": [],
@@ -60,12 +60,12 @@
           },
           "Input": {
             "Query": {
-              "$input": "/query"
+              "$Input": "/Query"
             },
             "Documents": {
-              "$input": "/documents"
+              "$Input": "/Documents"
             },
-            "topN": 2
+            "TopN": 2
           },
           "DependsOn": [],
           "TimeoutSeconds": 120,
@@ -77,12 +77,12 @@
           "Config": {},
           "Input": {
             "Embedding": {
-              "$step": "embed",
-              "Pointer": "/output"
+              "$Step": "embed",
+              "Pointer": "/Output"
             },
-            "ranking": {
-              "$step": "rerank",
-              "Pointer": "/output"
+            "Ranking": {
+              "$Step": "rerank",
+              "Pointer": "/Output"
             }
           },
           "DependsOn": [],
@@ -91,7 +91,7 @@
         }
       ],
       "Output": {
-        "$step": "result",
+        "$Step": "result",
         "Pointer": ""
       },
       "MaxConcurrent": 2,
@@ -100,18 +100,18 @@
   },
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "researchReusable",
       "Revision": 1,
       "InputSchema": {
         "type": "object",
         "properties": {
-          "query": {
+          "Query": {
             "type": "string",
             "minLength": 1,
             "maxLength": 8192
           },
-          "documents": {
+          "Documents": {
             "type": "array",
             "items": {
               "type": "string",
@@ -123,16 +123,16 @@
           }
         },
         "required": [
-          "query",
-          "documents"
+          "Query",
+          "Documents"
         ],
         "additionalProperties": false
       },
       "OutputSchema": {
         "type": "object",
         "required": [
-          "embedding",
-          "ranking"
+          "Embedding",
+          "Ranking"
         ]
       },
       "Nodes": [
@@ -143,7 +143,7 @@
             "Workflow": "research"
           },
           "Input": {
-            "$input": ""
+            "$Input": ""
           },
           "DependsOn": [],
           "TimeoutSeconds": 300,
@@ -151,7 +151,7 @@
         }
       ],
       "Output": {
-        "$step": "research",
+        "$Step": "research",
         "Pointer": ""
       },
       "MaxConcurrent": 1,
@@ -160,7 +160,7 @@
   },
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "researchBatch",
       "Revision": 1,
       "InputSchema": {
@@ -168,12 +168,12 @@
         "items": {
           "type": "object",
           "properties": {
-            "query": {
+            "Query": {
               "type": "string",
               "minLength": 1,
               "maxLength": 8192
             },
-            "documents": {
+            "Documents": {
               "type": "array",
               "items": {
                 "type": "string",
@@ -185,8 +185,8 @@
             }
           },
           "required": [
-            "query",
-            "documents"
+            "Query",
+            "Documents"
           ],
           "additionalProperties": false
         },
@@ -197,8 +197,8 @@
         "items": {
           "type": "object",
           "required": [
-            "embedding",
-            "ranking"
+            "Embedding",
+            "Ranking"
           ]
         },
         "maxItems": 4
@@ -212,7 +212,7 @@
             "MaxItems": 4
           },
           "Input": {
-            "$input": ""
+            "$Input": ""
           },
           "DependsOn": [],
           "TimeoutSeconds": 300,
@@ -220,7 +220,7 @@
         }
       ],
       "Output": {
-        "$step": "items",
+        "$Step": "items",
         "Pointer": ""
       },
       "MaxConcurrent": 2,
@@ -229,7 +229,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Id": "escapementBatch",
       "Revision": 1,
       "ModelRoute": {
@@ -237,7 +237,7 @@
         "Revision": 1
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "Reference",
           "Reference": {
             "Id": "default",

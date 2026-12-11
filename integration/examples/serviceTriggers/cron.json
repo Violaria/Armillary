@@ -15,17 +15,17 @@
       },
       "EventPayload": false
     },
-    "Overlap": "defer",
+    "Overlap": "Defer",
     "ExpiresAtUnixMs": 0,
     "Id": "weekdayNote",
     "Schedule": {
       "Kind": "Cron",
       "Expression": "0 9 * * 1-5",
       "Timezone": "Europe/London",
-      "Fold": "first",
-      "Gap": "skip",
+      "Fold": "First",
+      "Gap": "Skip",
       "Recurring": true,
-      "MissedPolicy": "review",
+      "MissedPolicy": "Review",
       "GraceSeconds": 60,
       "JitterSeconds": 0
     }

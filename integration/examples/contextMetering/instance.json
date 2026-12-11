@@ -4,8 +4,8 @@
   "Id": "vllmLocal",
   "MaxConcurrency": 1,
   "Parameters": {
-    "idleTimeoutSeconds": 60,
-    "contextMeter": "vllmTokenize"
+    "IdleTimeoutSeconds": 60,
+    "ContextMeter": "vllmTokenize"
   },
   "ResourceGroup": "local-gpu",
   "Revision": 2,

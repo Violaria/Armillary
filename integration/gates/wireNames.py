@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check that retired wire names are absent, or rewrite them to their camelCase successors.
+"""Check that retired wire names are absent, or rewrite them to their successors.
 
 Usage: wireNames.py check <map.json> <root>...
        wireNames.py build <protocol-schema> <root>... > map.json
@@ -154,13 +154,7 @@ def apply(mapPath, roots, write, exclude):
             continue
         text = open(path, encoding='utf-8', errors='ignore').read()
 
-        def replaceLiteral(m):
-            before = text[max(0, m.start() - 14) : m.start()]
-            if m.group(2) in ('tool_call', 'tool_result') and re.search(r'type["\']?\]?\s*(:|===?)\s*$', before):
-                return m.group(0)
-            return m.group(1) + table['literal'][m.group(2)] + m.group(1)
-
-        new, n = literal.subn(replaceLiteral, text)
+        new, n = literal.subn(lambda m: m.group(1) + table['literal'][m.group(2)] + m.group(1), text)
         counts['literal'] += n
         new, n = whole.subn(lambda m: anywhere[m.group(1)], new)
         counts['anywhere'] += n

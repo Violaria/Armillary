@@ -4,20 +4,20 @@
   "InputSchema": {
     "type": "object",
     "properties": {
-      "base": {
+      "Base": {
         "type": "object"
       },
-      "left": {
+      "Left": {
         "type": "object"
       },
-      "right": {
+      "Right": {
         "type": "object"
       }
     },
     "required": [
-      "base",
-      "left",
-      "right"
+      "Base",
+      "Left",
+      "Right"
     ],
     "additionalProperties": false
   },
@@ -31,14 +31,14 @@
       "Config": {},
       "Input": {
         "Base": {
-          "$input": "/base"
+          "$Input": "/Base"
         },
-        "patches": [
+        "Patches": [
           {
-            "$input": "/left"
+            "$Input": "/Left"
           },
           {
-            "$input": "/right"
+            "$Input": "/Right"
           }
         ]
       },
@@ -48,7 +48,7 @@
     }
   ],
   "Output": {
-    "$step": "join",
+    "$Step": "join",
     "Pointer": ""
   },
   "MaxConcurrent": 1,

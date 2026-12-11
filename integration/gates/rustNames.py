@@ -631,7 +631,11 @@ def main():
             for Index, Name in Declared(f):
                 if Name in {'self', 'crate'} or SNAKE.match(Name):
                     continue
-                Constant = sum(map(str.isalpha, Name)) > 1 and Name.isupper() and f.tok(Index - 1) in {'const', 'static', 'mut'}
+                Constant = (
+                    sum(map(str.isalpha, Name)) > 1
+                    and Name.isupper()
+                    and f.tok(Index - 1) in {'const', 'static', 'mut'}
+                )
                 if Name[0].islower() or Constant:
                     Line = f.text.count('\n', 0, f.tokens[f.sig[Index]][1]) + 1
                     findings.append(f'{f.path}:{Line}: {Name}')
@@ -689,9 +693,7 @@ def main():
         findings += [f'{old}: file name' for old, _ in renames]
         if findings:
             raise SystemExit(f'{len(findings)} first-party Rust naming violations')
-        print(
-            f'Checked {len(files)} Rust files for PascalCase source paths, modules and declared names.'
-        )
+        print(f'Checked {len(files)} Rust files for PascalCase source paths, modules and declared names.')
         return
     out = [a.split('=', 1)[1] for a in sys.argv if a.startswith('--report=')]
     if out:

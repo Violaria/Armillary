@@ -4,7 +4,7 @@
   "Origin": {
     "Kind": "Host"
   },
-  "ContextMode": "empty",
+  "ContextMode": "Empty",
   "Mode": "Background",
   "Budget": {
     "MaxTurns": 8,

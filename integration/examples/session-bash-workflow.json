@@ -4,14 +4,14 @@
   "InputSchema": {
     "type": "object",
     "properties": {
-      "script": {
+      "Script": {
         "type": "string",
         "minLength": 1,
         "maxLength": 4096
       }
     },
     "required": [
-      "script"
+      "Script"
     ],
     "additionalProperties": false
   },
@@ -28,7 +28,7 @@
         "Arguments": [
           "-c",
           {
-            "$input": "/script"
+            "$Input": "/Script"
           }
         ]
       },
@@ -38,7 +38,7 @@
     }
   ],
   "Output": {
-    "$step": "exec",
+    "$Step": "exec",
     "Pointer": ""
   },
   "MaxConcurrent": 1,

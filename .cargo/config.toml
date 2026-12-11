@@ -1,12 +1,12 @@
-# Keep normal development and test builds small on shared workstations.
+# Builds use eighteen jobs and incremental compilation (Nanako, 2026-12-11).
 # Release profiles are unchanged; the packager shares one consumer target.
 [build]
-jobs = 2
+jobs = 18
 
 [profile.dev]
 debug = 0
-incremental = false
+incremental = true
 
 [profile.test]
 debug = 0
-incremental = false
+incremental = true

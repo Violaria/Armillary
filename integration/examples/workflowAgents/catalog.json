@@ -1,7 +1,7 @@
 [
   {
     "Kind": "Prompts",
-    "body": {
+    "Body": {
       "Id": "workflowReader",
       "Revision": 1,
       "Content": "Inspect the requested workspace file using the allowed Read tool. Answer the requested question from that evidence, identify the file, and distinguish observed facts from inference. Keep your response concise.",
@@ -10,26 +10,26 @@
   },
   {
     "Kind": "Workflows",
-    "body": {
+    "Body": {
       "Id": "fileReview",
       "Revision": 1,
       "InputSchema": {
         "type": "object",
         "properties": {
-          "path": {
+          "Path": {
             "type": "string",
             "minLength": 1,
             "maxLength": 4096
           },
-          "task": {
+          "Task": {
             "type": "string",
             "minLength": 1,
             "maxLength": 8192
           }
         },
         "required": [
-          "path",
-          "task"
+          "Path",
+          "Task"
         ],
         "additionalProperties": false
       },
@@ -45,7 +45,7 @@
           },
           "Input": {
             "Path": {
-              "$input": "/path"
+              "$Input": "/Path"
             }
           },
           "DependsOn": [],
@@ -66,7 +66,7 @@
             "MaxTokensPerTurn": 2048
           },
           "Input": {
-            "$input": "/task"
+            "$Input": "/Task"
           },
           "DependsOn": [
             "read"
@@ -77,11 +77,11 @@
       ],
       "Output": {
         "Read": {
-          "$step": "read",
+          "$Step": "read",
           "Pointer": ""
         },
-        "review": {
-          "$step": "review",
+        "Review": {
+          "$Step": "review",
           "Pointer": ""
         }
       },
@@ -91,7 +91,7 @@
   },
   {
     "Kind": "Recipes",
-    "body": {
+    "Body": {
       "Id": "escapementAgent",
       "Revision": 1,
       "ModelRoute": {
@@ -123,7 +123,7 @@
         }
       },
       "Prompts": {
-        "system": {
+        "System": {
           "Mode": "None"
         },
         "reviewer": {

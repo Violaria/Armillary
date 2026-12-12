@@ -39,9 +39,6 @@
         },
         "Policy": {
           "Revision": 1,
-          "VisibleMessages": true,
-          "ToolResults": true,
-          "AssistantText": false,
           "MaxRecordBytes": 65536
         },
         "Recall": {

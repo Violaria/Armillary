@@ -8,9 +8,9 @@ import tomllib
 root = Path(__file__).resolve().parents[2]
 SOURCES = {
     'src/Protocol': ['bindings/rust'],
-    'src/Runtime': ['crates'],
-    'src/Server': ['crates'],
-    'src/Client': ['cli', 'core'],
+    'src/Kernel': ['src'],
+    'src/Server': ['core', 'orchestration', 'armillarium'],
+    'src/Client': ['cli', 'core', 'orchestration'],
 }
 SUPPRESSION = re.compile(r'#!?\[\s*(allow|expect)\s*\(')
 failures = []

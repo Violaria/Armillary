@@ -259,7 +259,7 @@ Runtime 的 `core` 定义端口和执行语义，`store`、`drivers`、`tools`�
 
 客户端与服务的契约定义在独立的 Protocol 仓，以语言无关的 JSON Schema 和语义文档为准，Rust 和 TypeScript 绑定由它生成，OpenAPI 文档同步生成。HTTP 接口为单一资源风格，每个操作声明成功状态和可能的故障类别，故障带稳定的代码，由客户端翻译成三种语言。所有请求体都是封闭对象，畸形和超限输入在进入处被拒绝。
 
-Protocol、Runtime、Server、Client 四个源码仓各自独立构建，依赖单向：Runtime 依赖 Protocol，Server 和 Client 通过固定版本的制品使用 Runtime 与 Protocol，彼此独立。集成主仓记录四者的固定组合，发行包带有逐文件校验和与四仓提交清单。
+Protocol、Kernel、Server、Client 四个源码仓各自独立构建，依赖单向：Runtime 依赖 Protocol，Server 和 Client 通过固定版本的制品使用 Runtime 与 Protocol，彼此独立。集成主仓记录四者的固定组合，发行包带有逐文件校验和与四仓提交清单。
 
 ### 平台
 
@@ -301,4 +301,4 @@ Runtime 和 Armillarium 运行在 Linux 上，文件工具使用 `openat2` 限�
 
     git clone --recurse-submodules https://github.com/Violaria/Armillary.git
 
-src/Protocol 定义协议，src/Runtime 提供共享运行时，src/Server 提供常驻服务，src/Client 包含命令行与网页客户端。
+src/Protocol 定义协议，src/Kernel 提供通用内核，src/Server 提供常驻服务，src/Client 包含命令行与网页客户端。

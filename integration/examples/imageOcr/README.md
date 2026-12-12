@@ -25,4 +25,4 @@ armillary Artifact Export SESSION OCR_RESULT --File recognized.json
 
 图片导入支持 PNG 和 JPEG，文件最多 8 MiB，每边最多 4096 像素。同一会话重传相同的图片会返回已有引用。对其他会话的附件引用会在调用 OCR 服务前被拒绝。OCR 结果包含完整文字、来源附件 ID 和 SHA-256。OCR 服务返回截断结果时，任务返回故障。
 
-嵌入式 Host 使用相同命令和配置格式，每条命令增加 `--local /path/to/host.json`。
+单机使用时连接本机 Armillarium。

@@ -15,7 +15,7 @@ armillary Agent Send SESSION AGENT '下一步请核对 README 的部署说明。
 armillary Agent Inbox SESSION AGENT --After 0
 ```
 
-`SESSION`、`AGENT`、`EXECUTION` 替换为回执中的 ID。本地模式加 `--local /绝对路径/host.json`；该进程持有运行权，单次 start／continue／recover 会持续观察直到执行结束。远程模式退出 CLI 只解除观察。
+`SESSION`、`AGENT`、`EXECUTION` 替换为回执中的 ID。退出 CLI 只解除观察，Armillarium 继续运行。
 
 `budget` 限制模型轮次、总输出 token、每轮最大 token 和持续秒数。模型委派从父账户预留；确认费用、未确认采样和后代预留分别记账。foreground 只决定有界等待，`WaitMs` 最多 30000；background 立即返回持久身份。`ContextMode` 为 empty 或 fork，fork 复制完整已提交轮次并保留来源摘要。
 

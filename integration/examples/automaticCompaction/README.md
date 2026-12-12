@@ -4,7 +4,7 @@
 
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/automaticCompaction/catalog.json
-python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/automaticCompaction/catalog.json
+python3 integration/importCapabilities.py --server http://127.0.0.1:8642 --keyFile /path/to/key --catalog integration/examples/automaticCompaction/catalog.json
 armillary Session Create --Recipe automatic --Revision 1 --Workspace project
 ```
 

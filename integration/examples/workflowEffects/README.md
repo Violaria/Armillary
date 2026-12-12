@@ -6,7 +6,7 @@
 
 ```sh
 python3 integration/importCapabilities.py --catalog integration/examples/workflowEffects/catalog.json
-python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/workflowEffects/catalog.json
+python3 integration/importCapabilities.py --server http://127.0.0.1:8642 --keyFile /path/to/key --catalog integration/examples/workflowEffects/catalog.json
 armillary Session Create --Recipe escapementEffects --Workspace project
 ```
 

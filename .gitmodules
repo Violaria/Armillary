@@ -7,6 +7,6 @@
 [submodule "src/Client"]
 	path = src/Client
 	url = ../Client.git
-[submodule "src/Runtime"]
-	path = src/Runtime
-	url = ../Runtime.git
+[submodule "src/Kernel"]
+	path = src/Kernel
+	url = ../Kernel.git

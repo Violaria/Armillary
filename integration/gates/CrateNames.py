@@ -9,7 +9,7 @@ def CheckWorkspace(Root):
     Manifest = tomllib.loads((Root / 'Cargo.toml').read_text())['workspace']
     Failures = []
     for Glob in Manifest['members']:
-        for Member in Root.glob(Glob):
+        for Member in [Root] if Glob == '.' else Root.glob(Glob):
             PathName = Member / 'Cargo.toml'
             Package = tomllib.loads(PathName.read_text())
             Name = Package['package']['name']
@@ -35,7 +35,7 @@ def CheckWorkspace(Root):
 if __name__ == '__main__':
     Source = Path(__file__).resolve().parents[2] / 'src'
     Problems = []
-    for Repository in ('Protocol', 'Runtime', 'Server', 'Client'):
+    for Repository in ('Protocol', 'Kernel', 'Server', 'Client'):
         Problems.extend(CheckWorkspace(Source / Repository))
     if Problems:
         raise SystemExit('\n'.join(Problems))

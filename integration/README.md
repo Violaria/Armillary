@@ -1,6 +1,6 @@
 # Armillarium 集成交付
 
-`src/Protocol`、`src/Runtime`、`src/Server`、`src/Client` 是独立 Git 仓库，主仓以 gitlink 固定提交。各仓有自己的锁文件与本地检查命令；Server 与 Client 使用同 revision 的协议生成制品。主仓与四个子仓位于同一个组下。精确到发布 HEAD 的 Git bundle 随发布目录保存，供离线初始化。
+`src/Protocol`、`src/Kernel`、`src/Server`、`src/Client` 是独立 Git 仓库，主仓以 gitlink 固定提交。各仓有自己的锁文件与本地检查命令；Server 与 Client 使用同 revision 的协议生成制品。主仓与四个子仓位于同一个组下。精确到发布 HEAD 的 Git bundle 随发布目录保存，供离线初始化。
 
 ```bash
 git clone --recurse-submodules <主仓地址> Armillary

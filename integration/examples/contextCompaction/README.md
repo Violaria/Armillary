@@ -4,7 +4,7 @@
 
 ```bash
 python3 integration/importCapabilities.py --catalog integration/examples/contextCompaction/catalog.json
-python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/contextCompaction/catalog.json
+python3 integration/importCapabilities.py --server http://127.0.0.1:8642 --keyFile /path/to/key --catalog integration/examples/contextCompaction/catalog.json
 armillary Session Create --Recipe compactable --Revision 1 --Workspace project
 armillary Session Compact SESSION_ID --Instructions "保留文件路径、已验证结果和下一步"
 ```

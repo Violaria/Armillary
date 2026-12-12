@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the published orchestration example through both Hosts with a fixture provider."""
+"""Run the published orchestration example through Armillarium with a fixture provider."""
 
 from fixtures.modelRoute import publishChatRoute
 import argparse
@@ -98,7 +98,6 @@ def main():
         action='store_true',
         help='Read the configured local model endpoint and credential reference without changing the service.',
     )
-    parser.add_argument('--hosts', nargs='+', choices=['local', 'remote'], default=['local', 'remote'])
     parser.add_argument(
         '--cases',
         nargs='+',
@@ -111,8 +110,8 @@ def main():
     threading.Thread(target=provider.serve_forever, daemon=True).start()
     reports = []
     try:
-        for mode in args.hosts:
-            run_host(args, mode, f'http://127.0.0.1:{provider.server_port}', reports)
+        mode = 'remote'
+        run_host(args, mode, f'http://127.0.0.1:{provider.server_port}', reports)
     finally:
         provider.shutdown()
         provider.server_close()
@@ -124,10 +123,10 @@ def run_host(args, mode, endpoint, reports):
         root = Path(temporary)
         (root / 'README.md').write_text('Armillary coordinates agents and tools through Escapement.\n')
         config = {
-            'dataDir': str(root / 'data'),
-            'workspaces': {'project': str(root)},
-            'readDescription': 'Read workspace documentation.',
-            'jobs': {
+            'DataDir': str(root / 'data'),
+            'Workspaces': {'project': str(root)},
+            'ReadDescription': 'Read workspace documentation.',
+            'Jobs': {
                 'workflowDescription': 'Submit an approved escapement workflow.',
                 'maxConcurrent': 2,
                 'maxActivePerSession': 4,
@@ -166,7 +165,7 @@ def run_host(args, mode, endpoint, reports):
             model = binding['providerModel']
             if selected.get('secretRef'):
                 instance['secretRef'] = 'model'
-                config['secrets'] = {'model': deployed['secrets'][selected['secretRef']]}
+                config['Secrets'] = {'model': deployed['secrets'][selected['secretRef']]}
         env = {
             **os.environ,
             'XDG_CONFIG_HOME': str(root / 'settings'),
@@ -178,21 +177,18 @@ def run_host(args, mode, endpoint, reports):
         log = None
         token = root / 'auth.token'
         url = None
-        if mode == 'local':
-            base = [str(args.binary.resolve()), '--local', str(path)]
-        else:
-            with socket.socket() as sock:
-                sock.bind(('127.0.0.1', 0))
-                port = sock.getsockname()[1]
-            url = f'http://127.0.0.1:{port}'
-            config.update(
-                bind=f'127.0.0.1:{port}',
-                browserKeyFile=str(root / 'browser.key'),
-                allowLan=False,
-                allowedOrigins=[],
-                webDirectory=str(ROOT / 'src/Client/dist/web'),
-            )
-            base = [str(args.binary.resolve()), '--server', url, '--keyFile', str(token)]
+        with socket.socket() as sock:
+            sock.bind(('127.0.0.1', 0))
+            port = sock.getsockname()[1]
+        url = f'http://127.0.0.1:{port}'
+        config.update(
+            Bind=f'127.0.0.1:{port}',
+            BrowserKeyFile=str(root / 'browser.key'),
+            AllowLan=False,
+            AllowedOrigins=[],
+            WebDirectory=str(ROOT / 'src/Client/dist/web'),
+        )
+        base = [str(args.binary.resolve()), '--server', url, '--key-file', str(token)]
         path.write_text(json.dumps(config))
         path.chmod(0o600)
 
@@ -220,28 +216,27 @@ def run_host(args, mode, endpoint, reports):
                 ]
 
         try:
-            if mode == 'remote':
-                log = (args.evidence / 'orchestration-server.log').open('w')
-                serverKey.issue(args.serverBinary.resolve(), path, token)
-                server = subprocess.Popen(
-                    [str(args.serverBinary.resolve()), 'serve', '--config', str(path)], stdout=log, stderr=log
-                )
-                for _ in range(200):
-                    assert server.poll() is None, 'Isolated server stopped; see orchestration-server.log'
-                    try:
-                        request = urllib.request.Request(
-                            url + '/api/v2/health',
-                            headers={'Authorization': 'Bearer ' + token.read_text(), 'Armillary-Protocol': '2.0'},
-                        )
-                        with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(
-                            request, timeout=1
-                        ) as response:
-                            assert json.load(response)['storageReady']
-                        break
-                    except (OSError, AssertionError):
-                        time.sleep(0.05)
-                else:
-                    raise AssertionError('Readiness timeout')
+            log = (args.evidence / 'orchestration-server.log').open('w')
+            serverKey.issue(args.serverBinary.resolve(), path, token)
+            server = subprocess.Popen(
+                [str(args.serverBinary.resolve()), 'serve', '--config', str(path)], stdout=log, stderr=log
+            )
+            for _ in range(200):
+                assert server.poll() is None, 'Isolated server stopped; see orchestration-server.log'
+                try:
+                    request = urllib.request.Request(
+                        url + '/Api/V3/Health',
+                        headers={'Authorization': 'Bearer ' + token.read_text(), 'Armillary-Protocol': '3.0'},
+                    )
+                    with urllib.request.build_opener(urllib.request.ProxyHandler({})).open(
+                        request, timeout=1
+                    ) as response:
+                        assert json.load(response)['StorageReady']
+                    break
+                except (OSError, AssertionError):
+                    time.sleep(0.05)
+            else:
+                raise AssertionError('Readiness timeout')
             publish('instances', instance)
             publish(
                 'bindings',
@@ -377,7 +372,7 @@ def run_host(args, mode, endpoint, reports):
                             'zh-Hans': '工作流共同预算',
                             'la': 'Sumptus Communes Ordinis Operum',
                         }[lang] in text
-                    if args.browser and mode == 'remote' and case == 'second':
+                    if args.browser and case == 'second':
                         subprocess.run(
                             ['node', str(ROOT / 'src/Client/tools/testOrchestrationBrowser.mjs')],
                             env={

@@ -12,5 +12,5 @@ ruff = shutil.which('ruff')
 if ruff is None:
     print('ruff is not installed')
     sys.exit(SKIPPED)
-targets = ['integration'] + [f'src/{name}/tools' for name in ('Protocol', 'Runtime', 'Server', 'Client')]
+targets = ['integration'] + [f'src/{name}/tools' for name in ('Protocol', 'Kernel', 'Server', 'Client')]
 sys.exit(subprocess.run([ruff, 'format', '--check', *targets], cwd=root).returncode)

@@ -58,7 +58,7 @@ class Host:
         self.log = (root / 'server.log').open('a')
         try:
             self.start()
-            self.authority = self.api('/api/v2/meta')['serverInstanceId']
+            self.authority = self.api('/Api/V3/Meta')['ServerInstanceId']
         except BaseException:
             # The caller holds no Host to stop when construction fails after the process started.
             self.stop(kill=True)
@@ -73,12 +73,12 @@ class Host:
         self.config.write_text(
             json.dumps(
                 dict(
-                    bind=f'127.0.0.1:{port}',
-                    allowLan=False,
-                    dataDir=str(self.data),
-                    browserKeyFile=str(self.root / 'browser.key'),
-                    allowedOrigins=[],
-                    workspaces={'work': str(self.work)},
+                    Bind=f'127.0.0.1:{port}',
+                    AllowLan=False,
+                    DataDir=str(self.data),
+                    BrowserKeyFile=str(self.root / 'browser.key'),
+                    AllowedOrigins=[],
+                    Workspaces={'work': str(self.work)},
                 )
             )
         )
@@ -88,7 +88,7 @@ class Host:
         self.process = subprocess.Popen(
             [str(self.server), 'serve', '--config', str(self.config)], env=self.env, stdout=self.log, stderr=self.log
         )
-        self.wait(lambda: self.api('/api/v2/health')['storageReady'], timeout=30, tolerate_connection=True)
+        self.wait(lambda: self.api('/Api/V3/Health')['StorageReady'], timeout=30, tolerate_connection=True)
 
     def stop(self, kill=False):
         if self.process and self.process.poll() is None:
@@ -105,7 +105,7 @@ class Host:
             data=None if body is None else json.dumps(body, ensure_ascii=False).encode(),
             headers={
                 'Authorization': 'Bearer ' + self.token,
-                'Armillary-Protocol': '2.0',
+                'Armillary-Protocol': '3.0',
                 'Content-Type': 'application/json',
                 **(headers or {}),
             },
@@ -334,8 +334,9 @@ def resilience(host, frozen):
     restored = host.root / 'restored'
     host.command(host.server, 'restore', '--backup', str(backup), '--destination', str(restored), clean=True)
     assert not (restored / 'memory-index').exists(), 'Backup unexpectedly depends on copied derived indexes'
-    local = host.root / 'restored-local.json'
-    local.write_text(json.dumps(dict(dataDir=str(restored), workspaces={'work': str(host.work)})))
+    host.data = restored
+    host.start()
+    destination = ['--server', host.url, '--key-file', str(host.token_file)]
     request = dict(
         archive={'id': 'corpus', 'revision': 1},
         workspaceId='work',
@@ -345,18 +346,17 @@ def resilience(host, frozen):
     body.write_text(json.dumps(request))
     restored_page = json.loads(
         host.command(
-            host.cli, '--local', str(local), '--json', 'memory', 'call', 'queries/page', '--file', str(body), clean=True
+            host.cli, *destination, '--json', 'memory', 'call', 'queries/page', '--file', str(body), clean=True
         )
     )
     assert restored_page == frozen
-    # Rebuild a lexical index solely from restored originals in the embedded CLI Host.
+    # Rebuild a lexical index solely from restored originals in the restored service.
     body.write_text(
         json.dumps(dict(operationId='offline-build', chunking=dict(maxBytes=1024, overlapBytes=64, maxChunks=1024)))
     )
     host.command(
         host.cli,
-        '--local',
-        str(local),
+        *destination,
         '--json',
         'memory',
         'rebuild',
@@ -368,11 +368,11 @@ def resilience(host, frozen):
         str(body),
         clean=True,
     )
+    host.built('corpus')
     found = json.loads(
         host.command(
             host.cli,
-            '--local',
-            str(local),
+            *destination,
             '--json',
             'memory',
             'search',
@@ -397,7 +397,7 @@ def resilience(host, frozen):
         deletedOriginalNotReturned=True,
         quotaRejections=rejections,
         originalBackedRestore=True,
-        httpEmbeddedFrozenPageParity=True,
+        restoredFrozenPageParity=True,
         lexicalRebuildWithCleanEnvironment=True,
         networkNamespaceIsolation=False,
     )

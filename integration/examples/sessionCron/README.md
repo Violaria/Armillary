@@ -1,7 +1,6 @@
 # Session schedules
 
-Merge `hostPatch.json` into the remote server configuration or embedded Host
-configuration. For model calls, publish a new recipe revision allowing
+Merge `hostPatch.json` into the Armillarium configuration. For model calls, publish a new recipe revision allowing
 `CronCreate`, `CronList`, `CronDelete`, with `CronCreate` in `RequireApproval`.
 Existing Sessions retain their original recipe and tool descriptors.
 
@@ -20,9 +19,7 @@ armillary Cron Retry SESSION
 ```
 
 `run` and `skip` only review missed durable one-shots. Creation retries use the
-persisted original key/request. Local creation and model-created timers keep the
-foreground Host alive after the initiating Run completes. Ctrl-C exits that Host;
-there is no implicit local daemon. Host restart stops ephemeral schedules and
+persisted original key/request. Armillarium owns the timers after the initiating Run completes. Host restart stops ephemeral schedules and
 pauses durable owners. Resume that original Session to continue; overdue durable
 one-shots require review. Delete stops future fires but retains accepted inputs.
 

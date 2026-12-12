@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WINDOWS = 'x86_64-pc-windows-gnu'
 LINUX = 'x86_64-unknown-linux-gnu'
 ARM64 = 'aarch64-unknown-linux-gnu'
-NAMES = ['Protocol', 'Runtime', 'Server', 'Client']
+NAMES = ['Protocol', 'Kernel', 'Server', 'Client']
 
 
 def checksum(path):
@@ -23,17 +23,34 @@ def checksum(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def schemaVersion(runtime):
-    source = (runtime / 'crates/store/src/lib.rs').read_text()
+def schemaVersion(server):
+    source = (server / 'core/store/src/lib.rs').read_text()
     baseline = re.search(r'const Baseline: i64 = (\d+);', source)
     table = re.search(r'const Migrations:.*?= &\[(.*?)\];', source, re.S)
     if baseline is None or table is None:
-        raise ValueError('Runtime has no migration table')
+        raise ValueError('Server has no migration table')
     first = int(baseline[1])
-    steps = [int(value) for value in re.findall(r'\(\s*(\d+)\s*,\s*include_str!', table[1])]
+    # A migration may run SQL or transform records in Rust.
+    steps = [int(value) for value in re.findall(r'\(\s*(\d+)\s*,\s*SchemaStep::', table[1])]
+    if len(steps) != table[1].count('SchemaStep::') or not steps:
+        raise ValueError('Cannot read every migration version')
     if steps != list(range(first + 1, first + 1 + len(steps))):
         raise ValueError('Migration versions must be contiguous from the baseline')
     return first + len(steps)
+
+
+def verifyKernel(repositories):
+    kernel = repositories['Kernel']
+    sources = {str(path.relative_to(kernel)): checksum(path) for path in (kernel / 'src').rglob('*') if path.is_file()}
+    artifacts = []
+    for name in ('Server', 'Client'):
+        artifact = repositories[name] / 'vendor/armillaryKernel/provenance.json'
+        files = json.loads(artifact.read_text())['files']
+        if {path: digest for path, digest in files.items() if path.startswith('src/')} != sources:
+            raise ValueError(f'{name} Kernel sources differ from the Kernel checkout')
+        artifacts.append(files)
+    if artifacts[0] != artifacts[1]:
+        raise ValueError('Client and Server use different Kernel artifacts')
 
 
 def sources(overrides):
@@ -49,16 +66,17 @@ def sources(overrides):
             raise ValueError(f'{name} has uncommitted changes')
         revisions[name] = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repository, text=True).strip()
     version = json.loads((repositories['Protocol'] / 'registries/protocol.json').read_text())['Version']
-    for name in ['Runtime', 'Server', 'Client']:
+    for name in ['Kernel', 'Server', 'Client']:
         repository = repositories[name]
         subprocess.run(['python3', 'tools/checkBoundaries.py'], cwd=repository, check=True)
         for path in (repository / 'vendor').glob('*/provenance.json'):
             artifact = json.loads(path.read_text())
-            dependency = 'Runtime' if path.parent.name == 'armillaryRuntime' else 'Protocol'
+            dependency = 'Kernel' if path.parent.name == 'armillaryKernel' else 'Protocol'
             if artifact['revision'] != revisions[dependency] or artifact['protocolVersion'] != version:
                 raise ValueError(f'{name} uses a different {dependency} release')
-            if dependency == 'Runtime' and artifact['protocolRevision'] != revisions['Protocol']:
-                raise ValueError(f'{name} Runtime uses a different Protocol release')
+            if dependency == 'Kernel' and artifact['protocolRevision'] != revisions['Protocol']:
+                raise ValueError(f'{name} Kernel uses a different Protocol release')
+    verifyKernel(repositories)
     return repositories, revisions, version
 
 
@@ -107,6 +125,13 @@ def clientDownloads(client, buildTarget, windows, arm64, releaseId, output):
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
 
 
+def packageClients(client, buildTarget, windows, arm64, releaseId, staging):
+    downloads = staging / 'web/client'
+    clientDownloads(client, buildTarget, windows, arm64, releaseId, downloads)
+    (staging / 'client').mkdir()
+    shutil.copy2(downloads / 'Armillary-linux-x64', staging / 'client/armillary')
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True, type=Path)
@@ -124,31 +149,13 @@ def main():
     buildTarget = args.targetDir.resolve()
     if not args.skipBuild:
         subprocess.run(
-            [
-                'cargo',
-                'build',
-                '--release',
-                '--locked',
-                '-p',
-                'ArmillaryTools',
-                '--bin',
-                'armillaryPty',
-                '--target-dir',
-                str(buildTarget),
-            ],
-            cwd=repositories['Runtime'],
+            ['cargo', 'build', '--workspace', '--bins', '--release', '--locked', '--target-dir', str(buildTarget)],
+            cwd=repositories['Server'],
             check=True,
         )
-        for name in ['Server', 'Client']:
-            subprocess.run(
-                ['cargo', 'build', '--release', '--locked', '--target-dir', str(buildTarget)],
-                cwd=repositories[name],
-                check=True,
-            )
         for platform in [LINUX, *([WINDOWS] if args.windows else []), *([ARM64] if args.arm64 else [])]:
             command = ['cargo', 'build', '--release', '--locked', '--target', platform]
-            # A distributed client only connects to a Host; the embedded one stays with the server.
-            command += ['--no-default-features', '--bin', 'armillary']
+            command += ['--bin', 'armillary']
             environment = {**os.environ, 'CARGO_PROFILE_RELEASE_STRIP': 'symbols'} if platform == ARM64 else None
             subprocess.run(
                 [*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True, env=environment
@@ -163,27 +170,25 @@ def main():
         raise ValueError('Release destination already exists')
     staging.mkdir()
     (staging / 'bin').mkdir()
-    (staging / 'client').mkdir()
     shutil.copy2(buildTarget / 'release/armillarium', staging / 'bin/armillarium')
     shutil.copy2(buildTarget / 'release/armillaryPty', staging / 'bin/armillaryPty')
-    shutil.copy2(buildTarget / 'release/armillary', staging / 'client/armillary')
     shutil.copytree(repositories['Client'] / 'dist/web', staging / 'web')
-    clientDownloads(repositories['Client'], buildTarget, args.windows, args.arm64, releaseId, staging / 'web/client')
+    packageClients(repositories['Client'], buildTarget, args.windows, args.arm64, releaseId, staging)
     shutil.copytree(
-        repositories['Runtime'] / 'workers/service-helpers',
+        repositories['Server'] / 'core/workers/service-helpers',
         staging / 'workers/service-helpers',
         ignore=shutil.ignore_patterns('node_modules', '*.log', '__pycache__', '*.pyc'),
     )
     shutil.copy2(repositories['Server'] / 'LICENSE.md', staging / 'LICENSE.md')
     notices = [
-        ('Runtime', 'crates/core/THIRD_PARTY.md'),
-        ('Runtime', 'crates/memoryIndex/THIRD_PARTY.md'),
+        ('Server', 'core/ports/THIRD_PARTY.md'),
+        ('Server', 'core/memoryIndex/THIRD_PARTY.md'),
         ('Client', 'cli/THIRD_PARTY.md'),
     ]
     (staging / 'THIRD-PARTY-NOTICES.md').write_text(
         '\n\n'.join((repositories[name] / path).read_text() for name, path in notices)
     )
-    for name in ['Runtime', 'Server', 'Client']:
+    for name in ['Kernel', 'Server', 'Client']:
         shutil.copy2(repositories[name] / 'README.md', staging / f'{name.upper()}-README.md')
     (staging / 'bundles').mkdir()
     for name, repository in repositories.items():
@@ -199,7 +204,7 @@ def main():
         'releaseId': releaseId,
         'applicationVersion': '0.1.0',
         'protocolVersion': protocol,
-        'databaseSchemaVersion': schemaVersion(repositories['Runtime']),
+        'databaseSchemaVersion': schemaVersion(repositories['Server']),
         'revisions': revisions,
         'files': files,
     }

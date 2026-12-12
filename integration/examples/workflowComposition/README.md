@@ -11,7 +11,7 @@ identities are included in approval.
 
 ```sh
 python3 integration/importCapabilities.py --catalog integration/examples/workflowComposition/catalog.json
-python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/workflowComposition/catalog.json
+python3 integration/importCapabilities.py --server http://127.0.0.1:8642 --keyFile /path/to/key --catalog integration/examples/workflowComposition/catalog.json
 armillary Workflow Nodes
 armillary Session Create --Recipe escapementBatch --Workspace project
 ```

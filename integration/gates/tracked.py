@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[2]
 PRODUCTS = {
     '.': ['integration/bundles'],
     'src/Client': ['web/src/validators.js', 'web/src/validators.d.ts', 'dist', 'node_modules'],
-    'src/Runtime': ['target'],
+    'src/Kernel': ['target'],
     'src/Server': ['target'],
     'src/Protocol': ['target', 'node_modules'],
 }

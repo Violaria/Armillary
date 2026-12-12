@@ -90,6 +90,11 @@ def databaseFacts(directory, version, empty=False):
                 "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
             ):
                 quoted = '"' + table.replace('"', '""') + '"'
+                # A new Protocol 3 store initializes this singleton in Baseline.sql.
+                if table == 'AttentionCounter' and database.execute(
+                    'SELECT Id, Sequence FROM AttentionCounter'
+                ).fetchall() == [(1, 0)]:
+                    continue
                 if table.lower() not in allowed and database.execute(f'SELECT count(*) FROM {quoted}').fetchone()[0]:
                     raise ValueError(f'Seed contains non-configuration records in {table}')
         for table in ['runs', 'jobs']:

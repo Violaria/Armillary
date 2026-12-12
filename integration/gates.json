@@ -17,9 +17,9 @@
       ]
     },
     {
-      "id": "boundaries.runtime",
+      "id": "boundaries.kernel",
       "rule": "III",
-      "cwd": "src/Runtime",
+      "cwd": "src/Kernel",
       "command": [
         "python3",
         "tools/checkBoundaries.py"
@@ -58,14 +58,17 @@
         "python3",
         "integration/gates/rustNames.py",
         "src/Protocol/bindings/rust",
-        "src/Runtime/crates",
-        "src/Server/crates",
+        "src/Kernel/src",
+        "src/Server/core",
+        "src/Server/orchestration",
+        "src/Server/armillarium",
         "src/Client/cli",
         "src/Client/core",
+        "src/Client/orchestration",
         "--check"
       ],
       "environment": {
-        "CAMEL_CRATES": "[\"ArmillaryCore\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryHost\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryCli\"]",
+        "CAMEL_CRATES": "[\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryCli\"]",
         "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\"]"
       }
     },
@@ -95,7 +98,7 @@
         "integration/retiredNames.json",
         ".",
         "src/Protocol",
-        "src/Runtime",
+        "src/Kernel",
         "src/Server",
         "src/Client",
         "--exclude=integration/retiredNames.json",

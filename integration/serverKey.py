@@ -20,7 +20,7 @@ def issue(serverBinary: Path, config: Path, key: Path) -> None:
         return result
 
     created = run('principal', 'create', '--id', 'owner', '--name', 'Owner', check=False)
-    if created.returncode and 'principal.idConflict' not in created.stdout + created.stderr:
+    if created.returncode and 'Principal.IdConflict' not in created.stdout + created.stderr:
         raise RuntimeError(created.stdout + created.stderr)
     secret = run('key', 'create', '--principal', 'owner', '--name', 'test').stdout.strip().splitlines()[-1]
     key.write_text(secret)

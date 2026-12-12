@@ -5,7 +5,7 @@ import argparse
 from pathlib import Path
 import subprocess
 
-REPOSITORIES = ['Protocol', 'Runtime', 'Server', 'Client']
+REPOSITORIES = ['Protocol', 'Kernel', 'Server', 'Client']
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)

@@ -7,7 +7,7 @@ workflow code. All prompts live in published configuration.
 
 ```sh
 python3 integration/importCapabilities.py --catalog integration/examples/workflowAgents/catalog.json
-python3 integration/importCapabilities.py --local ~/.config/armillary/host.json --catalog integration/examples/workflowAgents/catalog.json
+python3 integration/importCapabilities.py --server http://127.0.0.1:8642 --keyFile /path/to/key --catalog integration/examples/workflowAgents/catalog.json
 armillary Session Create --Recipe escapementAgent --Workspace project
 ```
 

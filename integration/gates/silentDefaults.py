@@ -15,9 +15,10 @@ root = Path(__file__).resolve().parents[2]
 PATTERN = re.compile(r'\.unwrap_or_default\(|\.unwrap_or\(|\.unwrap_or_else\(|\blet _ =')
 GENERATED = ('Messages.rs', 'Generated.rs')
 SOURCES = {
-    'Runtime': ['src/Runtime/crates'],
-    'Server': ['src/Server/crates'],
-    'Client': ['src/Client/cli/src', 'src/Client/core/src'],
+    # Preserve the existing budget across the move, including the former project crate.
+    'Runtime': ['src/Kernel/src', 'src/Server/core', 'src/Server/orchestration', 'src/Client/core/src/Project'],
+    'Server': ['src/Server/armillarium'],
+    'Client': ['src/Client/cli/src', 'src/Client/core/src', 'src/Client/orchestration/src'],
 }
 approved = json.loads(sys.argv[1])
 failures = []
@@ -25,6 +26,8 @@ for name, directories in SOURCES.items():
     count = 0
     for path in (path for directory in directories for path in (root / directory).rglob('*.rs')):
         if {'tests', 'Tests'}.intersection(path.parts) or path.name in GENERATED or path.name.endswith('Tests.rs'):
+            continue
+        if name == 'Client' and path.is_relative_to(root / 'src/Client/core/src/Project'):
             continue
         count += len(PATTERN.findall(path.read_text()))
     if count > approved[name]:

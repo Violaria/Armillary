@@ -9,18 +9,18 @@
 ```bash
 python3 integration/importCapabilities.py \
   --cli /path/to/armillary \
-  --local /path/to/isolated-host.json \
+  --server http://127.0.0.1:8642 --key-file /path/to/key \
   --catalog integration/examples/workflowOrchestration/catalog.json
 
-/path/to/armillary --Local /path/to/isolated-host.json \
+/path/to/armillary --server http://127.0.0.1:8642 --key-file /path/to/key \
   session create --recipe escapementOrchestrator --revision 3 --workspace project
 ```
 
 向新 Session 提交任务，让主 Agent 按 `request.json` 调用一次 `StartJob`。确认准备计划中的工作流版本、三个提示词、`Read` 权限、最大轮次和整单预算后批准。`StartJob` 返回 Job 标识；后续进度由 Job 管理。
 
 ```bash
-/path/to/armillary --Local /path/to/isolated-host.json Job Get SESSION JOB
-/path/to/armillary --Local /path/to/isolated-host.json \
+/path/to/armillary --server http://127.0.0.1:8642 --key-file /path/to/key Job Get SESSION JOB
+/path/to/armillary --server http://127.0.0.1:8642 --key-file /path/to/key \
   workflow activity SESSION JOB refine/iterations/0/write
 ```
 

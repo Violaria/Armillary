@@ -15,7 +15,7 @@ from unittest.mock import patch
 
 from deployBaseline import archiveName
 from releaseSupport import checksum, credential, databaseFacts, installData, manifestAt, restoreArchive, seedFacts
-from package import schemaVersion
+from package import schemaVersion, verifyKernel
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVED_TABLES = ['sessions', 'runs', 'jobs', 'messages', 'events', 'configs', 'artifacts']
@@ -70,8 +70,8 @@ class ReleaseChecks(unittest.TestCase):
             (source / 'notice').write_text('Notice')
             manifest = {
                 'releaseId': '0.1.0-terminal',
-                'protocolVersion': '2.0',
-                'databaseSchemaVersion': schemaVersion(ROOT / 'src/Runtime'),
+                'protocolVersion': '3.0',
+                'databaseSchemaVersion': schemaVersion(ROOT / 'src/Server'),
                 'files': {str(p.relative_to(source)): checksum(p) for p in source.rglob('*') if p.is_file()},
             }
             (source / 'release.json').write_text(json.dumps(manifest))
@@ -106,14 +106,14 @@ class ReleaseChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             config = root / 'server.json'
-            holder = {'path': '/opt/Armillarium/releases/0.1.0-a/bin/armillaryPty', 'sha256': 'a' * 64}
+            holder = {'Path': '/opt/Armillarium/releases/0.1.0-a/bin/armillaryPty', 'Sha256': 'a' * 64}
             config.write_text(
-                json.dumps({'dataDir': '/opt/Armillarium/data', 'jobs': {'terminal': {'holder': holder}}})
+                json.dumps({'DataDir': '/opt/Armillarium/data', 'Jobs': {'Terminal': {'Holder': holder}}})
             )
             self.assertIsNone(install.supervision(config))
             config.write_text(
                 json.dumps(
-                    {'dataDir': '/opt/Armillarium/data', 'jobs': {'terminal': {'holder': holder, 'supervised': True}}}
+                    {'DataDir': '/opt/Armillarium/data', 'Jobs': {'Terminal': {'Holder': holder, 'Supervised': True}}}
                 )
             )
             supervised = install.supervision(config)
@@ -134,7 +134,7 @@ class ReleaseChecks(unittest.TestCase):
                 main = (root / 'armillarium.service').read_text()
                 self.assertIn('Wants=armillarium-terminals.service\nAfter=armillarium-terminals.service', main)
                 unit = (root / 'armillarium-terminals.service').read_text()
-                self.assertIn(f'ExecStart={holder["path"]} supervise --root /opt/Armillarium/data/terminals', unit)
+                self.assertIn(f'ExecStart={holder["Path"]} supervise --root /opt/Armillarium/data/terminals', unit)
                 self.assertIn('KillMode=control-group', unit)
                 # Not running: the Host is stopped before the supervisor starts.
                 self.assertTrue(install.startSupervisor(supervised))
@@ -204,48 +204,52 @@ class ReleaseChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             database = sqlite3.connect(root / 'armillarium.sqlite3')
-            migrations = ROOT / 'src/Runtime/crates/store/migrations'
-            for name in ['baseline.sql', 'workflowOrchestration.sql', 'gatewayInstancePolicies.sql', 'clientApi.sql']:
-                database.executescript((migrations / name).read_text())
-            database.execute('PRAGMA user_version=3')
+            schema = ROOT / 'src/Server/core/store/schema/Baseline.sql'
+            database.executescript(schema.read_text())
+            database.execute('PRAGMA user_version=36')
             database.commit()
-            self.assertEqual(seedFacts(root, 3)['sessions'], 0)
+            self.assertEqual(seedFacts(root, 36)['sessions'], 0)
+            database.execute('UPDATE AttentionCounter SET Sequence=1')
+            database.commit()
+            with self.assertRaisesRegex(ValueError, 'non-configuration'):
+                seedFacts(root, 36)
+            database.execute('UPDATE AttentionCounter SET Sequence=0')
             # The owner principal and its key belong to a seed.
-            database.execute("INSERT INTO principals(id,name,status,access) VALUES('owner','Owner','active','{}')")
+            database.execute("INSERT INTO principals(id,name,status,access) VALUES('owner','Owner','Active','{}')")
             database.execute(
                 "INSERT INTO principalKeys(keyId,principalId,name,verifier,access) VALUES('k','owner','host','v','{}')"
             )
             database.commit()
-            self.assertEqual(seedFacts(root, 3)['sessions'], 0)
+            self.assertEqual(seedFacts(root, 36)['sessions'], 0)
             database.execute(
                 'INSERT INTO modelCalls(id,principalId,idemKey,requestHash,model,request,status,target)'
-                " VALUES('call','owner','k','d','pool','{}','completed','{}')"
+                " VALUES('call','owner','k','d','pool','{}','Completed','{}')"
             )
             database.commit()
             with self.assertRaisesRegex(ValueError, 'non-configuration'):
-                seedFacts(root, 3)
+                seedFacts(root, 36)
             database.execute('DELETE FROM modelCalls')
             database.commit()
             database.execute("INSERT INTO sessions(id,state,workspaceId,snapshot) VALUES('old','closed','work','{}')")
             database.commit()
             with self.assertRaisesRegex(ValueError, 'execution history'):
-                seedFacts(root, 3)
+                seedFacts(root, 36)
             database.execute('DELETE FROM sessions')
             database.execute("INSERT INTO gatewayHealth(instanceId,body) VALUES('old','{}')")
             database.commit()
             with self.assertRaisesRegex(ValueError, 'non-configuration'):
-                seedFacts(root, 3)
+                seedFacts(root, 36)
             database.execute('DELETE FROM gatewayHealth')
             database.commit()
             database.close()
-            self.assertEqual(seedFacts(root, 3)['configs'], 0)
+            self.assertEqual(seedFacts(root, 36)['configs'], 0)
             (root / 'armillarium.sqlite3-wal').write_bytes(b'records outside the database file')
             with self.assertRaisesRegex(ValueError, 'uncheckpointed'):
-                seedFacts(root, 3)
+                seedFacts(root, 36)
             (root / 'armillarium.sqlite3-wal').unlink()
             (root / 'linked').symlink_to(root / 'armillarium.sqlite3')
             with self.assertRaisesRegex(ValueError, 'symlinks'):
-                seedFacts(root, 3)
+                seedFacts(root, 36)
 
     def testArchivedBaselineRefusesScheduledWork(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -309,10 +313,48 @@ class ReleaseChecks(unittest.TestCase):
         self.assertEqual(credential({'authTokenFile': '/old/auth.token'}, prefix), Path('/old/auth.token'))
         self.assertEqual(credential({'browserKeyFile': '/x/browser.key'}, prefix), prefix / 'config/owner.key')
 
-    def testDatabaseVersionAndRuntimeMigrationTableAreAuthoritative(self):
+    def testKernelExportMustMatchBothConsumersAndSource(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repositories = {name: Path(directory) / name for name in ('Kernel', 'Server', 'Client')}
+            source = repositories['Kernel'] / 'src/lib.rs'
+            source.parent.mkdir(parents=True)
+            source.write_text('pub mod Dispatch;')
+            files = {'src/lib.rs': checksum(source), 'Cargo.toml': 'adapted'}
+            for name in ('Server', 'Client'):
+                artifact = repositories[name] / 'vendor/armillaryKernel/provenance.json'
+                artifact.parent.mkdir(parents=True)
+                artifact.write_text(json.dumps({'files': files}))
+            verifyKernel(repositories)
+            files['Cargo.toml'] = 'different'
+            client = repositories['Client'] / 'vendor/armillaryKernel/provenance.json'
+            client.write_text(json.dumps({'files': files}))
+            with self.assertRaisesRegex(ValueError, 'different Kernel artifacts'):
+                verifyKernel(repositories)
+            source.write_text('pub mod Limits;')
+            with self.assertRaisesRegex(ValueError, 'Kernel sources differ'):
+                verifyKernel(repositories)
+
+    def testMixedMigrationTableRejectsGapsAndUnknownVersions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            server = Path(directory)
+            table = server / 'core/store/src/lib.rs'
+            table.parent.mkdir(parents=True)
+            for version in ('38', '39', 'Next'):
+                table.write_text(
+                    'const Baseline: i64 = 36;\nconst Migrations: &[(i64, SchemaStep)] = &[\n'
+                    '(37, SchemaStep::Script("sql")),\n'
+                    f'({version}, SchemaStep::DeviceNames),\n];'
+                )
+                if version == '38':
+                    self.assertEqual(schemaVersion(server), 38)
+                else:
+                    with self.assertRaises(ValueError):
+                        schemaVersion(server)
+
+    def testDatabaseVersionAndServerMigrationTableAreAuthoritative(self):
         from install import DATABASE_SCHEMA_VERSIONS
 
-        self.assertEqual(list(DATABASE_SCHEMA_VERSIONS), list(range(1, schemaVersion(ROOT / 'src/Runtime') + 1)))
+        self.assertEqual(list(DATABASE_SCHEMA_VERSIONS), list(range(36, schemaVersion(ROOT / 'src/Server') + 1)))
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             database = sqlite3.connect(root / 'armillarium.sqlite3')

@@ -1,6 +1,6 @@
 # 显式配置 MCP 工具
 
-两种 Host 共用 `McpServers`。连接配置由机器管理员维护，模型只能调用 Recipe 允许且已固定描述符的工具。配置不通过发现结果自动扩权。
+Armillarium 使用 `McpServers`。连接配置由机器管理员维护，模型只能调用 Recipe 允许且已固定描述符的工具。配置不通过发现结果自动扩权。
 
 先在 Host JSON 的 `McpServers` 中加入条目，探测时 `tools` 可以为空：
 
@@ -16,7 +16,7 @@
 }
 ```
 
-本地执行 `armillary --Local /absolute/host.json --Json Mcp Probe knowledge`；服务模式执行 `armillary --Server http://127.0.0.1:8642 --TokenFile /absolute/token --Json Mcp Probe knowledge`。输出包含完整远端描述符与摘要。选择需要的工具，将其原始 `descriptor` 原样复制到条目的 `tools`：
+本地执行 `armillary --server http://127.0.0.1:8642 --key-file /path/to/key --Json Mcp Probe knowledge`；服务模式执行 `armillary --Server http://127.0.0.1:8642 --TokenFile /absolute/token --Json Mcp Probe knowledge`。输出包含完整远端描述符与摘要。选择需要的工具，将其原始 `descriptor` 原样复制到条目的 `tools`：
 
 ```json
 {
@@ -33,6 +33,6 @@
 
 HTTP 凭据通过 `HeaderSecrets` 引用 Host 顶层 `secrets` 中的绝对文件路径；凭据文件仅所有者可读。URL 不放凭据、query 或 fragment。连接视图不会暴露端点、环境或秘密路径。
 
-stdio 条目使用 `transport.kind: stdio`，配置 `program: {path, sha256}`、绝对 `directory`、`arguments`、相对路径到 SHA-256 的 `files`，以及可选 `environment`／`SecretEnvironment`。源文件、配置文件和程序都应固定。三个旧服务工具的适配器与完整配置说明见 `src/Runtime/workers/service-helpers/README.md`；它们通过 MCP 直接运行，不调用 Letta。
+stdio 条目使用 `transport.kind: stdio`，配置 `program: {path, sha256}`、绝对 `directory`、`arguments`、相对路径到 SHA-256 的 `files`，以及可选 `environment`／`SecretEnvironment`。源文件、配置文件和程序都应固定。三个旧服务工具的适配器与完整配置说明见 `src/Server/core/workers/service-helpers/README.md`；它们通过 MCP 直接运行，不调用 Letta。
 
 CLI：`Mcp List`、`mcp probe ID`。终端：`/mcp List`、`/mcp Probe ID`。网页的 MCP 工具页使用同一组只读管理操作，支持中英拉三语。探测不会执行工具或修改 Session 权限。

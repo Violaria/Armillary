@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 def check(root: Path) -> None:
-    expected = {'Protocol', 'Runtime', 'Server', 'Client'}
+    expected = {'Protocol', 'Kernel', 'Server', 'Client'}
     actual = {p.name for p in (root / 'src').iterdir()}
     if actual != expected:
         raise SystemExit(f'Unexpected src layout: {sorted(actual)}; expected {sorted(expected)}')

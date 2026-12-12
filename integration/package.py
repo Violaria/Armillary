@@ -14,6 +14,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parents[1]
 WINDOWS = 'x86_64-pc-windows-gnu'
 LINUX = 'x86_64-unknown-linux-gnu'
+ARM64 = 'aarch64-unknown-linux-gnu'
 NAMES = ['Protocol', 'Runtime', 'Server', 'Client']
 
 
@@ -74,13 +75,18 @@ def windowsInstaller(client, program, output):
     subprocess.run(command, check=True)
 
 
-def clientDownloads(client, buildTarget, windows, releaseId, output):
+def clientDownloads(client, buildTarget, windows, arm64, releaseId, output):
     """The clients the Host distributes, and the manifest a client updates by."""
     output.mkdir()
     linux = output / 'Armillary-linux-x64'
     subprocess.run(['strip', '-o', str(linux), str(buildTarget / LINUX / 'release/armillary')], check=True)
     # Each platform's program, and the package that installs it.
     programs = {'LinuxX64': (linux, linux)}
+    if arm64:
+        # Built stripped: the host's strip reads no ARM64 program.
+        arm = output / 'Armillary-linux-arm64'
+        shutil.copy2(buildTarget / ARM64 / 'release/armillary', arm)
+        programs['LinuxArm64'] = (arm, arm)
     if windows:
         program, installer = buildTarget / WINDOWS / 'release/armillary.exe', output / 'Armillary-x64.msi'
         windowsInstaller(client, program, installer)
@@ -107,6 +113,11 @@ def main():
     parser.add_argument('--skipBuild', action='store_true')
     parser.add_argument('--targetDir', type=Path, default=ROOT / 'src/Server/target')
     parser.add_argument('--windows', action='store_true', help='add the Windows client and its installer')
+    parser.add_argument(
+        '--arm64',
+        action='store_true',
+        help='add the Linux ARM64 client; CC and linker for aarch64-unknown-linux-gnu come from the environment',
+    )
     parser.add_argument('--checkout', action='append', default=[], metavar='NAME=PATH')
     args = parser.parse_args()
     repositories, revisions, protocol = sources(args.checkout)
@@ -134,11 +145,14 @@ def main():
                 cwd=repositories[name],
                 check=True,
             )
-        for platform in [LINUX, *([WINDOWS] if args.windows else [])]:
+        for platform in [LINUX, *([WINDOWS] if args.windows else []), *([ARM64] if args.arm64 else [])]:
             command = ['cargo', 'build', '--release', '--locked', '--target', platform]
             # A distributed client only connects to a Host; the embedded one stays with the server.
             command += ['--no-default-features', '--bin', 'armillary']
-            subprocess.run([*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True)
+            environment = {**os.environ, 'CARGO_PROFILE_RELEASE_STRIP': 'symbols'} if platform == ARM64 else None
+            subprocess.run(
+                [*command, '--target-dir', str(buildTarget)], cwd=repositories['Client'], check=True, env=environment
+            )
         subprocess.run(['npm', 'run', 'build'], cwd=repositories['Client'], check=True)
     releaseId = '0.1.0-' + hashlib.sha256(json.dumps(revisions, sort_keys=True).encode()).hexdigest()[:12]
     output = args.output.resolve()
@@ -154,7 +168,7 @@ def main():
     shutil.copy2(buildTarget / 'release/armillaryPty', staging / 'bin/armillaryPty')
     shutil.copy2(buildTarget / 'release/armillary', staging / 'client/armillary')
     shutil.copytree(repositories['Client'] / 'dist/web', staging / 'web')
-    clientDownloads(repositories['Client'], buildTarget, args.windows, releaseId, staging / 'web/client')
+    clientDownloads(repositories['Client'], buildTarget, args.windows, args.arm64, releaseId, staging / 'web/client')
     shutil.copytree(
         repositories['Runtime'] / 'workers/service-helpers',
         staging / 'workers/service-helpers',

@@ -1,64 +1,73 @@
-# 远程执行配置
+# 远程命令
 
-控制端 Host 持有会话、审批和 Job。节点运行自己的 Armillarium，并持有工作区、程序白名单和执行回执。两端可使用不同的工作区 ID。
+会话可以在操作者的另一台设备上运行登记过的程序，例如在有显卡的计算服务器上跑一段计算。设备以 `arml` 加入 Host，调用、审批与结果都经 Host 的设备调用流。
 
-## 节点
+## 设备端
 
-在节点配置中启用 `execution` 和 `ExecutionNode`。使用既有 `bubblewrap` 配置固定 launcher、可执行文件及其 SHA-256。以下字段将节点工作区 `buildWork` 的权限收窄到两个已注册程序。
+在要运行命令的设备上加入 Host，并登记程序。客户端保存程序的路径与 SHA-256，并在每次运行前核对文件。
+
+```bash
+arml device join
+arml device add-program python3 /usr/bin/python3
+arml device add-program solver /opt/solver/bin/solver
+arml device programs
+```
+
+保持连接：`arml device connect`，或 `arml device background on` 交给后台进程。设备随连接向 Host 报告 CPU 线程数、内存、GPU（经 `nvidia-smi`）、网卡地址与登记的程序。
+
+## Host 端
+
+1. 在网页「设备」页打开程序旁的开关，允许会话运行它。允许记下的是当时的摘要；程序文件改变后需重新登记、重新允许。
+2. 在 Host 配置的 `Jobs` 中写远程命令的说明，并为 `ListDevices` 写工具说明：
 
 ```json
 {
-  "ExecutionNode": {
-    "Id": "buildNode",
-    "MaxConcurrent": 2,
-    "Workspaces": {
-      "buildWork": ["formatter", "interpreter"]
-    }
+  "Jobs": {
+    "DeviceDescription": "For RemoteCommand, Input runs a program registered on one of the user's devices: Program, Arguments, optional Cwd, TimeoutSeconds, Folder, and Device (#number, name or ID) or Needs.",
+    "ListDevicesDescription": "List the user's devices that remote commands can run on, with their hardware and allowed programs."
   }
 }
 ```
 
-给控制端签发独立 Key。Key 具有 `executions:run`，工作区授权只包含 `buildWork`。在另一台机器连接时使用受信任的 HTTPS 入口。隔离测试可用环回 HTTP。
+3. 配方的 `AllowedTools` 包含 `StartJob`，需要时再加 `ListDevices`。
 
-## 控制端
+## 会话的请求
 
-在控制端的 `secrets` 中登记仅所有者可读的节点 Key 文件。启用 `jobs`，提供 `StartJob`、`GetJob` 和 `CancelJob` 的工具描述。配方允许 `StartJob`，作业审批以节点生成的预览为准。
-
-```json
-{
-  "ExecutionTargets": {
-    "build": {
-      "NodeId": "buildNode",
-      "Origin": "https://build.example.org",
-      "SecretRef": "buildNodeKey",
-      "Workspaces": {
-        "project": "buildWork"
-      },
-      "Programs": ["formatter"],
-      "interpreters": ["interpreter"]
-    }
-  }
-}
-```
-
-模型可申请 `StartJob`，审批后由控制端发送已冻结的执行票据。
+指定设备：
 
 ```json
 {
   "Kind": "RemoteCommand",
   "Input": {
-    "Target": "build",
-    "Program": "formatter",
-    "Arguments": ["--check"],
-    "TimeoutSeconds": 30
+    "Device": "#3",
+    "Program": "python3",
+    "Arguments": ["train.py", "--epochs", "10"],
+    "TimeoutSeconds": 7200
   }
 }
 ```
 
-使用 `armillary Job Get SESSION JOB` 查看结果，用 `armillary Job Cancel SESSION JOB` 发送取消。节点记录接收的票据身份及保留结果。运行租约每次续约至接下来最多 30 秒，且受原执行截止时间限制。连接失效时控制端查原票据。节点重启后无法确认的效果进入待核实状态。
+按需求选择：Host 在会话主体的设备中选在线、已允许该程序且满足需求的一台，运行中的远程命令最少者优先，相同时取编号小的。没有候选时以 `Device.NoneAvailable` 失败，参数 `Reasons` 列出各设备缺少的条件。
 
-`remoteInterpreter` 使用独立的 `interpreters` 白名单。配置独立程序时应提供绝对路径和 SHA-256。系统目录以外的程序以单个只读文件挂入沙箱，程序所在的目录与账户凭据不会继承。该沙箱关闭外网。依赖模型调用的 Runner 需要一种明确授权、兼容该隔离配置的模型入口。
+```json
+{
+  "Kind": "RemoteCommand",
+  "Input": {
+    "Needs": { "Gpu": true, "MinGpuMemoryBytes": 24000000000 },
+    "Program": "solver",
+    "Arguments": ["case.nml"]
+  }
+}
+```
 
-外部 CLI 可通过已配置的 `terminal` 运行。支持的 OSC 7501 状态以外部自报呈现。终端的审批、取消和完成状态仍由 Job 管理。
+`Folder` 指定设备上已允许的文件夹作为工作目录；没有时设备在状态目录下为这个 Job 建一个目录。审批卡片写明运行的设备与命令。批准后设备离线超过 60 秒，Job 以 `Workspace.Offline` 结束。
 
-外部程序可输出 `ESC ] 7501;state=working:app=my-agent BEL`。帧也可用 `ESC \` 结束。`state` 接受 `idle`、`working`、`blocked`、`done`、`error` 和清除上次状态的 `clear`。终端控件将这条信息显示在 Host 作业状态下方。
+结果用 `arml job get SESSION JOB` 查看，`arml job cancel SESSION JOB` 取消。设备对同一 Job 只启动一次；连接断开后 Host 重发时得到记下的结果。
+
+## 权限规则
+
+规则的 `Device` 条件只对指定的设备生效，取值为 `#编号`、名称、ID 或 `*`：
+
+```bash
+arml permission allow Exec --command "python3 train.py" --more --device "#3"
+```

@@ -62,13 +62,14 @@
         "src/Server/core",
         "src/Server/orchestration",
         "src/Server/armillarium",
+        "src/Server/sandboxManager",
         "src/Client/cli",
         "src/Client/core",
         "src/Client/orchestration",
         "--check"
       ],
       "environment": {
-        "CAMEL_CRATES": "[\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryCli\"]",
+        "CAMEL_CRATES": "[\"ArmillarySandboxManager\",\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryCli\"]",
         "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\"]"
       }
     },

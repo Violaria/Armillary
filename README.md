@@ -8,9 +8,11 @@
 
 ![会话在 InferenceLab 工作区读取基准数据，比较吞吐量和首字延迟](images/readme/session.png)
 
-> 截图来自 2026 年 12 月 13 日运行的发行版。会话、模型响应和设备均为隔离演示数据。界面随版本变化。
+> 截图取自 2026 年 12 月 13 日的运行界面。设备硬件、配方和后端布局取自实际部署，已替换私有标识。会话、推理结果和操作记录使用隔离示例。实例和模型名称沿用部署中的命名，具体可用性取决于配置。
 
 **技术导航**　[应用场景](#应用场景) · [系统架构](#系统架构) · [故障恢复](#状态一致性与故障恢复) · [跨网络部署](#跨网络部署) · [应用接口](#应用接口) · [源码组合](#运行平台与源码组织)
+
+**界面速览**　[工具回执](https://github.com/Violaria/Client/blob/main/README.md#网页控制台) · [设备授权](https://github.com/Violaria/Client/blob/main/README.md#设备卡片与硬件详情) · [配方全图](https://github.com/Violaria/Server/blob/main/README.md#智能体配方) · [多模态](https://github.com/Violaria/Server/blob/main/README.md#多模态与专用推理) · [记忆召回](https://github.com/Violaria/Server/blob/main/README.md#记忆条目与原文追溯) · [审批规则](https://github.com/Violaria/Server/blob/main/README.md#授权审批与执行记录) · [定时触发](https://github.com/Violaria/Server/blob/main/README.md#定时任务与事件触发) · [终端大厅](https://github.com/Violaria/Client/blob/main/README.md#星空时钟与虚拟伙伴)
 
 | 仓库 | 负责的边界 | 从哪里读起 |
 | --- | --- | --- |
@@ -29,6 +31,10 @@
 
 ### 本地推理与模型共享
 
+![推理网关中并列的本地推理实例和云端供应商](images/readme/backends.png)
+
+这里把推理服务按实例列出。语音识别、嵌入、重排和图像生成各有独立后端，主模型可以按任务调用它们。
+
 集群可用 vLLM、Ollama 或 TensorRT-LLM 承载大语言模型，由[专用模型](https://github.com/Violaria/Server/blob/main/README.md#多模态与专用推理)提供文本嵌入、重排、文字识别（OCR）和语音合成。共用同一块 GPU 的服务可统一设置并发上限。
 
 - **替换本地模型**　智能体通过能力别名调用服务。只要输入输出契约不变，更换 OCR 模型只需调整绑定，原有工作流无须修改。
@@ -38,9 +44,9 @@
 
 ### 多设备管理与跨设备协作
 
-![设备列表展示 CPU 计算节点、DGX B300、H200 训练节点、HTPC、DGX Spark 和堡垒机](images/readme/devices.png)
+![七台实际设备与六种示例节点同屏，逐台显示 CPU、内存、显卡和授权情况](images/readme/devices.png)
 
-图中两张集群卡片各展示一个节点。处理器与显卡按单机汇总，具体选型见 [Client 的硬件配置说明](https://github.com/Violaria/Client/blob/main/README.md#设备卡片与硬件详情)。
+前 7 张卡片来自实际设备，包括 Prism、软路由和 VPS（FRP）。第 1 台使用别名 AI Workstation。后 6 张用于展示不同硬件配置，两张集群卡片各代表一台节点。处理器与显卡按单机汇总，具体选型见 [Client 的硬件配置说明](https://github.com/Violaria/Client/blob/main/README.md#设备卡片与硬件详情)。
 
 - **服务器推理，工作站执行**　[同一智能体](#分布式执行与责任归属)调用服务器上的模型，在工作站的授权目录中使用现有编译器和依赖。项目无须整体复制到服务器，工作站也无须部署大模型。
 - **设备选择**　智能体可查询[已授权设备](https://github.com/Violaria/Client/blob/main/README.md#设备登记与跨设备执行)的在线状态、硬件和程序。远程任务可指定设备，也可按系统、程序、内存和显存筛选。审批前即可核对目标。
@@ -52,7 +58,15 @@
   - 需要长期保留工具链时，多个会话可按授权复用[常驻沙箱](https://github.com/Violaria/Server/blob/main/README.md#沙箱管理)。
   - 需要同时测试相互冲突的依赖时，各会话可从同一模板获得独立虚拟机。任务完成后可保留指定成果，将环境恢复至初始状态。
 
+![沙箱列表显示常驻与独享模式、就绪状态和停机后的操作](images/readme/guests.png)
+
+示例中的 `build-linux` 可供多个会话使用，`review-pr` 由单个会话独享。已停止的 `docs-preview` 可以重新启动、重置或销毁。
+
 ### 智能体协作与任务管理
+
+![从主模型向下追踪工具、知识库、子智能体和专用推理实例](images/readme/composition.png)
+
+从中央的主模型往下读，可以看到这套配方开放的 36 个工具、16 项能力、子智能体、技能和工作流。沿 OCR、语音或图像分支继续往下，就能找到实际承载它的后端。
 
 - **工具复用**　[智能体配方](https://github.com/Violaria/Server/blob/main/README.md#智能体配方)限定自定义 MCP 服务、技能（Skills）与函数工具的使用范围及审批条件。主智能体和审核智能体可共用同一 MCP 服务，前者读写文件，后者只读。
 - **跨设备通信**　同一 Armillarium 内，同一主体的会话可按配方授权[互发消息](https://github.com/Violaria/Server/blob/main/README.md#会话间通信)，各自保留历史与权限。构建完成后，智能体可通知测试机上的智能体并接收结果。接收方可自动唤醒或等候人工输入。
@@ -64,6 +78,10 @@
   - 结果不明时先核实原调用，避免重复执行。
 
 ### 知识管理、自动化与应用集成
+
+![ConditionalDelivery 画布中三个上游节点向 deliver 提供输入](images/readme/workflow.png)
+
+选中 `deliver` 后，右侧列出它从哪些节点取值。沿连线可分别追到 `approval`、`content` 和 `checkpoint`，再检查交付条件和输出变换。
 
 - **长期记忆与检索增强生成（RAG）**　项目文档、指定的对话和工具结果可按授权收录为原文，在本机建立索引并检索。更换主推理模型后，已有记忆与知识索引仍可使用。多个实例还可按授权[共享选定的记忆资料](https://github.com/Violaria/Server/blob/main/README.md#记忆范围与跨实例共享)。
 - **本地模型联网检索**　智能体可使用自建搜索服务查找资料，读取网页并保留[可核查的原文与引用](https://github.com/Violaria/Server/blob/main/README.md#联网检索与网页取证)。更换推理模型时可以继续使用相同的搜索服务、访问规则和证据记录。
@@ -130,6 +148,10 @@ flowchart BT
 
 ### 执行方式与状态管理
 
+![Reviewer 请求读取 benchmark.csv，审批卡展示路径与允许、拒绝操作](images/readme/decision.png)
+
+同一份 `benchmark.csv`，换成要求审批的 `Reviewer` 配方后，执行停在读取之前。操作者可以先核对路径，再决定是否放行这次调用。
+
 Armillarium 启动时向 Server Core 注册主循环、子智能体循环、工作流引擎和定时调度器。各执行器通过相同的模型、工具与审批接口工作，Server Core 负责资源调度、结果记录和恢复。
 
 | 执行方式 | 决策依据 | 保留的执行状态 |
@@ -180,6 +202,10 @@ Armillarium 启动时向 Server Core 注册主循环、子智能体循环、工�
 异地节点主动连接 Armillarium，通过服务器发送事件（SSE）接收任务，并向服务端提交执行结果。位于网络地址转换（NAT）之后的设备也能提供文件访问、程序执行和交互式终端，无须为这些操作开放入站端口。
 
 #### 管理入口与设备专用入口
+
+![设备专用入口显示 TCP 和 WebSocket 连接、TLS 版本、密钥交换与地址迁移命令](images/readme/connections.png)
+
+这是示例连接列表。上方显示设备专用监听地址，逐行可查承载方式、TLS 版本和密钥交换算法。展开底部说明可查看换址命令。
 
 **只为异地节点提供接入时，公网只需转发设备专用端口。** 网页控制台、账号登录和管理 API 可以全部留在内网。设备端口默认不启用，需在 Armillarium 中单独配置。已经通过管理入口连接的节点可以逐台迁移，两个入口共用设备身份、权限和任务记录。
 

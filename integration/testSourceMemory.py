@@ -132,7 +132,7 @@ class Host:
         raise AssertionError('Timed out waiting for accepted work')
 
     def publish(self, kind, body):
-        return self.api('/api/v2/config/' + kind, body, {'If-Match': str(body['revision'] - 1)})
+        return self.api('/Api/V3/Config/' + kind[0].upper() + kind[1:], body, {'If-Match': str(body['revision'] - 1)})
 
     def archive(self, id, **limits):
         self.publish(
@@ -149,7 +149,8 @@ class Host:
 
     def memory(self, archive, operation, **extra):
         return self.api(
-            '/api/v2/memory/' + operation, dict(archive={'id': archive, 'revision': 1}, workspaceId='work', **extra)
+            '/Api/V3/Memory/' + '/'.join(part.capitalize() for part in operation.split('/')),
+            dict(archive={'id': archive, 'revision': 1}, workspaceId='work', **extra),
         )
 
     def import_text(self, archive, id, text):

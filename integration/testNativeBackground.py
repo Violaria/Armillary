@@ -421,20 +421,20 @@ def main():
                     command = ['agent', 'start', sid, '--file', str(request_file)]
                 if case == 'workflow':
                     api(
-                        '/api/v2/sessions/' + sid + '/runs',
-                        {'input': 'Review evidence.', 'workflow': {'workflow': 'flow', 'input': {}}},
+                        '/Api/V3/Sessions/' + sid + '/Runs',
+                        {'Input': 'Review evidence.', 'Workflow': {'Workflow': 'flow', 'Input': {}}},
                     )
                     approvals = until(
-                        lambda: [a for a in api('/api/v2/sessions/' + sid)['approvals'] if a['status'] == 'pending']
+                        lambda: [a for a in api('/Api/V3/Sessions/' + sid)['Approvals'] if a['Status'] == 'Pending']
                     )
                     for approval in approvals:
                         cli(
                             'approval',
                             'decide',
-                            approval['id'],
+                            approval['Id'],
                             'approve',
                             '--digest',
-                            approval['preview']['digest'],
+                            approval['Preview']['Digest'],
                         )
                     command = ['session', 'watch', sid]
                 client = spawn(base + ['--json', *command])

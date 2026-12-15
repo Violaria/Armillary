@@ -35,6 +35,15 @@
       ]
     },
     {
+      "id": "priceBook",
+      "rule": "VIII",
+      "cwd": "src/Server",
+      "command": [
+        "python3",
+        "tools/priceBook.py"
+      ]
+    },
+    {
       "id": "boundaries.client",
       "rule": "III",
       "cwd": "src/Client",

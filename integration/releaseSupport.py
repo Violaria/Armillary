@@ -216,7 +216,9 @@ def credential(config, prefix=PREFIX):
 def health(config, protocol, attempts=60, keyFile=None):
     bind = 'Bind' if protocol == '3.0' else 'bind'
     host = config[bind].replace('0.0.0.0:', '127.0.0.1:').replace('[::]:', '[::1]:')
-    path = {'3.0': '/Api/V3/Health', '2.0': '/api/v2/health'}.get(protocol, '/api/v1/health')
+    # Rollback probes use the archived release's protocol major and original casing.
+    legacy_major = 2 if protocol == '2.0' else 1
+    path = '/Api/V3/Health' if protocol == '3.0' else f'/api/v{legacy_major}/health'
     token = (keyFile or credential(config)).read_text().strip()
     request = urllib.request.Request(
         'http://' + host + path,

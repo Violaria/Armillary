@@ -129,7 +129,7 @@
       "command": [
         "python3",
         "integration/gates/silentDefaults.py",
-        "{\"Runtime\": 143, \"Server\": 2, \"Client\": 53}"
+        "{\"Runtime\": 142, \"Server\": 2, \"Client\": 53}"
       ]
     }
   ]

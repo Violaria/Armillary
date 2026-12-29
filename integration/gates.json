@@ -1,6 +1,15 @@
 {
   "gates": [
     {
+      "id": "household",
+      "rule": "XIII",
+      "command": [
+        "python3",
+        "-B",
+        "integration/household/TestHousehold.py"
+      ]
+    },
+    {
       "id": "layout",
       "rule": "III",
       "command": [

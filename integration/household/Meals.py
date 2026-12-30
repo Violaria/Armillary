@@ -112,7 +112,7 @@ def arrival(args):
         deadline = min(at + timedelta(minutes=5), target)
         prompt = (
             f'调用 HomeArrival 核对计划 {revision}。预计到家 {target.isoformat()}，本次只检查 {device}，'
-            f'执行时段 {at.isoformat()} 至 {deadline.isoformat()} 前。行程变化、缺少有效绑定或超时则跳过，禁止使用机房 ac。'
+            f'执行时段 {at.isoformat()} 至 {deadline.isoformat()} 前。行程变化、缺少有效绑定或超时则跳过，不能用即时遥控程序替代定时设备绑定。'
         )
         cron = {
             'Cron': f'{at.minute} {at.hour} {at.day} {at.month} *',

@@ -254,7 +254,7 @@ flowchart TD
 - **管理入口**　提供管理网页、账号登录、权限配置和任务发起等操作。
 - **设备专用入口**　仅提供身份核验、配对、续约、接收调用、返回结果及参与已授权的文件传输等节点操作。
 
-例如，路由器可将 `home.example:18643` 的 TCP 流量转发到 `192.168.10.100:8643`，管理入口 `8642` 不做公网映射。若改用 VPS 反代，可让设备通过 `wss://devices.example` 接入，代理只回源到设备监听。远程操作网页控制台仍需独立的管理访问路径。
+例如，路由器可将 `home.example:18643` 的 TCP 流量转发到 `192.0.2.42:8643`，管理入口 `8642` 不做公网映射。若改用 VPS 反代，可让设备通过 `wss://devices.example` 接入，代理只回源到设备监听。远程操作网页控制台仍需独立的管理访问路径。
 
 节点地址和切换步骤见[客户端接入配置](https://gitlab.rothmary.com/Armillary/Client/-/blob/main/README.md#异地设备接入)，连接认证见[设备协议](https://gitlab.rothmary.com/Armillary/Protocol/-/blob/main/README.md#身份核验与一次性配对)。
 

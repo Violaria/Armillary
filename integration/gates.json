@@ -62,6 +62,14 @@
       ]
     },
     {
+      "id": "screenIsolation",
+      "rule": "III",
+      "command": [
+        "python3",
+        "integration/gates/screenIsolation.py"
+      ]
+    },
+    {
       "id": "CrateNames",
       "rule": "VI",
       "command": [
@@ -84,10 +92,11 @@
         "src/Client/cli",
         "src/Client/core",
         "src/Client/orchestration",
+        "src/Client/hid",
         "--check"
       ],
       "environment": {
-        "CAMEL_CRATES": "[\"ArmillarySandboxManager\",\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryCli\"]",
+        "CAMEL_CRATES": "[\"ArmillarySandboxManager\",\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryHid\",\"ArmillaryCli\"]",
         "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\"]"
       }
     },
@@ -97,6 +106,23 @@
       "command": [
         "python3",
         "integration/gates/lints.py"
+      ]
+    },
+    {
+      "id": "rustFormat",
+      "rule": "语言与构建",
+      "command": [
+        "python3",
+        "integration/gates/rustFormat.py"
+      ]
+    },
+    {
+      "id": "clippy",
+      "rule": "语言与构建",
+      "onRequest": true,
+      "command": [
+        "python3",
+        "integration/gates/clippy.py"
       ]
     },
     {
@@ -138,7 +164,7 @@
       "command": [
         "python3",
         "integration/gates/silentDefaults.py",
-        "{\"Runtime\": 142, \"Server\": 2, \"Client\": 53}"
+        "{\"Runtime\": 141, \"Server\": 2, \"Client\": 53}"
       ]
     }
   ]

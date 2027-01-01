@@ -555,30 +555,13 @@ def render(f, edits, inserts):
     return ''.join(out)
 
 
-# Functions of foreign traits whose name is one word, and the entry point.
-TraitFunctions = {
-    'default',
-    'deref',
-    'deserialize',
-    'drop',
-    'end',
-    'expecting',
-    'flush',
-    'fmt',
-    'from',
-    'main',
-    'serialize',
-    'write',
-}
-
-
 def Declared(File):
     """Yield (token index, name) for the names that functions, constants, bindings, fields and parameters declare."""
     for Index in range(len(File.sig) - 1):
         if File.kind(Index) != 'ident':
             continue
         Word, Next = File.tok(Index), File.tok(Index + 1)
-        if Word == 'fn' and File.kind(Index + 1) == 'ident' and Next not in TraitFunctions:
+        if Word == 'fn' and File.kind(Index + 1) == 'ident' and Next != 'main' and not inside(File.foreign, Index):
             yield Index + 1, Next
         elif Word in {'let', 'for', 'const', 'static'}:
             Name = Index + 2 if Next == 'mut' else Index + 1

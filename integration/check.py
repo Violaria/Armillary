@@ -3,6 +3,7 @@
 
 Usage: check.py [gate-id ...]
 A gate that cannot run in this environment exits with 77 and is reported as skipped.
+A gate marked `onRequest` compiles the sources and runs only when it is named.
 """
 
 import json
@@ -23,6 +24,10 @@ if unknown:
 failed, skipped = [], []
 for gate in gates:
     if selected and gate['id'] not in selected:
+        continue
+    if not selected and gate.get('onRequest'):
+        skipped.append(gate['id'])
+        print(f'skip  {gate["id"]}: run `check.py {gate["id"]}`')
         continue
     environment = {**os.environ, **gate.get('environment', {})}
     result = subprocess.run(

@@ -97,7 +97,7 @@
       ],
       "environment": {
         "CAMEL_CRATES": "[\"ArmillarySandboxManager\",\"ArmillaryServerPorts\",\"ArmillaryStore\",\"ArmillaryDrivers\",\"ArmillaryTools\",\"ArmillaryServerCore\",\"ArmillaryServerOrchestration\",\"ArmillaryMemoryIndex\",\"ArmillaryGateway\",\"ArmillaryProtocol\",\"Armillarium\",\"ArmillaryKernel\",\"ArmillaryClientCore\",\"ArmillaryClientOrchestration\",\"ArmillaryHid\",\"ArmillaryCli\"]",
-        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\"]"
+        "CAMEL_FOREIGN": "[\"remap_options\",\"ws_row\",\"ws_col\",\"ws_xpixel\",\"ws_ypixel\", \"dest_url\", \"link_type\", \"older_than\", \"delete_unverified\", \"error_if_tagged_old_versions\", \"x\", \"y\", \"width\", \"height\", \"level\", \"options\", \"trim\", \"viewport\", \"dx\", \"dy\", \"mouseData\", \"dwFlags\", \"wVk\", \"wScan\", \"autoconvert\", \"buffer_duration_hns\"]"
       }
     },
     {

@@ -302,11 +302,34 @@ def imports(f, firstRoots, modules):
     return names, ranges, local
 
 
+def isForeign(f, decl, firstRoots):
+    """Tells whether the first segment of a path leads outside the first-party code."""
+    foreignNames, _, localNames = imports(f, firstRoots, decl['modules'])
+    own = firstRoots | set(decl['types']) | set(decl['modules']) | localNames
+    return lambda root: root not in own or root in foreignNames - firstRoots
+
+
+def foreignFields(f, outside):
+    """Field names in `path::Variant { field: … }` where the path starts outside the first-party code."""
+    found = set()
+    for s in range(len(f.sig)):
+        if f.tok(s) != '{' or not f.joined(s - 3, ':', ':') or not outside(pathRoot(f, s - 1)):
+            continue
+        depth = 0
+        for k in range(s, matching(f, s, '{', '}')):
+            if depth == 1 and f.tok(k - 1) in ('{', ',') and f.tok(k + 1) == ':' and not f.joined(k + 1, ':', ':'):
+                found.add(k)
+            depth += (f.tok(k) in ('{', '(', '[')) - (f.tok(k) in ('}', ')', ']'))
+    return found
+
+
 def plan(f, decl, firstRoots, report):
     """Return {token index: new text} for one file."""
-    foreignNames, useRanges, localNames = imports(f, firstRoots, decl['modules'])
+    foreignNames, useRanges, _ = imports(f, firstRoots, decl['modules'])
     edits = {}
     macroFormat = formatStrings(f)
+    outside = isForeign(f, decl, firstRoots)
+    ofForeign = foreignFields(f, outside)
     for s in range(len(f.sig)):
         kind = f.kind(s)
         index = f.sig[s]
@@ -338,7 +361,7 @@ def plan(f, decl, firstRoots, report):
             continue
         if f.tok(s + 1) == '!' and not f.joined(s + 1, '!', '=') and bare not in decl['macros']:
             continue
-        if inside(useRanges, s):
+        if inside(useRanges, s) or s in ofForeign:
             continue
         if inside(f.attrs, s):
             continue
@@ -357,13 +380,7 @@ def plan(f, decl, firstRoots, report):
                 continue
         elif afterPath or beforePath:
             root = pathRoot(f, s)
-            if (
-                root not in firstRoots
-                and root not in decl['types']
-                and root not in decl['modules']
-                and root not in localNames
-                or root in foreignNames
-            ):
+            if outside(root):
                 report['path'].add(root + '::…' + bare)
                 continue
             if afterPath and bare not in decl['functions'] and bare not in decl['modules']:
@@ -611,8 +628,9 @@ def main():
                     Export = f.tok(Index + 2)
                     if not re.fullmatch(r'[A-Z][A-Za-z0-9]*', Export) or len(Export) > 1 and Export.isupper():
                         findings.append(f'{f.path}: public Protocol symbol must use PascalCase: {Export}')
+            ofForeign = foreignFields(f, isForeign(f, decl, firstRoots))
             for Index, Name in Declared(f):
-                if Name in {'self', 'crate'} or SNAKE.match(Name):
+                if Name in {'self', 'crate'} or SNAKE.match(Name) or Index in ofForeign:
                     continue
                 Constant = (
                     sum(map(str.isalpha, Name)) > 1
